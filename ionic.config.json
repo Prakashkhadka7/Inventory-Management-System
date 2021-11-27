@@ -1,0 +1,7 @@
+{
+    "name": "IMS App",
+    "integrations": {
+        "cordova": {}
+    },
+    "type": "angular"
+}
