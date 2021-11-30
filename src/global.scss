@@ -28,6 +28,7 @@
 @import "~@ionic/angular/css/text-alignment.css";
 @import "~@ionic/angular/css/text-transformation.css";
 @import "~@ionic/angular/css/flex-utils.css";
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 * {
     font-family: 'Poppins', sans-serif;
 }
@@ -38,7 +39,15 @@ h2,
 h3,
 h4,
 h5,
-h6 {
+h6,
+p,
+div,
+label,
+button {
+    font-family: 'Poppins', sans-serif;
+}
+
+span {
     font-family: 'Poppins', sans-serif;
 }
 
@@ -49,9 +58,147 @@ h6 {
 
 // login section
 .login-container {
+    padding: 25px 15px 15px;
+    min-height: 100vh;
     background-color: #ebeeef;
 }
 
+.login-card {
+    box-shadow: none;
+    background-color: #fff;
+    width: 100%;
+}
+
+.login100-form-title {
+    border-radius: 10px 10px 0 0;
+    font-family: 'Poppins', sans-serif;
+    width: 100%;
+    height: 100%;
+    font-weight: 800;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    padding: 70px 15px 74px 15px;
+    background-image: url('https://www.wallpaperflare.com/static/543/71/660/laptop-work-coffee-technology-wallpaper.jpg');
+}
+
+.login100-form {
+    width: 100%;
+    // display: flex;
+    // flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 43px 88px 93px 190px;
+    .w-full {
+        margin-top: 20px;
+        .forgot-button {
+            margin-left: 30%;
+            font-size: 13px;
+            ion-text a {
+                color: #999999;
+            }
+            ion-text a:hover {
+                color: #2596BE;
+            }
+        }
+    }
+    .wrap-input100.password {
+        margin-top: 20px;
+    }
+}
+
+.login100-form-title-1 {
+    font-size: 30px;
+    color: #fff;
+    text-transform: uppercase;
+    line-height: 1.2;
+    text-align: center;
+}
+
+.login100-form-title::before {
+    content: "";
+    display: block;
+    position: absolute;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background-color: rgba(54, 84, 99, 0.65);
+}
+
+.label-checkbox100 {
+    font-size: 13px;
+    color: #999999;
+}
+
+.input-checkbox100:checked+.label-checkbox100::before {
+    color: #2596BE;
+}
+
+
+/*------------------------------------------------------------------
+[ Button ]*/
+
+.container-login-form-btn {
+    margin-top: 20px;
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    .login-form-btn {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 0 20px;
+        min-width: 160px;
+        height: 50px;
+        background-color: #2596BE;
+        border-radius: 25px;
+        font-size: 16px;
+        color: #fff;
+        line-height: 1.2;
+        transition: all 0.4s;
+    }
+    .login-form-btn:hover {
+        background-color: #333333;
+    }
+}
+
+
+/*------------------------------------------------------------------
+[ Responsive ]*/
+
+@media (max-width: 576px) {
+    .login100-form {
+        padding: 43px 15px 57px 117px;
+    }
+}
+
+@media (max-width: 480px) {
+    .login100-form {
+        padding: 43px 15px 57px 15px;
+    }
+    .label-input100 {
+        text-align: left;
+        position: unset;
+        top: unset;
+        left: unset;
+        width: 100%;
+        padding: 0 5px;
+    }
+}
+
+// .m-b-30 {
+//     margin-bottom: 26px;
+// }
+// .p-b-26 {
+//     padding-bottom: 26px;
+// }
 
 /*---------------------------------------------*/
 
@@ -61,16 +208,13 @@ input {
 }
 
 input[type="number"] {
-    -moz-appearance: textfield;
     appearance: none;
-    -webkit-appearance: none;
 }
 
-input[type="number"]::-webkit-outer-spin-button,
-input[type="number"]::-webkit-inner-spin-button {
-    -webkit-appearance: none;
-}
-
+// input[type="number"]::-webkit-outer-spin-button,
+// input[type="number"]::-webkit-inner-spin-button {
+//     -webkit-appearance: none;
+// }
 textarea {
     outline: none;
     border: none;
@@ -85,64 +229,32 @@ input:focus::-webkit-input-placeholder {
     color: transparent;
 }
 
-input:focus:-moz-placeholder {
+input:focus::placeholder {
+    color: transparent;
+    font-size: 18px;
+}
+
+textarea:focus::placeholder {
     color: transparent;
 }
 
-input:focus::-moz-placeholder {
-    color: transparent;
-}
-
-input:focus:-ms-input-placeholder {
-    color: transparent;
-}
-
-textarea:focus::-webkit-input-placeholder {
-    color: transparent;
-}
-
-textarea:focus:-moz-placeholder {
-    color: transparent;
-}
-
-textarea:focus::-moz-placeholder {
-    color: transparent;
-}
-
-textarea:focus:-ms-input-placeholder {
-    color: transparent;
-}
-
-input::-webkit-input-placeholder {
+input::placeholder {
     color: #999999;
+    // font-size: 18px;
+    font-family: 'Poppins', sans-serif;
 }
 
-input:-moz-placeholder {
-    color: #999999;
-}
-
-input::-moz-placeholder {
-    color: #999999;
-}
-
-input:-ms-input-placeholder {
-    color: #999999;
-}
-
+// input:-ms-input-placeholder {
+//     color: #999999;
+//     font-size: 18px;
+// }
 textarea::-webkit-input-placeholder {
     color: #999999;
 }
 
-textarea:-moz-placeholder {
+textarea::placeholder {
     color: #999999;
-}
-
-textarea::-moz-placeholder {
-    color: #999999;
-}
-
-textarea:-ms-input-placeholder {
-    color: #999999;
+    font-size: 18px;
 }
 
 
@@ -156,11 +268,10 @@ textarea:-ms-input-placeholder {
 }
 
 .label-input100 {
-    font-family: Poppins-Regular;
+    text-align: right;
     font-size: 15px;
     color: #808080;
     line-height: 1.2;
-    text-align: right;
     position: absolute;
     top: 14px;
     left: -105px;
@@ -203,7 +314,7 @@ textarea:-ms-input-placeholder {
     -o-transition: all 0.6s;
     -moz-transition: all 0.6s;
     transition: all 0.6s;
-    background: #57b846;
+    background: #2596BE;
 }
 
 
