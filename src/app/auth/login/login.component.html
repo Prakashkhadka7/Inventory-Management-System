@@ -1,8 +1,8 @@
 <ion-content>
     <ion-grid class="ion-no-padding login-container ">
         <ion-row class="ion-no-padding">
-            <ion-col class="ion-no-padding" size-md="3" size-sm="3" size-xs="3"></ion-col>
-            <ion-col class="ion-no-padding" size-md="6" size-sm="6" size-xs="6">
+            <ion-col class="ion-no-padding" size-md="3" size-md="3" size-lg="3" size="12"></ion-col>
+            <ion-col class="ion-no-padding" size-lg="6" size-md="6" size-sm="6" size="12">
                 <ion-card class="login100-form-title ion-no-padding login-card">
                     <!-- <div class=""> -->
                     <span class="login100-form-title-1">
@@ -11,22 +11,22 @@
                     <!-- </div> -->
                 </ion-card>
             </ion-col>
-            <ion-col class="ion-no-padding" size-md="3" size-sm="3" size-xs="3"></ion-col>
+            <ion-col class="ion-no-padding" size-md="3" size-md="3" size-lg="3" size="12"></ion-col>
         </ion-row>
         <ion-row class="ion-no-padding">
-            <ion-col class="ion-no-padding" size-md="3" size-sm="3" size-xs="3"></ion-col>
-            <ion-col class="ion-no-padding" size-md="6" size-sm="6" size-xs="6">
+            <ion-col class="ion-no-padding" size-md="3" size-md="3" size-lg="3" size="12"></ion-col>
+            <ion-col class="ion-no-padding" size-md="6" size-sm="6" size-lg="6" size="12">
                 <ion-card class="ion-no-padding login-card">
-                    <form class="login100-form validate-form">
+                    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login100-form validate-form">
                         <div class="wrap-input100 validate-input m-b-26" data-validate="Username is required">
                             <span class="label-input100">Username</span>
-                            <input class="input100" type="text" name="username" placeholder="Enter username">
+                            <input class=" input100" type="text" name="username" formControlName="username" placeholder="Enter username">
                             <span class="focus-input100"></span>
                         </div>
 
                         <div class="wrap-input100 validate-input m-b-18 password" data-validate="Password is required">
                             <span class="label-input100">Password</span>
-                            <input class="input100" type="password" name="pass" placeholder="Enter password">
+                            <input class=" input100" type="password" autocomplete="on" name="password" formControlName="password" placeholder="Enter password">
                             <span class="focus-input100"></span>
                         </div>
 
@@ -55,23 +55,25 @@
                 </ion-card>
 
             </ion-col>
-            <ion-col class="ion-no-padding" size-md="3" size-sm="3" size-xs="3"></ion-col>
+            <ion-col class="ion-no-padding" size-md="3" size-md="3" size-lg="3" size="12" size="12"></ion-col>
         </ion-row>
-        <!-- <form>
+        <form>
             <div class="form-group">
                 <label for="exampleInputEmail1">Email address</label>
-                <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Enter email">
+                <input type="email" class="" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Enter email">
                 <small id="emailHelp" class="form-text text-muted">We'll never share your email with anyone else.</small>
             </div>
             <div class="form-group">
                 <label for="exampleInputPassword1">Password</label>
-                <input type="password" class="form-control" id="exampleInputPassword1" placeholder="Password">
+                <input type="password" class="" id="exampleInputPassword1" placeholder="Password">
             </div>
             <div class="form-check">
                 <input type="checkbox" class="form-check-input" id="exampleCheck1">
                 <label class="form-check-label" for="exampleCheck1">Check me out</label>
             </div>
             <button type="submit" class="btn btn-primary">Submit</button>
-        </form> -->
+        </form>
+
     </ion-grid>
+
 </ion-content>

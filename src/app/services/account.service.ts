@@ -23,9 +23,9 @@ export class AccountService {
     return this.userSubject.value;
   }
 
-  login(username, password) {
+  login(data) {
     return this.http
-      .post(`${environment.apiUrl}/users/authenticate`, { username, password })
+      .post(`${environment.apiUrl}/api/auth/signin`, data)
       .pipe(
         map((user: any) => {
           // store user details and jwt token in sessionStorage  to keep user logged in between page refreshes
