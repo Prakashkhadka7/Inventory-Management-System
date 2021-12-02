@@ -14,7 +14,7 @@ export class AccountService {
 
   constructor(private router: Router, private http: HttpClient) {
     this.userSubject = new BehaviorSubject<User>(
-      JSON.parse(sessionStorage.getItem('user'))
+      JSON.parse(localStorage.getItem('user'))
     );
     this.user = this.userSubject.asObservable();
   }
@@ -28,8 +28,9 @@ export class AccountService {
       .post(`${environment.apiUrl}/api/auth/signin`, data)
       .pipe(
         map((user: any) => {
-          // store user details and jwt token in sessionStorage  to keep user logged in between page refreshes
-          sessionStorage.setItem('user', JSON.stringify(user));
+          // store user details and jwt token in localStorage  to keep user logged in between page refreshes
+          localStorage.setItem('user', JSON.stringify(user));
+          localStorage.setItem('accessToken', JSON.stringify(user.accessToken));
           this.userSubject.next(user);
           return user;
         })
@@ -37,8 +38,8 @@ export class AccountService {
   }
 
   logout() {
-    // remove user from sessionStorage storage and set current user to null
-    sessionStorage.removeItem('user');
+    // remove user from localStorage storage and set current user to null
+    localStorage.removeItem('user');
     this.userSubject.next(null);
     this.router.navigate(['/account/login']);
   }
@@ -60,9 +61,9 @@ export class AccountService {
   //     map((x) => {
   //       // update stored user if the logged in user updated their own record
   //       if (id === this.userValue.id) {
-  //         // update sessionStorage storage
+  //         // update localStorage storage
   //         const user = { ...this.userValue, ...params };
-  //         sessionStorage.setItem('user', JSON.stringify(user));
+  //         localStorage.setItem('user', JSON.stringify(user));
 
   //         // publish updated user to subscribers
   //         this.userSubject.next(user);

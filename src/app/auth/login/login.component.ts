@@ -44,7 +44,7 @@ export class LoginComponent implements OnInit {
     .subscribe(
         data => {
           this.router.navigate(['/dashboard']);
-        },
+    },
         error => {
             this.publicService.presentAlert(error);
             this.loading = false;
