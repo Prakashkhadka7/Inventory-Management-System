@@ -1,3 +1,41 @@
 <ion-app>
-    <ion-router-outlet></ion-router-outlet>
+    <!-- <ion-router-outlet></ion-router-outlet> -->
+    <ion-split-pane contentId="main" [when]="this.publicService.isLoggedIn">
+        <!--  the side menu  -->
+        <ion-menu contentId="main">
+            <ion-header>
+                <ion-toolbar style="padding-top: 5px;margin-bottom: 10px;">
+                    <ion-title>Inventory</ion-title>
+                </ion-toolbar>
+            </ion-header>
+            <ion-content>
+                <ion-list lines="none">
+                    <ion-menu-toggle auto-hide="false">
+                        <ion-item>Dashboard</ion-item>
+                        <ion-item>
+                            <ion-label>Inventory</ion-label>
+                            <ion-select interface="popover">
+                                <ion-select-option value="nes">NES</ion-select-option>
+                                <ion-select-option value="n64">Nintendo64</ion-select-option>
+                                <ion-select-option value="ps">PlayStation</ion-select-option>
+                                <ion-select-option value="genesis">Sega Genesis</ion-select-option>
+                                <ion-select-option value="saturn">Sega Saturn</ion-select-option>
+                                <ion-select-option value="snes">SNES</ion-select-option>
+                            </ion-select>
+                        </ion-item>
+                        <ion-item>Purchase</ion-item>
+                        <ion-item>Suppliers Return</ion-item>
+                        <ion-item>Invoice</ion-item>
+                        <ion-item>Sales</ion-item>
+                        <ion-item>Bills</ion-item>
+                        <ion-item>Customers</ion-item>
+                        <ion-item>Suppliers</ion-item>
+                    </ion-menu-toggle>
+                </ion-list>
+            </ion-content>
+        </ion-menu>
+
+        <!-- the main content -->
+        <ion-router-outlet id="main"></ion-router-outlet>
+    </ion-split-pane>
 </ion-app>

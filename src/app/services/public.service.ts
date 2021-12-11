@@ -5,7 +5,13 @@ import { AlertController } from '@ionic/angular';
   providedIn: 'root',
 })
 export class PublicService {
-  constructor(private alertCtrl: AlertController) {}
+  isLoggedIn = false;
+  constructor(private alertCtrl: AlertController) {
+    if (localStorage.accessToken) {
+      this.isLoggedIn = true;
+      console.log('Logged In value', this.isLoggedIn);
+    }
+  }
 
   async presentAlert(message) {
     const alert = await this.alertCtrl.create({

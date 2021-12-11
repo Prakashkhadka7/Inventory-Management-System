@@ -1,3 +1,4 @@
+import { PublicService } from './services/public.service';
 import { Component } from '@angular/core';
 
 @Component({
@@ -6,5 +7,11 @@ import { Component } from '@angular/core';
   styleUrls: ['app.component.scss'],
 })
 export class AppComponent {
-  constructor() {}
+  constructor(public publicService: PublicService) {
+    this.initializeFunction();
+  }
+  initializeFunction() {
+    if (this.publicService.isLoggedIn) {
+    }
+  }
 }
