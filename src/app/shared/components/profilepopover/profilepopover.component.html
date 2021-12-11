@@ -1,0 +1,9 @@
+<ion-content>
+    <ion-list lines="none">
+        <ion-item button>Edit Profile</ion-item>
+        <ion-item button>Change Language</ion-item>
+        <ion-item button>Showcase</ion-item>
+        <ion-item button (click)='accountService.logout();dismissPopover()'>Log out</ion-item>
+        <!-- <ion-item lines="none" detail="false" button (click)="dismissPopover()">Close</ion-item> -->
+    </ion-list>
+</ion-content>

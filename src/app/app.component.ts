@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/member-ordering */
+import { PublicService } from './services/public.service';
 import { Component } from '@angular/core';
 import { MenuController } from '@ionic/angular';
 
@@ -8,18 +8,11 @@ import { MenuController } from '@ionic/angular';
   styleUrls: ['app.component.scss'],
 })
 export class AppComponent {
-  constructor(private menu: MenuController) {}
-  openFirst() {
-    this.menu.enable(true, 'first');
-    this.menu.open('first');
+  constructor(public publicService: PublicService) {
+    this.initializeFunction();
   }
-
-  openEnd() {
-    this.menu.open('end');
-  }
-
-  openCustom() {
-    this.menu.enable(true, 'custom');
-    this.menu.open('custom');
+  initializeFunction() {
+    if (this.publicService.isLoggedIn) {
+    }
   }
 }
