@@ -43,11 +43,16 @@ h6,
 p,
 div,
 label,
-button {
+button,
+ion-label,
+ion-select-option {
     font-family: 'Poppins', sans-serif;
 }
 
-span {
+span,
+ion-list,
+ion-label,
+ion-select-option {
     font-family: 'Poppins', sans-serif;
 }
 

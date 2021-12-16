@@ -7,18 +7,22 @@ import { Component } from '@angular/core';
   styleUrls: ['app.component.scss'],
 })
 export class AppComponent {
-  public appPages = [
-    { title: 'Home', url: 'home', icon: 'home' },
-    { title: 'About', url: '/about', icon: 'people' },
-    { title: 'Contact', url: '/contact', icon: 'call' },
-    { title: 'Gallery', url: '/gallery', icon: 'images' },
-    { title: 'Setting', url: '/setting', icon: 'settings' }
-  ];
+  isInventory: boolean = false;
+
   constructor(public publicService: PublicService) {
     this.initializeFunction();
   }
+
   initializeFunction() {
     if (this.publicService.isLoggedIn) {
+    }
+  }
+
+  showHideInventoryList() {
+    if (this.isInventory === true) {
+      this.isInventory = false;
+    } else {
+      this.isInventory = true;
     }
   }
 }

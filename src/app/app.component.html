@@ -1,5 +1,4 @@
 <ion-app>
-    <!-- <ion-router-outlet></ion-router-outlet> -->
     <ion-split-pane contentId="main" [when]="this.publicService.isLoggedIn">
         <!--  the side menu  -->
         <ion-menu contentId="main">
@@ -9,29 +8,39 @@
                 </ion-toolbar>
             </ion-header>
             <ion-content>
-                <ion-list lines="none">
-                    <ion-menu-toggle auto-hide="false">
-                        <ion-item>Dashboard</ion-item>
-                        <ion-item>
-                            <ion-label>Inventory</ion-label>
-                            <ion-select interface="popover">
-                                <ion-select-option value="nes">NES</ion-select-option>
-                                <ion-select-option value="n64">Nintendo64</ion-select-option>
-                                <ion-select-option value="ps">PlayStation</ion-select-option>
-                                <ion-select-option value="genesis">Sega Genesis</ion-select-option>
-                                <ion-select-option value="saturn">Sega Saturn</ion-select-option>
-                                <ion-select-option value="snes">SNES</ion-select-option>
-                            </ion-select>
-                        </ion-item>
-                        <ion-item>Purchase</ion-item>
-                        <ion-item>Suppliers Return</ion-item>
-                        <ion-item>Invoice</ion-item>
-                        <ion-item>Sales</ion-item>
-                        <ion-item>Bills</ion-item>
-                        <ion-item>Customers</ion-item>
-                        <ion-item>Suppliers</ion-item>
-                    </ion-menu-toggle>
-                </ion-list>
+                <ion-menu-toggle auto-hide="false">
+                    <ion-list lines="none">
+                        <ion-menu-toggle auto-hide="false">
+                            <ion-item [routerLink]="['/dashboard']">
+                                <ion-icon name="grid" size="small" slot="start"></ion-icon>
+                                Dashboard</ion-item>
+                            <ion-item class="sub-menu" (click)='showHideInventoryList()' lines="none">
+                                <ion-icon name="podium" size="small" slot="start"></ion-icon>
+
+                                <ion-label>Inventory
+                                </ion-label>
+                                <ion-icon name="chevron-down-outline" *ngIf="!isInventory" slot="end"></ion-icon>
+                                <ion-icon name="chevron-up-outline" *ngIf="isInventory" slot="end"></ion-icon>
+                            </ion-item>
+
+                            <ion-list [hidden]="!isInventory" class="inventory-list">
+                                <ion-item value="nes" [routerLink]="['/dashboard']">NES</ion-item>
+                                <ion-item value="n64" [routerLink]="['/dashboard']">Nintendo64</ion-item>
+                            </ion-list>
+                            <ion-item [routerLink]="['/dashboard']">
+                                <ion-icon name="bag-check" size="small" slot="start"></ion-icon>Purchase</ion-item>
+                            <!-- <ion-item>Suppliers Return</ion-item>
+                            <ion-item>Invoice</ion-item>
+                            <ion-item>Sales</ion-item> -->
+                            <ion-item [routerLink]="['/dashboard']">
+                                <ion-icon name="newspaper" size="small" slot="start"></ion-icon>Bills</ion-item>
+                            <ion-item [routerLink]="['/dashboard']">
+                                <ion-icon name="people" size="small" slot="start"></ion-icon>Customers</ion-item>
+                            <ion-item [routerLink]="['/dashboard']">
+                                <ion-icon name="cart" size="small" slot="start"></ion-icon>Suppliers</ion-item>
+                        </ion-menu-toggle>
+                    </ion-list>
+                </ion-menu-toggle>
             </ion-content>
         </ion-menu>
 
