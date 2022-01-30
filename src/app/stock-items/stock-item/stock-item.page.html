@@ -14,7 +14,7 @@
                     <div class="form-div">
                         <ion-row class="ion-align-items-center ion-justify-content-end" style="margin-bottom: 15px;">
                             <ion-button fill="outline" margin-vertical class="bg-blue buttonsWithBorder" (click)="addItem()" [disabled]="this.isAddButtonDisable">
-                                Add<span>&nbsp;&nbsp;<ion-icon color="secondary"  size="small" name="add"></ion-icon></span>
+                                Add new<span>&nbsp;&nbsp;<ion-icon color="secondary"  size="small" name="add"></ion-icon></span>
                             </ion-button>
                         </ion-row>
                         <div style="padding: 0px 10px 15px 15px;border-radius: 10px;border: 2px solid #2596BE;margin:10px 0 20px 0px" formArrayName="itemsArray" *ngFor="let a of addItemsForm.get('itemsArray')['controls']; let i = index">
