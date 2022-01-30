@@ -1,7 +1,11 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
-import { DatatableComponent, ColumnMode, SelectionType } from '@swimlane/ngx-datatable';
-import { Subscription, Subject } from 'rxjs';
+import {
+  ColumnMode,
+  DatatableComponent,
+  SelectionType,
+} from '@swimlane/ngx-datatable';
+import { Subject, Subscription } from 'rxjs';
 import { Page } from '../models/page';
 import { MainService } from '../services/main.service';
 import { PublicService } from '../services/public.service';
@@ -53,7 +57,6 @@ export class DuekhaatasPage implements OnInit {
     // setTimeout(() => {
     //   this.setPage({ offset: this.page.pageNumber }, '');
     // }, 0);
-
   }
 
   ionViewDidEnter() {
@@ -70,7 +73,7 @@ export class DuekhaatasPage implements OnInit {
     this.table.selected = [];
     this.itemsSelected = [];
   }
-  async addStockItem() {
+  async payDue() {
     this.router.navigate(['/duekhaata/' + 0]);
   }
 
