@@ -75,8 +75,8 @@ export class CustomersPage implements OnInit {
     }
     this.itemsSelected = [];
   }
-  async addStockItem() {
-    this.router.navigate(['/solditem/' + 0]);
+  async addCustomer() {
+    this.router.navigate(['/customer/' + 0]);
   }
 
   ngOnDestroy() {

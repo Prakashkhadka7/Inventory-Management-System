@@ -3,37 +3,34 @@
 </app-main-header>
 
 <ion-content>
-    <div class="sub-header">
-        <ion-row class="ion-justify-content-center ion-align-items-center">
-            <ion-col style="padding-left: 30px;" size-sm="6" size-md="6" size-lg="6">
-                <ion-item lines="none">
-                    <ion-icon color="primary" name="grid" style="font-size: 20px;"></ion-icon>
-                    <ion-title style="padding-left: 5px;">Dashboard</ion-title>
-                </ion-item>
-            </ion-col>
-            <!-- <ion-col class="ion-no-padding" size-sm="5" size-md="5" size-lg="5"></ion-col> -->
-            <ion-col class="ion-no-padding">
-                <!-- <ion-button color="primary">
-        Month to date
-    </ion-button> -->
-                <ion-toolbar>
-                    <ion-buttons slot="end">
-                        <ion-button class="blue-button">
-                            Month to date
-                        </ion-button>
-                        <ion-button class="blue-button">
-                            Year to date
-                        </ion-button>
-                        <ion-button class="blue-button">
-                            Export<span>&nbsp;&nbsp;<ion-icon color="primary" name="settings-outline" size="small"></ion-icon></span>
-
-                        </ion-button>
-                    </ion-buttons>
-                </ion-toolbar>
-            </ion-col>
-        </ion-row>
-
-    </div>
+    <ion-row class="ion-justify-content-center ion-align-items-center">
+        <ion-col style="padding-left: 30px;" size-sm="6" size-md="6" size-lg="6">
+            <ion-item lines="none">
+                <ion-icon color="primary" name="grid" style="font-size: 20px;"></ion-icon>
+                <ion-title style="padding-left: 5px;">Ordered items</ion-title>
+            </ion-item>
+        </ion-col>
+        <!-- <ion-col class="ion-no-padding" size-sm="5" size-md="5" size-lg="5"></ion-col> -->
+        <ion-col class="ion-no-padding">
+            <!-- <ion-button color="primary">
+Month to date
+</ion-button> -->
+            <ion-toolbar>
+                <ion-buttons slot="end">
+                    <input id="searchIntable" type="text" [(ngModel)]="publicService.searchText" name="search" placeholder="Search" (keydown.enter)="search()" />
+                    <ion-button fill="outline" color="primary" margin-vertical class="bg-blue buttonsWithBorder" (click)="search()">
+                        <span><ion-icon color="primary"  size="small" name="search"></ion-icon></span>
+                    </ion-button>
+                    <ion-button fill="outline" color="primary" margin-vertical class="bg-blue buttonsWithBorder" (click)="addSoldItem()">
+                        Add<span>&nbsp;&nbsp;<ion-icon color="primary"  size="small" name="add"></ion-icon></span>
+                    </ion-button>
+                    <ion-button fill="outline" color="primary" margin-vertical class="bg-blue buttonsWithBorder" (click)="delete()" [disabled]="this.itemsSelected.length === 0">
+                        Delete<span>&nbsp;&nbsp;<ion-icon color="primary"  size="small" name="trash"></ion-icon></span>
+                    </ion-button>
+                </ion-buttons>
+            </ion-toolbar>
+        </ion-col>
+    </ion-row>
 
     <div class="stored-items-content">
         <ngx-datatable #table class="material fullscreen data-table" [rows]="rows" [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50" rowHeight="auto" [limit]="page.size" [selected]="selected" [selectionType]="SelectionType.checkbox" [selectAllRowsOnPage]="false"

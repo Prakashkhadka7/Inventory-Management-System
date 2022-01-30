@@ -16,16 +16,14 @@
   </ion-button> -->
                 <ion-toolbar>
                     <ion-buttons slot="end">
-                        <div class="searchBar">
-                            <input id="searchIntable" type="text" name="search" placeholder="Search" value="" />
-                        </div>
+                        <input id="searchIntable" type="text" [(ngModel)]="publicService.searchText" name="search" placeholder="Search" (keydown.enter)="search()" />
                         <ion-button fill="outline" color="primary" margin-vertical class="bg-blue buttonsWithBorder" (click)="search()">
                             <span><ion-icon color="primary"  size="small" name="search"></ion-icon></span>
                         </ion-button>
-                        <ion-button fill="outline" color="primary" margin-vertical class="bg-blue buttonsWithBorder" (click)="addStockItem()" [disabled]="this.itemsSelected.length === 0">
+                        <ion-button fill="outline" color="primary" margin-vertical class="bg-blue buttonsWithBorder" (click)="addStockItem()">
                             Add<span>&nbsp;&nbsp;<ion-icon color="primary"  size="small" name="add"></ion-icon></span>
                         </ion-button>
-                        <ion-button fill="outline" color="primary" margin-vertical class="bg-blue buttonsWithBorder" (click)="delete()">
+                        <ion-button fill="outline" color="primary" margin-vertical class="bg-blue buttonsWithBorder" (click)="delete()" [disabled]="this.itemsSelected.length === 0">
                             Delete<span>&nbsp;&nbsp;<ion-icon color="primary"  size="small" name="trash"></ion-icon></span>
                         </ion-button>
 

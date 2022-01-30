@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { MainService } from '../../services/main.service';
 import { PublicService } from '../../services/public.service';
 
@@ -21,7 +22,8 @@ export class DuekhaataPage implements OnInit {
   dueDetails: any;
   constructor(
     public publicService: PublicService,
-    private mainService: MainService
+    private mainService: MainService,
+    private router: Router
   ) {}
 
   ngOnInit() {}
@@ -88,5 +90,11 @@ export class DuekhaataPage implements OnInit {
     } catch (error) {
       this.publicService.dismiss();
     }
+  }
+
+  onSubmit() {}
+
+  returnBack() {
+    this.router.navigate(['/duekhaatas'], { replaceUrl: true });
   }
 }

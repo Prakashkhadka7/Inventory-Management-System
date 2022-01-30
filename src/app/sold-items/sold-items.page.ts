@@ -75,7 +75,7 @@ export class SoldItemsPage implements OnInit {
     }
     this.itemsSelected = [];
   }
-  async addStockItem() {
+  async addSoldItem() {
     this.router.navigate(['/solditem/' + 0]);
   }
 
