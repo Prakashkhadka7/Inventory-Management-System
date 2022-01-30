@@ -30,8 +30,10 @@
                                 "output": "./svg"
                             }
                         ],
-                        "styles": ["src/theme/variables.scss",
+                        "styles": ["./node_modules/@angular/material/prebuilt-themes/pink-bluegrey.css",
+                            "src/theme/variables.scss",
                             "node_modules/bootstrap/dist/css/bootstrap.min.css",
+                            "node_modules/shepherd.js/dist/css/shepherd.css",
                             "src/global.scss"
                         ],
                         "scripts": ["node_modules/jquery/dist/jquery.min.js",
@@ -98,7 +100,7 @@
                         "polyfills": "src/polyfills.ts",
                         "tsConfig": "tsconfig.spec.json",
                         "karmaConfig": "karma.conf.js",
-                        "styles": [],
+                        "styles": ["./node_modules/@angular/material/prebuilt-themes/pink-bluegrey.css"],
                         "scripts": [],
                         "assets": [{
                                 "glob": "favicon.ico",

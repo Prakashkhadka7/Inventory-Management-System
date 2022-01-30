@@ -28,7 +28,10 @@
             "style": "camelCase"
           }
         ],
-        "@angular-eslint/component-class-suffix": "off"
+        "@typescript-eslint/tslint/config": ["off"],
+        "@typescript-eslint/no-empty-function": "off",
+        "@angular-eslint/component-class-suffix": "off",
+        "@angular-eslint/no-empty-lifecycle-method": "off"
       }
     },
     {

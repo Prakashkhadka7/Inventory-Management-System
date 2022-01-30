@@ -30,7 +30,7 @@ export class LoginComponent implements OnInit {
 
   ngOnInit(): void {
     this.loginForm = this.formBuilder.group({
-      username: ['', Validators.required],
+      email: ['', Validators.required],
       password: ['', Validators.required]
   });
 
@@ -40,6 +40,9 @@ export class LoginComponent implements OnInit {
 
   onSubmit(){
     this.submitted = true;
+    if(this.loginForm.get('email').value == '' || this.loginForm.get('email').value == ''){
+    return
+    }
     this.accountService.login(this.loginForm.value).pipe(first())
     .subscribe(
         data => {

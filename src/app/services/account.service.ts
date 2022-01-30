@@ -30,11 +30,11 @@ export class AccountService {
   }
 
   login(data) {
-    return this.http.post(`${environment.apiUrl}/api/auth/signin`, data).pipe(
+    return this.http.post(`${environment.apiUrl}/login`, data).pipe(
       map((user: any) => {
         // store user details and jwt token in localStorage  to keep user logged in between page refreshes
         localStorage.setItem('user', JSON.stringify(user));
-        localStorage.setItem('accessToken', JSON.stringify(user.accessToken));
+        localStorage.setItem('accessToken', user.token);
         this.userSubject.next(user);
         this.publicService.isLoggedIn = true;
         return user;
