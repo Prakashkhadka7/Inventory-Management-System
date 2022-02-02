@@ -3,7 +3,7 @@
 </app-main-header>
 <ion-content>
 
-    <div style="padding-left: 20px; padding-right: 20px;overflow:auto">
+    <div style=" padding-right: 20px;overflow:auto">
         <ion-grid class="content-header ion-no-padding">
             <ion-row class="ion-justify-content-center ion-align-items-center">
                 <ion-col size-sm="6" size-md="6" size-lg="6">
@@ -59,11 +59,21 @@ Month to date
                                             </ion-text>
 
                                         </div>
-                                        <div class="ion-justify-content-between ">
+                                        <div class="ion-justify-content-between">
+                                            <div class="input-section-form ">
+                                                <ng-select [selectOnTab]="true" [addTag]="addTagFn" [hideSelected]="true" class="custom" placeholder="Select item" [items]="codeList" bindLabel="code" bindValue="code" formControlName="code" (change)="onCodeSelect($event,i)" [ngClass]="{ 'is-invalid': submitted && a.get('code').errors?.required}">
+                                                    <ng-template ng-tag-tmp let-search="searchTerm">
+                                                        <b>Create code</b>: {{search}}
+                                                    </ng-template>
+                                                </ng-select>
+                                                <!-- <input type="text" id="nepali-datepicker" class="form-control" [ngClass]="{ 'is-invalid': submitted && a.get('date').errors?.required }" formControlName="date" maxlength="50" placeholder="Date of entry" name="date"> -->
+                                            </div>
+                                        </div>
+                                        <!-- <div class="ion-justify-content-between ">
                                             <div class="input-section-form ">
                                                 <input type="text" class="form-control" [ngClass]="{ 'is-invalid': submitted && a.get('code').errors?.required }" formControlName="code" maxlength="50" placeholder="code" name="code">
                                             </div>
-                                        </div>
+                                        </div> -->
                                     </ion-col>
 
                                     <ion-col class="ion-no-padding" size-md="3.25" offset="0.25" size-sm="10" size-xs="10">
@@ -73,7 +83,7 @@ Month to date
                                         </div>
                                         <div class="ion-justify-content-between ">
                                             <div class="input-section-form ">
-                                                <input type="text" class="form-control" [ngClass]="{ 'is-invalid': submitted && a.get('name').errors?.required }" formControlName="name" maxlength="50" placeholder="name" name="name">
+                                                <input type="text" class="form-control" [ngClass]="{ 'is-invalid': submitted && a.get('name').errors?.required }" formControlName="name" maxlength="50" placeholder="name" name="name" [readonly]="nameDisable">
 
                                             </div>
                                         </div>

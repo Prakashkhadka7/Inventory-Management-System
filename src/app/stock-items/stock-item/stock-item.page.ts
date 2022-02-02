@@ -1,9 +1,8 @@
-import { Router, ActivatedRoute } from '@angular/router';
 import { Component, OnInit } from '@angular/core';
-import { FormGroup, FormBuilder, Validators, FormArray } from '@angular/forms';
+import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { ActivatedRoute, Router } from '@angular/router';
 import { MainService } from '../../services/main.service';
 import { PublicService } from '../../services/public.service';
-import NepaliDatepicker from 'nepali-datepicker-and-dateinput';
 
 @Component({
   selector: 'app-stock-item',
@@ -11,8 +10,11 @@ import NepaliDatepicker from 'nepali-datepicker-and-dateinput';
   styleUrls: ['./stock-item.page.scss'],
 })
 export class StockItemPage implements OnInit {
+  selectedCode: any;
+  codeList: any;
   itemId: any;
   isAddButtonDisable: boolean = false;
+  nameDisable: boolean = false;
   constructor(
     private router: Router,
     private actRoute: ActivatedRoute,
@@ -36,12 +38,11 @@ export class StockItemPage implements OnInit {
         [Validators.required]
       ),
     });
-    if(this.itemId !== '0'){
+    if (this.itemId !== '0') {
       this.isAddButtonDisable = true;
     }
     this.showPage = true;
   }
-
 
   createItem() {
     return this.formBuilder.group({
@@ -57,6 +58,19 @@ export class StockItemPage implements OnInit {
 
   returnBack() {
     this.router.navigate(['/stockitems'], { replaceUrl: true });
+  }
+
+  onCodeSelect(event, i) {
+    console.log(event);
+    // this.actRoute
+    this.addItemsForm.get('itemsArray')['controls'][i].patchValue({
+      name: event.name,
+    });
+    if (event.name !== '' || event.name !== null || event.name !== undefined) {
+      this.nameDisable = true;
+    } else {
+      this.nameDisable = false;
+    }
   }
 
   delete() {
@@ -76,23 +90,55 @@ export class StockItemPage implements OnInit {
       });
   }
 
-  ionViewDidEnter(){
-
+  async ionViewDidEnter() {
+    await this.getCodeList();
   }
 
-updateTotal(i){
-// setTimeout(() => {
-//   this.addItemsForm.get('itemsArray')['controls'][i].patchValue({
-//     totalAmount : this.addItemsForm.value.itemsArray[i].quantity * this.addItemsForm.value.itemsArray[i].pricePer
-//   });
-// }, 50);
-
-  if(this.addItemsForm.value.itemsArray[i].quantity != null && this.addItemsForm.value.itemsArray[i].quantity != '' && this.addItemsForm.value.itemsArray[i].pricePer != null && this.addItemsForm.value.itemsArray[i].pricePer != ''){
-    this.addItemsForm.get('itemsArray')['controls'][i].patchValue({
-      totalAmount : this.addItemsForm.value.itemsArray[i].quantity * this.addItemsForm.value.itemsArray[i].pricePer
-    })
+  async getCodeList() {
+    this.publicService.loadingPresent();
+    try {
+      let res = await this.mainService.getItemsCreated(
+        '',
+        'asc',
+        'name',
+        0,
+        1,
+        ''
+      );
+      if (res) {
+        this.codeList = res.body;
+      }
+    } catch (error) {
+      this.publicService.dismiss();
+    }
   }
-}
+
+  addTagFn(name) {
+    let tempName = name;
+    tempName.replace(/ /g, '');
+    return { code: tempName };
+  }
+
+  updateTotal(i) {
+    // setTimeout(() => {
+    //   this.addItemsForm.get('itemsArray')['controls'][i].patchValue({
+    //     totalAmount : this.addItemsForm.value.itemsArray[i].quantity * this.addItemsForm.value.itemsArray[i].pricePer
+    //   });
+    // }, 50);
+
+    if (
+      this.addItemsForm.value.itemsArray[i].quantity != null &&
+      this.addItemsForm.value.itemsArray[i].quantity != '' &&
+      this.addItemsForm.value.itemsArray[i].pricePer != null &&
+      this.addItemsForm.value.itemsArray[i].pricePer != ''
+    ) {
+      this.addItemsForm.get('itemsArray')['controls'][i].patchValue({
+        totalAmount:
+          this.addItemsForm.value.itemsArray[i].quantity *
+          this.addItemsForm.value.itemsArray[i].pricePer,
+      });
+    }
+  }
 
   onSubmit() {
     this.submitted = true;
@@ -101,23 +147,23 @@ updateTotal(i){
       return;
     }
     let counterTotal = 0;
-    this.addItemsForm.value.itemsArray.forEach(element => {
-      if(element.totalAmount == 0 || element.totalAmount == null){
+    this.addItemsForm.value.itemsArray.forEach((element) => {
+      if (element.totalAmount == 0 || element.totalAmount == null) {
         counterTotal++;
       }
-      if(element.totalAmount != element.quantity * element.pricePer ){
-        counterTotal++
+      if (element.totalAmount != element.quantity * element.pricePer) {
+        counterTotal++;
       }
     });
-    if(counterTotal !=0){
-      this.publicService.presentAlert('Error in total calculation.')
-      return
+    if (counterTotal != 0) {
+      this.publicService.presentAlert('Error in total calculation.');
+      return;
     }
     try {
       this.mainService.addNewItem(this.addItemsForm.value.itemsArray);
-      this.publicService.presentToast('Items added successfully.')
+      this.publicService.presentToast('Items added successfully.');
     } catch (err) {
-      this.publicService.presentAlert(err)
+      this.publicService.presentAlert(err);
       //  this.publicService.log(err, this.publicService.LOG);
     }
     console.log(this.addItemsForm.value);

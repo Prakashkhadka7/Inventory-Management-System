@@ -5,22 +5,18 @@
     <div style="padding-left: 20px; padding-right: 20px;overflow:auto" *ngIf="showPage">
         <ion-grid class="content-header ion-no-padding">
             <ion-row class="ion-justify-content-center ion-align-items-center">
-                <ion-col style="padding-left: 30px;" size-sm="6" size-md="6" size-lg="6">
+                <ion-col size-sm="6" size-md="6" size-lg="6">
                     <ion-item lines="none">
                         <ion-icon color="primary" name="grid" style="font-size: 20px;"></ion-icon>
                         <ion-title style="padding-left: 5px;">Due khaata</ion-title>
                     </ion-item>
                 </ion-col>
-                <!-- <ion-col class="ion-no-padding" size-sm="5" size-md="5" size-lg="5"></ion-col> -->
                 <ion-col class="ion-no-padding">
-                    <!-- <ion-button color="primary">
-Month to date
-</ion-button> -->
                     <ion-toolbar>
                         <ion-buttons slot="end">
-                            <ion-button fill="outline" color="primary" margin-vertical class="bg-blue buttonsWithBorder" (click)="onSubmit()">
+                            <!-- <ion-button fill="outline" color="primary" margin-vertical class="bg-blue buttonsWithBorder" (click)="onSubmit()">
                                 Save<span>&nbsp;&nbsp;<ion-icon color="primary"  size="small" name="save"></ion-icon></span>
-                            </ion-button>
+                            </ion-button> -->
 
                             <!-- <ion-button fill="outline" color="primary" margin-vertical class="bg-blue buttonsWithBorder" (click)="delete()" [disabled]="this.itemId === '0'">
                                 Delete<span>&nbsp;&nbsp;<ion-icon color="primary"  size="small" name="trash"></ion-icon></span>
@@ -40,7 +36,20 @@ Month to date
                 <legend style="float: none !important;">Due khaata calculation</legend>
                 <div class="form-div">
                     <ion-row class="ion-align-items-center ion-justify-content-start margin-X padding-V-row ion-margin-top">
-                        <ion-col class="ion-no-padding" size-md="3.25" size-sm="10" size-xs="10">
+                        <ion-col class="ion-no-padding" offset="9.75" size-md="2.25" size-sm="10" size-xs="10">
+                            <div class="label-formInputAddnew">
+                                <!-- <ion-text class="font-size-Text">Pay Amount
+                                </ion-text> -->
+                            </div>
+                            <div class="ion-justify-content-between">
+                                <ion-button fill="outline" color="primary" margin-vertical class="bg-blue buttonsWithBorder" (click)="payDue()">
+                                    Pay Due<span>&nbsp;&nbsp;<ion-icon color="primary"  size="small" name="wallet"></ion-icon></span>
+                                </ion-button>
+                            </div>
+                        </ion-col>
+                    </ion-row>
+                    <ion-row class="ion-align-items-center ion-justify-content-start margin-X padding-V-row ion-margin-top">
+                        <ion-col class="ion-no-padding" size-md="3" size-sm="10" size-xs="10">
                             <div class="label-formInputAddnew">
                                 <ion-text class="font-size-Text">Select Customer
                                 </ion-text>
@@ -53,7 +62,7 @@ Month to date
                                 </div>
                             </div>
                         </ion-col>
-                        <ion-col class="ion-no-padding" offset="0.25" size-md="3.25" size-sm="10" size-xs="10">
+                        <ion-col class="ion-no-padding" offset="0.25" size-md="3" size-sm="10" size-xs="10">
                             <div class="label-formInputAddnew">
                                 <ion-text class="font-size-Text">Select Bill No
                                 </ion-text>
@@ -65,9 +74,9 @@ Month to date
                                 </div>
                             </div>
                         </ion-col>
-                        <ion-col class="ion-no-padding" offset="0.25" size-md="3.25" size-sm="10" size-xs="10">
+                        <ion-col class="ion-no-padding" offset="0.25" size-md="3" size-sm="10" size-xs="10">
                             <div class="label-formInputAddnew">
-                                <ion-text class="font-size-Text">Due Amount
+                                <ion-text class="font-size-Text">Total Due Amount
                                 </ion-text>
                             </div>
                             <div class="ion-justify-content-between">
@@ -77,11 +86,40 @@ Month to date
                             </div>
                         </ion-col>
 
+                        <ion-col class="ion-no-padding" offset="0.25" size-md="2.25" size-sm="10" size-xs="10">
+                            <div class="label-formInputAddnew">
+                                <ion-text class="font-size-Text">Pay Amount
+                                </ion-text>
+                            </div>
+                            <div class="ion-justify-content-between">
+                                <div class="input-section-form ">
+                                    <input type="number" class="form-control" [(ngModel)]="paidAmount" maxlength="50" placeholder="Pay amount" name="paidAmount">
+                                </div>
+                            </div>
+                        </ion-col>
+
                     </ion-row>
 
+                    <ion-row style="margin-top: 20px;" *ngIf="this.dueDetails.length !== 0">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Customer name</th>
+                                    <th scope="col">Due</th>
+                                    <th scope="col">Pay</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let item of dueDetails">
+                                    <td>{{item.fullName}}</td>
+                                    <td>{{item.due}}</td>
+                                    <td>{{item.pay}}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </ion-row>
                 </div>
             </fieldset>
         </ion-grid>
     </div>
-
 </ion-content>

@@ -16,10 +16,11 @@ export class DuekhaataPage implements OnInit {
   showPage: boolean = false;
   customerSelected: boolean = false;
   billList: any;
+  paidAmount: any;
   selectedBillById: any;
   dueAmount: any;
   selectedBillId: any;
-  dueDetails: any;
+  dueDetails: any[] = [];
   constructor(
     public publicService: PublicService,
     private mainService: MainService,
@@ -54,6 +55,7 @@ export class DuekhaataPage implements OnInit {
       if (res) {
         console.log(res);
         this.dueDetails = JSON.parse(JSON.stringify(res));
+        this.dueAmount = this.dueDetails[this.dueDetails.length - 1].due;
       }
     } catch (error) {
       this.publicService.dismiss();
@@ -93,6 +95,21 @@ export class DuekhaataPage implements OnInit {
   }
 
   onSubmit() {}
+
+  async payDue() {
+    let data = {
+      customer_id: this.selectedCustomerId,
+      pay: this.payDue,
+    };
+    this.publicService.loadingPresent();
+    try {
+      let res = await this.mainService.payDue(data, this.selectedBillId);
+      this.publicService.presentToast(res['Message']);
+      this.publicService.dismiss();
+    } catch (error) {
+      this.publicService.dismiss();
+    }
+  }
 
   returnBack() {
     this.router.navigate(['/duekhaatas'], { replaceUrl: true });

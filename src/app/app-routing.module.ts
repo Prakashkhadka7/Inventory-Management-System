@@ -1,8 +1,6 @@
 import { NgModule } from '@angular/core';
 import { PreloadAllModules, RouterModule, Routes } from '@angular/router';
 import { AuthGuard } from './_helpers/authguard';
-import { SoldItemsPageModule } from './sold-items/sold-items.module';
-import { SupplierPageModule } from './suppliers/supplier/supplier.module';
 
 const routes: Routes = [
   { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
@@ -34,6 +32,13 @@ const routes: Routes = [
     canActivate: [AuthGuard],
   },
   {
+    path: 'customer/:id',
+    loadChildren: () =>
+      import('./customers/customer/customer.module').then(
+        (m) => m.CustomerPageModule
+      ),
+  },
+  {
     path: 'customers',
     loadChildren: () =>
       import('./customers/customers.module').then((m) => m.CustomersPageModule),
@@ -54,20 +59,37 @@ const routes: Routes = [
   },
   {
     path: 'duekhaatas',
-    loadChildren: () => import('./duekhaatas/duekhaatas.module').then( m => m.DuekhaatasPageModule)
+    loadChildren: () =>
+      import('./duekhaatas/duekhaatas.module').then(
+        (m) => m.DuekhaatasPageModule
+      ),
   },
   {
     path: 'duekhaata/:id',
-    loadChildren: () => import('./duekhaatas/duekhaata/duekhaata.module').then( m => m.DuekhaataPageModule)
+    loadChildren: () =>
+      import('./duekhaatas/duekhaata/duekhaata.module').then(
+        (m) => m.DuekhaataPageModule
+      ),
   },
   {
     path: 'suppliers',
-    loadChildren: () => import('./suppliers/suppliers.module').then( m => m.SuppliersPageModule)
+    loadChildren: () =>
+      import('./suppliers/suppliers.module').then((m) => m.SuppliersPageModule),
   },
   {
     path: 'supplier/:id',
-    loadChildren: () => import('./suppliers/supplier/supplier.module').then( m => m.SupplierPageModule)
-  }
+    loadChildren: () =>
+      import('./suppliers/supplier/supplier.module').then(
+        (m) => m.SupplierPageModule
+      ),
+  },
+  {
+    path: 'total-calculations',
+    loadChildren: () =>
+      import('./total-calculations/total-calculations.module').then(
+        (m) => m.TotalCalculationsPageModule
+      ),
+  },
 ];
 @NgModule({
   imports: [

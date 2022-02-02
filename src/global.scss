@@ -1007,6 +1007,10 @@ input.searchTerm::placeholder {
     }
 }
 
+.ng-dropdown-panel .ng-dropdown-panel-items {
+    max-height: 160px !important;
+}
+
 // .ng-select.ng-select-single .ng-select-container {
 //     background-color: green;
 //     border-color: red;

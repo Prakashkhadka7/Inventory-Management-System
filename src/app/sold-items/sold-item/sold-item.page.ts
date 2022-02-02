@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { Router, ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { MainService } from 'src/app/services/main.service';
 import { PublicService } from 'src/app/services/public.service';
 
@@ -69,9 +69,8 @@ export class SoldItemPage implements OnInit {
         ''
       );
       if (res) {
-        console.log(res);
-        this.codeList = JSON.parse(JSON.stringify(res));
-        this.codeList = res;
+        // this.codeList = JSON.parse(JSON.stringify(res.body));
+        this.codeList = res.body;
       }
     } catch (error) {
       this.publicService.dismiss();

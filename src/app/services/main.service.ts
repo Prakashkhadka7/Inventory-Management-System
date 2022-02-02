@@ -100,6 +100,12 @@ export class MainService {
       .toPromise();
   }
 
+  payDue(data, billId) {
+    return this.http
+      .post(`${environment.apiUrl}/duebook/${billId}`, data)
+      .toPromise();
+  }
+
   getBillByCustomer(id): Promise<any> {
     return this.http.get(`${environment.apiUrl}/bill/` + id).toPromise();
   }
