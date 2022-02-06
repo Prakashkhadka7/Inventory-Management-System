@@ -1,16 +1,18 @@
-/* eslint-disable @angular-eslint/no-empty-lifecycle-method */
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { PopoverController } from '@ionic/angular';
-import { ProfilepopoverComponent } from '../shared/components/profilepopover/profilepopover.component';
+import { PublicService } from 'src/app/services/public.service';
+import { ProfilepopoverComponent } from 'src/app/shared/components/profilepopover/profilepopover.component';
 
 @Component({
   selector: 'app-dashboard',
-  templateUrl: './dashboard.component.html',
-  styleUrls: ['./dashboard.component.css'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './dashboard.page.html',
+  styleUrls: ['./dashboard.page.scss'],
 })
-export class DashboardComponent implements OnInit {
-  constructor(public popoverController: PopoverController) {}
+export class DashboardPage implements OnInit {
+  constructor(
+    public popoverController: PopoverController,
+    public publicService: PublicService
+  ) {}
   ngOnInit(): void {}
 
   async presentPopover(ev: any) {

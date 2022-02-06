@@ -9,6 +9,10 @@
         "*.ts"
       ],
       "parserOptions": {
+        "ecmaVersion": 6,
+        "ecmaFeatures": {
+          "experimentalObjectRestSpread": true
+        },
         "project": [
           "tsconfig.json",
           "e2e/tsconfig.json"
@@ -28,7 +32,9 @@
             "style": "camelCase"
           }
         ],
-        "@typescript-eslint/tslint/config": ["off"],
+        "@typescript-eslint/tslint/config": [
+          "off"
+        ],
         "@typescript-eslint/no-empty-function": "off",
         "@angular-eslint/component-class-suffix": "off",
         "@angular-eslint/no-empty-lifecycle-method": "off"

@@ -8,12 +8,13 @@ import { PublicService } from '../services/public.service';
   styleUrls: ['./total-calculations.page.scss'],
 })
 export class TotalCalculationsPage implements OnInit {
-  selectedItemId: any;
+  selectedCode: any;
   date: any;
   submitted: boolean = false;
   itemList: any;
   codeList: any;
   totaloptionSelect: boolean = true;
+  totalPrice: any;
   constructor(
     public publicService: PublicService,
     private mainService: MainService
@@ -49,24 +50,53 @@ export class TotalCalculationsPage implements OnInit {
   changeSubmitflag() {
     this.submitted = false;
   }
+  ionViewDidLeave() {
+    this.date = '';
+    this.selectedCode = '';
+  }
 
-  calculateTotal() {
+  async calculateTotal() {
     this.submitted = true;
     if (
       this.date == '' ||
       this.date == null ||
       this.date == undefined ||
-      this.selectedItemId == '' ||
-      this.selectedItemId == null ||
-      this.selectedItemId == undefined
+      this.selectedCode == '' ||
+      this.selectedCode == null ||
+      this.selectedCode == undefined
     ) {
       this.publicService.scrollintoToError();
       return;
     }
-    this.publicService.loadingPresent();
-    try {
-    } catch (error) {
-      this.publicService.dismiss();
+    let tempDate;
+    var formattedDate = new Date(`${this.date}`);
+    tempDate =
+      formattedDate.getFullYear() +
+      '/' +
+      (formattedDate.getMonth() > 8
+        ? formattedDate.getMonth() + 1
+        : '0' + (formattedDate.getMonth() + 1)) +
+      '/' +
+      (formattedDate.getDate() > 9
+        ? formattedDate.getDate()
+        : '0' + formattedDate.getDate());
+
+    if (this.totaloptionSelect == false) {
+      this.publicService.loadingPresent();
+      try {
+        let res = await this.mainService.getTotalofeachOrder(
+          this.selectedCode,
+          tempDate
+        );
+        if (res) {
+          this.totalPrice = res;
+          this.publicService.presentAlert(
+            `The total amount of items sold is Rs.${res}`
+          );
+        }
+      } catch (error) {
+        this.publicService.dismiss();
+      }
     }
   }
 }

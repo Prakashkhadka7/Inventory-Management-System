@@ -1,5 +1,9 @@
-import { Injectable } from '@angular/core';
-import { AlertController, LoadingController, ToastController } from '@ionic/angular';
+import { EventEmitter, Injectable } from '@angular/core';
+import {
+  AlertController,
+  LoadingController,
+  ToastController,
+} from '@ionic/angular';
 import { Subject } from 'rxjs';
 
 @Injectable({
@@ -17,8 +21,15 @@ export class PublicService {
   searchTextValue: Subject<any> = new Subject();
   loadingIndicator: boolean;
   pageLimitOptions = [{ value: 20 }, { value: 50 }, { value: 100 }];
+  showSideMenu: boolean = true;
+  public onToggle: EventEmitter<any> = new EventEmitter<any>();
+  public onResize: EventEmitter<any> = new EventEmitter<any>();
 
-  constructor(private alertCtrl: AlertController,private toastCtrl: ToastController,private loadingController : LoadingController) {
+  constructor(
+    private alertCtrl: AlertController,
+    private toastCtrl: ToastController,
+    private loadingController: LoadingController
+  ) {
     if (localStorage.accessToken) {
       this.isLoggedIn = true;
       console.log('Logged In value', this.isLoggedIn);
@@ -75,16 +86,16 @@ export class PublicService {
 
   //     await alert.present();
   // }
-async presentToast(message) {
+  async presentToast(message) {
     let toast = await this.toastCtrl.create({
       message: message,
       duration: 2500,
       cssClass: 'custom-toast',
-      position: 'top'
+      position: 'top',
     });
 
-   await toast.present();
-   await toast.onDidDismiss();
+    await toast.present();
+    await toast.onDidDismiss();
   }
 
   alertBeforeConfirmation() {
@@ -136,11 +147,19 @@ async presentToast(message) {
       message: 'Click the backdrop to dismiss early...',
       translucent: true,
       cssClass: 'custom-class custom-loading',
-      backdropDismiss: true
+      backdropDismiss: true,
     });
     await loading.present();
 
     const { role, data } = await loading.onDidDismiss();
     console.log('Loading dismissed with role:', role);
   }
+
+  customActivityListSelectOptions: any = {
+    cssClass: 'custom-select-interface',
+  };
+
+  customActivityListUrgencySelectOptions: any = {
+    cssClass: 'custom-urgency-select-interface',
+  };
 }

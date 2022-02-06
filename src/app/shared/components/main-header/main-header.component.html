@@ -2,8 +2,12 @@
 <ion-grid class="ion-no-padding" style="background-color: #222450;">
     <ion-row class="ion-no-padding">
         <ion-col class="ion-no-padding">
-
-            <ion-toolbar [color]="currentColor">
+            <ion-toolbar>
+                <ion-buttons slot="start" *ngIf="!publicService.showSideMenu" class="bg-blue" style="margin-left: 6px;">
+                    <ion-button popper="Menu" (click)="menuToggler()" color="primary">
+                        <ion-icon slot="icon-only" name="menu"></ion-icon>
+                    </ion-button>
+                </ion-buttons>
                 <div class="searchBar">
                     <input id="searchQueryInput" type="text" name="searchQueryInput" placeholder="Search" value="" />
                     <button id="searchQuerySubmit" type="submit" name="searchQuerySubmit">
@@ -24,9 +28,7 @@
                 </ion-buttons>
             </ion-toolbar>
         </ion-col>
-        <!-- <ion-col class="ion-no-padding">
 
-          </ion-col> -->
     </ion-row>
 
 </ion-grid>

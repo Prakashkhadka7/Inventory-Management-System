@@ -1,9 +1,199 @@
-<ion-header>
-  <ion-toolbar>
-    <ion-title>customer</ion-title>
-  </ion-toolbar>
-</ion-header>
+<app-main-header>
 
+</app-main-header>
 <ion-content>
 
+  <div style=" padding-right: 20px;overflow:auto">
+    <ion-grid class="content-header ion-no-padding">
+      <ion-row class="ion-justify-content-center ion-align-items-center">
+        <ion-col size-sm="6" size-md="6" size-lg="6">
+          <ion-item lines="none">
+            <ion-icon color="primary" name="grid" style="font-size: 20px;"></ion-icon>
+            <ion-title style="padding-left: 5px;">Add customer</ion-title>
+          </ion-item>
+        </ion-col>
+        <ion-col class="ion-no-padding">
+          <ion-toolbar>
+            <ion-buttons slot="end">
+              <ion-button fill="outline" color="primary" margin-vertical class="bg-blue buttonsWithBorder"
+                (click)="onSubmit()">
+                Save<span>&nbsp;&nbsp;<ion-icon color="primary" size="small" name="save"></ion-icon></span>
+              </ion-button>
+
+              <ion-button fill="outline" color="primary" margin-vertical class="bg-blue buttonsWithBorder"
+                (click)="delete()" [disabled]="this.itemId === '0'">
+                Delete<span>&nbsp;&nbsp;<ion-icon color="primary" size="small" name="trash"></ion-icon></span>
+              </ion-button>
+              <ion-button fill="outline" color="primary" margin-vertical class="bg-blue buttonsWithBorder"
+                (click)="returnBack()">
+                Back <span>&nbsp;&nbsp;<ion-icon color="primary" size="small" name="arrow-back-outline"></ion-icon>
+                </span>
+              </ion-button>
+            </ion-buttons>
+          </ion-toolbar>
+        </ion-col>
+      </ion-row>
+
+      <form *ngIf="showPage" [formGroup]="customerForm" (ngSubmit)="onSubmit()">
+
+        <fieldset>
+          <legend style="float: none !important;">New Customer</legend>
+          <div class="form-div">
+            <!-- <ion-row class="ion-align-items-center ion-justify-content-end" style="margin-bottom: 15px;">
+                            <ion-button fill="outline" margin-vertical class="bg-blue buttonsWithBorder" (click)="addItem()" [disabled]="this.isAddButtonDisable">
+                                Add new<span>&nbsp;&nbsp;<ion-icon color="secondary"  size="small" name="add"></ion-icon></span>
+                            </ion-button>
+                        </ion-row> -->
+            <div
+              style="padding: 0px 10px 15px 15px;border-radius: 10px;border: 2px solid #2596BE;margin:10px 0 20px 0px">
+              <div>
+                <!-- <ion-row *ngIf="i!==0" class="ion-align-items-center ion-justify-content-end" style="margin-top: 15px;">
+                  <ion-button fill="outline" margin-vertical class="bg-blue buttonsWithBorder"
+                    (click)="deleteItemRow(i)">
+                    Delete<span>&nbsp;&nbsp;<ion-icon color="secondary" size="small" name="trash"></ion-icon></span>
+                  </ion-button>
+                </ion-row> -->
+                <ion-row class="ion-align-items-center ion-justify-content-start margin-X padding-V-row ion-margin-top">
+
+                  <ion-col class="ion-no-padding left-margin-form" size-md="3.25" size-sm="10" size-xs="10">
+                    <div class="label-formInputAddnew">
+                      <ion-text class="font-size-Text">Code
+                      </ion-text>
+
+                    </div>
+                    <div class="ion-justify-content-between">
+                      <div class="input-section-form ">
+
+
+                        <input type="number" id="nepali-datepicker" class="form-control"
+                          [ngClass]="{ 'is-invalid': submitted && customerForm.get('phone').errors?.required }"
+                          formControlName="phone" maxlength="50" placeholder="Enter phone number" name="phone">
+                        <!-- <ng-select [selectOnTab]="true" [addTag]="addTagFn" [hideSelected]="true" class="custom"
+                          placeholder="Select item" [items]="codeList" bindLabel="code" bindValue="code"
+                          formControlName="code" (change)="onCodeSelect($event,i)"
+                          [ngClass]="{ 'is-invalid': submitted && customerForm.get('code').errors?.required}">
+                          <ng-template ng-tag-tmp let-search="searchTerm">
+                            <b>Create code</b>: {{search}}
+                          </ng-template>
+                        </ng-select> -->
+                      </div>
+                    </div>
+
+                  </ion-col>
+
+                  <ion-col class="ion-no-padding left-margin-form" size-md="3.25" offset="0.25" size-sm="10"
+                    size-xs="10">
+                    <div class="label-formInputAddnew">
+                      <ion-text class="font-size-Text">First name
+                      </ion-text>
+                    </div>
+                    <div class="ion-justify-content-between ">
+                      <div class="input-section-form ">
+                        <input type="text" class="form-control"
+                          [ngClass]="{ 'is-invalid': submitted && customerForm.get('firstname').errors?.required }"
+                          formControlName="firstname" maxlength="50" placeholder="First name" name="firstname">
+
+                      </div>
+                    </div>
+                  </ion-col>
+
+                  <ion-col class="ion-no-padding left-margin-form" size-md="3.25" offset="0.25" size-sm="10"
+                    size-xs="10">
+
+                    <div class="label-formInputAddnew">
+                      <ion-text class="font-size-Text">Middle name
+                      </ion-text>
+
+                    </div>
+                    <div class="ion-justify-content-between ">
+                      <div class="input-section-form ">
+                        <input type="text" class="form-control"
+                          [ngClass]="{ 'is-invalid': submitted && customerForm.get('middlename').errors?.required }"
+                          formControlName="middlename" maxlength="50" placeholder="Middle name" name="middlename">
+                      </div>
+                    </div>
+                  </ion-col>
+                </ion-row>
+                <ion-row class="ion-align-items-center ion-justify-content-start margin-X padding-V-row ion-margin-top">
+                  <ion-col class="ion-no-padding left-margin-form" size-md="3.25" size-sm="10" size-xs="10">
+                    <div class="label-formInputAddnew">
+                      <ion-text class="font-size-Text">Last name
+                      </ion-text>
+                    </div>
+
+                    <div class="ion-justify-content-between ">
+                      <div class="input-section-form ">
+                        <input type="number" autocomplete="off" class="form-control"
+                          [ngClass]="{ 'is-invalid': submitted && customerForm.get('lastname').errors?.required }"
+                          formControlName="lastname" maxlength="50" placeholder="Last name" name="lastname">
+                      </div>
+                    </div>
+                  </ion-col>
+
+                  <ion-col class="ion-no-padding left-margin-form" size-md="3.25" offset="0.25" size-sm="10"
+                    size-xs="10">
+                    <div class="label-formInputAddnew">
+                      <ion-text class="font-size-Text">Email
+                      </ion-text>
+
+                    </div>
+
+                    <div class="ion-justify-content-between ">
+                      <div class="input-section-form ">
+                        <input type="number" class="form-control" formControlName="email" maxlength="50"
+                          placeholder="Email" name="email">
+                      </div>
+                    </div>
+                  </ion-col>
+
+                  <ion-col class="ion-no-padding left-margin-form" size-md="3.25" offset="0.25" size-sm="10"
+                    size-xs="10">
+                    <div class="label-formInputAddnew">
+                      <ion-text class="font-size-Text">Address
+                      </ion-text>
+
+                    </div>
+                    <div class="ion-justify-content-between ">
+                      <div class="input-section-form ">
+                        <input type="text" class="form-control" formControlName="address" maxlength="50"
+                          placeholder="address" name="address">
+                      </div>
+                    </div>
+                  </ion-col>
+
+                </ion-row>
+                <ion-row class="ion-align-items-center ion-justify-content-start margin-X padding-V-row ion-margin-top">
+                  <ion-col class="ion-no-padding left-margin-form" size-md="3.25" size-sm="10" size-xs="10">
+                    <div class="label-formInputAddnew">
+                      <ion-text class="font-size-Text">Phone
+                      </ion-text>
+                    </div>
+                    <div class="ion-justify-content-between ">
+                      <div class="input-section-form ">
+                        <input type="number" id="nepali-datepicker" class="form-control"
+                          [ngClass]="{ 'is-invalid': submitted && customerForm.get('phone').errors?.required }"
+                          formControlName="phone" maxlength="50" placeholder="Enter phone number" name="phone">
+                      </div>
+                    </div>
+                  </ion-col>
+                  <!-- <ion-col class="ion-no-padding" size-md="3.25" size-sm="10" size-xs="10">
+                    <div class="label-formInputAddnew">
+                      <ion-text class="font-size-Text">
+                      </ion-text>
+                    </div>
+                    <ion-button style="margin-top: 18px;" fill="outline" margin-vertical
+                      class="bg-blue buttonsWithBorder" (click)="updateTotal(i)">
+                      Calculate Total
+                    </ion-button>
+                  </ion-col> -->
+
+                </ion-row>
+
+              </div>
+            </div>
+          </div>
+        </fieldset>
+      </form>
+    </ion-grid>
+  </div>
 </ion-content>

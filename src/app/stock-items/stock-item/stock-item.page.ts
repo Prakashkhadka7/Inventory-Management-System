@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
+import { DateFormatter } from 'src/app/shared/directive/custom-nepali-date-picker/datepicker/types';
 import { MainService } from '../../services/main.service';
 import { PublicService } from '../../services/public.service';
 
@@ -29,6 +30,8 @@ export class StockItemPage implements OnInit {
   //  spaceCheck:boolean = false;
   addItemsForm: FormGroup;
   itemsArray: FormArray;
+  language: any = 'ne';
+  date: any;
 
   ngOnInit(): void {
     this.itemId = this.actRoute.snapshot.params['id'];
@@ -72,6 +75,10 @@ export class StockItemPage implements OnInit {
       this.nameDisable = false;
     }
   }
+
+  formatter: DateFormatter = (date) => {
+    return `${date.year} साल, ${date.month} महिना, ${date.day} गते`;
+  };
 
   delete() {
     this.publicService
@@ -177,5 +184,9 @@ export class StockItemPage implements OnInit {
   deleteItemRow(index: number) {
     const add = this.addItemsForm.get('itemsArray') as FormArray;
     add.removeAt(index);
+  }
+
+  show(event) {
+    console.log(event);
   }
 }

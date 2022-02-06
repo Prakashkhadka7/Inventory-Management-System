@@ -1,15 +1,20 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { PopoverController } from '@ionic/angular';
+import { PublicService } from '../../../services/public.service';
 import { ProfilepopoverComponent } from '../profilepopover/profilepopover.component';
 
 @Component({
   selector: 'app-main-header',
   templateUrl: './main-header.component.html',
   styleUrls: ['./main-header.component.css'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MainHeaderComponent implements OnInit {
-  constructor(public popoverController: PopoverController) {}
+  constructor(
+    public popoverController: PopoverController,
+    public publicService: PublicService
+  ) {
+    console.log(this.publicService.showSideMenu);
+  }
   currentColor: string = '#23195c';
   ngOnInit(): void {}
 
@@ -25,5 +30,14 @@ export class MainHeaderComponent implements OnInit {
 
     const { role } = await popover.onDidDismiss();
     console.log('onDidDismiss resolved with role', role);
+  }
+
+  menuToggler() {
+    this.publicService.showSideMenu = !this.publicService.showSideMenu;
+    this.publicService.onToggle.emit('toggled');
+    if (this.publicService.showSideMenu)
+      this.publicService.customActivityListSelectOptions.cssClass =
+        'custom-select-interface';
+    else this.publicService.customActivityListSelectOptions.cssClass = '';
   }
 }

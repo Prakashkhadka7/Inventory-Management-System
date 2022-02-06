@@ -111,4 +111,9 @@ export class MainService {
   }
 
   // /due/getdue?customerId=1&billId=10
+  getTotalofeachOrder(code, date): Promise<any> {
+    return this.http
+      .get(`${environment.apiUrl}/totalorder?code=${code}&date=${date}`)
+      .toPromise();
+  }
 }

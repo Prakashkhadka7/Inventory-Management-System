@@ -3,85 +3,95 @@
 </app-main-header>
 
 <ion-content>
-    <ion-row class="ion-justify-content-center ion-align-items-center">
-        <ion-col size-sm="6" size-md="6" size-lg="6">
-            <ion-item lines="none">
-                <ion-icon color="primary" name="grid" style="font-size: 20px;"></ion-icon>
-                <ion-title style="padding-left: 5px;">Ordered items</ion-title>
-            </ion-item>
-        </ion-col>
-        <!-- <ion-col class="ion-no-padding" size-sm="5" size-md="5" size-lg="5"></ion-col> -->
-        <ion-col class="ion-no-padding">
-            <!-- <ion-button color="primary">
-Month to date
-</ion-button> -->
-            <ion-toolbar>
-                <ion-buttons slot="end">
-                    <input id="searchIntable" type="text" [(ngModel)]="publicService.searchText" name="search" placeholder="Search" (keydown.enter)="search()" />
-                    <ion-button fill="outline" color="primary" margin-vertical class="bg-blue buttonsWithBorder" (click)="search()">
-                        <span><ion-icon color="primary"  size="small" name="search"></ion-icon></span>
-                    </ion-button>
-                    <ion-button fill="outline" color="primary" margin-vertical class="bg-blue buttonsWithBorder" (click)="addSoldItem()">
-                        Add<span>&nbsp;&nbsp;<ion-icon color="primary"  size="small" name="add"></ion-icon></span>
-                    </ion-button>
-                    <ion-button fill="outline" color="primary" margin-vertical class="bg-blue buttonsWithBorder" (click)="delete()" [disabled]="this.itemsSelected.length === 0">
-                        Delete<span>&nbsp;&nbsp;<ion-icon color="primary"  size="small" name="trash"></ion-icon></span>
-                    </ion-button>
-                </ion-buttons>
-            </ion-toolbar>
-        </ion-col>
-    </ion-row>
+  <ion-row class=" ion-align-items-center">
+    <ion-col size-sm="4" size-md="4" size-lg="6">
+      <ion-item lines="none">
+        <ion-icon color="primary" name="grid" style="font-size: 20px;"></ion-icon>
+        <ion-title style="padding-left: 5px;">Ordered items</ion-title>
+      </ion-item>
+    </ion-col>
+    <ion-col class="ion-no-padding" size-md="6" size-lg="6">
+      <ion-toolbar>
+        <ion-buttons slot="end">
+          <input id="searchIntable" type="text" [(ngModel)]="publicService.searchText" name="search"
+            placeholder="Search" (keydown.enter)="search()" />
+          <ion-button fill="outline" color="primary" margin-vertical class="bg-blue buttonsWithBorder"
+            (click)="search()">
+            <span>
+              <ion-icon color="primary" size="small" name="search"></ion-icon>
+            </span>
+          </ion-button>
+          <ion-button fill="outline" color="primary" margin-vertical class="bg-blue buttonsWithBorder"
+            (click)="addSoldItem()">
+            Add<span>&nbsp;&nbsp;<ion-icon color="primary" size="small" name="add"></ion-icon></span>
+          </ion-button>
+          <ion-button fill="outline" color="primary" margin-vertical class="bg-blue buttonsWithBorder"
+            (click)="delete()" [disabled]="this.itemsSelected.length === 0">
+            Delete<span>&nbsp;&nbsp;<ion-icon color="primary" size="small" name="trash"></ion-icon></span>
+          </ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-col>
+  </ion-row>
 
-    <div class="stored-items-content">
-        <ngx-datatable #table class="material fullscreen data-table" [rows]="rows" [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50" rowHeight="auto" [limit]="page.size" [selected]="selected" [selectionType]="SelectionType.checkbox" [selectAllRowsOnPage]="false"
-            [count]="page.totalElements" [externalPaging]="true" (activate)="onActivate($event)" (select)="onSelect($event)" (sort)="onSort($event)" (page)='setPage($event, (this.publicService.searchText && this.publicService.searchText !== "") ? this.publicService.searchText : "")'
-            *ngIf="showPage">
-            <ngx-datatable-column [width]="30" [sortable]="false" [canAutoResize]="false" [draggable]="false" [resizeable]="false" [headerCheckboxable]="true" [checkboxable]="true" *ngIf="showPage">
-            </ngx-datatable-column>
-            <ngx-datatable-column name="Quantity" prop="quantity" [canAutoResize]="true" [resizeable]="false" *ngIf="showPage">
-            </ngx-datatable-column>
-            <ngx-datatable-column name="Name" prop='name' [canAutoResize]="true" [resizeable]="false" *ngIf="showPage">
+  <div class="stored-items-content">
+    <ngx-datatable #table class="material fullscreen data-table" [rows]="rows" [columnMode]="ColumnMode.force"
+      [headerHeight]="50" [footerHeight]="50" rowHeight="auto" [limit]="page.size" [selected]="selected"
+      [selectionType]="SelectionType.checkbox" [selectAllRowsOnPage]="false" [count]="page.totalElements"
+      [externalPaging]="true" (activate)="onActivate($event)" (select)="onSelect($event)" (sort)="onSort($event)"
+      (page)='setPage($event, (this.publicService.searchText && this.publicService.searchText !== "") ? this.publicService.searchText : "")'
+      *ngIf="showPage">
+      <ngx-datatable-column [width]="30" [sortable]="false" [canAutoResize]="false" [draggable]="false"
+        [resizeable]="false" [headerCheckboxable]="true" [checkboxable]="true" *ngIf="showPage">
+      </ngx-datatable-column>
+      <ngx-datatable-column name="Quantity" prop="quantity" [canAutoResize]="true" [resizeable]="false"
+        *ngIf="showPage">
+      </ngx-datatable-column>
+      <ngx-datatable-column name="Name" prop='name' [canAutoResize]="true" [resizeable]="false" *ngIf="showPage">
 
-            </ngx-datatable-column>
-            <ngx-datatable-column name="Code" prop="code" [canAutoResize]="true" [resizeable]="false" *ngIf="showPage">
-            </ngx-datatable-column>
+      </ngx-datatable-column>
+      <ngx-datatable-column name="Code" prop="code" [canAutoResize]="true" [resizeable]="false" *ngIf="showPage">
+      </ngx-datatable-column>
 
-            <ngx-datatable-column name="Date" prop="date" [canAutoResize]="true" [resizeable]="false" *ngIf="showPage">
-            </ngx-datatable-column>
-            <ngx-datatable-column name="Total Amount" prop='amount' [canAutoResize]="true" [resizeable]="false" *ngIf="showPage">
+      <ngx-datatable-column name="Date" prop="date" [canAutoResize]="true" [resizeable]="false" *ngIf="showPage">
+      </ngx-datatable-column>
+      <ngx-datatable-column name="Total Amount" prop='amount' [canAutoResize]="true" [resizeable]="false"
+        *ngIf="showPage">
 
-            </ngx-datatable-column>
+      </ngx-datatable-column>
 
-            <ngx-datatable-footer>
-                <ng-template ngx-datatable-footer-template let-rowCount="rowCount" let-pageSize="pageSize" let-selectedCount="selectedCount" let-curPage="curPage" let-offset="offset" let-isVisible="isVisible">
+      <ngx-datatable-footer>
+        <ng-template ngx-datatable-footer-template let-rowCount="rowCount" let-pageSize="pageSize"
+          let-selectedCount="selectedCount" let-curPage="curPage" let-offset="offset" let-isVisible="isVisible">
 
-                    <div style="padding: 5px 10px 5px 25px;">
-                        <div>
-                            {{ page.totalElements }} Total
-                        </div>
-                    </div>
+          <div style="padding: 5px 10px 5px 25px;">
+            <div>
+              {{ page.totalElements }} Total
+            </div>
+          </div>
 
-                    <datatable-pager [pagerLeftArrowIcon]="'datatable-icon-left '" [pagerRightArrowIcon]="'datatable-icon-right '" [pagerPreviousIcon]="'datatable-icon-prev '" [pagerNextIcon]="'datatable-icon-skip '" [page]="curPage" [size]="pageSize" [count]="rowCount"
-                        [hidden]="false" (change)="table.onFooterPage($event)">
-                    </datatable-pager>
-                    <div class="paging-info">
-                        <div *ngIf="page.pageNumber+1 === 1">
-                            {{ page.pageNumber+1 }} - {{ page.pageNumber+1 * page.size }}
-                        </div>
-                        <div *ngIf="page.pageNumber+1 !== 1">
-                            {{ (page.pageNumber * page.size )+ 1 }} - {{ ( page.pageNumber + 1 ) * page.size }}
-                        </div>
-                    </div>
-                    <div class="page-limit-container">
-                        <select (change)="onLimitChange($event.target)" class="page-limit">
-                <option *ngFor="let option of this.publicService.pageLimitOptions" [value]="option.value"
-                  [selected]="option.value === currentPageLimit">
-                  {{option.value}}
-                </option>
-              </select>
-                    </div>
-                </ng-template>
-            </ngx-datatable-footer>
-        </ngx-datatable>
-    </div>
+          <datatable-pager [pagerLeftArrowIcon]="'datatable-icon-left '" [pagerRightArrowIcon]="'datatable-icon-right '"
+            [pagerPreviousIcon]="'datatable-icon-prev '" [pagerNextIcon]="'datatable-icon-skip '" [page]="curPage"
+            [size]="pageSize" [count]="rowCount" [hidden]="false" (change)="table.onFooterPage($event)">
+          </datatable-pager>
+          <div class="paging-info">
+            <div *ngIf="page.pageNumber+1 === 1">
+              {{ page.pageNumber+1 }} - {{ page.pageNumber+1 * page.size }}
+            </div>
+            <div *ngIf="page.pageNumber+1 !== 1">
+              {{ (page.pageNumber * page.size )+ 1 }} - {{ ( page.pageNumber + 1 ) * page.size }}
+            </div>
+          </div>
+          <div class="page-limit-container">
+            <select (change)="onLimitChange($event.target)" class="page-limit">
+              <option *ngFor="let option of this.publicService.pageLimitOptions" [value]="option.value"
+                [selected]="option.value === currentPageLimit">
+                {{option.value}}
+              </option>
+            </select>
+          </div>
+        </ng-template>
+      </ngx-datatable-footer>
+    </ngx-datatable>
+  </div>
 </ion-content>

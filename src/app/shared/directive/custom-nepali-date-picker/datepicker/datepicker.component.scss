@@ -1,0 +1,136 @@
+@import '~@angular/cdk/overlay-prebuilt.css';
+
+$blue: #27a4f7;
+$gray: lightgray;
+$vars:(
+  font-family: 'arial, sans-serif',
+  font-size: 14px,
+  container-padding: 8px 5px,
+  container-border-color: $gray,
+  container-border: 1px solid,
+  container-background-color: white,
+  select-height: 24px,
+
+  option-margin: 0 0 7px,
+  option-year-container-margin: 0 10px 0,
+
+  days-size: 40px,
+  weekday-margin: 0 0 5px,
+
+  active-day-color: white,
+  active-day-background: $blue,
+  hover-color: $blue,
+  selected-color: $blue,
+);
+
+// fallback mixin for older browsers
+@mixin var($property, $varName) {
+  #{$property}: map-get($vars, $varName);
+  #{$property}: var(--#{$varName});
+}
+
+.datepicker {
+  z-index: 13000;
+  &__input {
+    display: block;
+  }
+
+  &__container {
+
+    @each $varName,
+    
+    $value in $vars {
+      --#{$varName}: #{$value};
+    }
+
+    display: inline-block;
+    @include var(font-family, font-family);
+    @include var(font-size, font-size);
+    @include var(padding, container-padding);
+    @include var(border, container-border);
+    @include var(border-color, container-border-color);
+    @include var(background-color, container-background-color);
+  }
+
+  &__options {
+
+    &-container {
+      select {
+        @include var(height, select-height);
+      }
+      @include var(margin, option-margin);
+    }
+
+    &-year-container {
+      display: inline-block;
+      @include var(margin, option-year-container-margin);
+    }
+  }
+
+  &__days {
+    display: inline-block;
+    vertical-align: top;
+    text-align: center;
+    @include var(width, days-size);
+  }
+
+  &__weekday {
+    @include var(margin, weekday-margin);
+    font-weight: bold;
+    text-align: center;
+  }
+
+  &__date {
+    @include var(width, days-size);
+    @include var(height, days-size);
+    @include var(line-height, days-size);
+    font-weight: 500;
+    cursor: pointer;
+
+    &--active {
+      @include var(color, active-day-color);
+      @include var(background, active-day-background);
+      border-radius: 50px;
+    }
+
+    &--current-day {
+      &:not(.datepicker__date--active) {
+        @include var(color, selected-color);
+        font-weight: bold;
+        border-radius: 50px;
+        color: #ffffff;
+      }
+      background-color:#7e0835;
+      color: #ffffff;
+    }
+
+    &--disabled {
+      pointer-events: none;
+    }
+
+    &:hover {
+      &:not(.datepicker__date--active) {
+        @include var(color, hover-color);
+        transition: color .3s;
+        border-radius: 50px;
+        background-color:#0a619b;
+        color: #ffffff;
+      }
+    }
+  }
+}
+
+.cdk-overlay-container {
+  position: fixed;
+  z-index: 1200;
+}
+.todaybutton{
+  margin:5px;
+  width: 100px;
+  height:25px;
+  border-radius: 4px;
+  background: #75080b;
+  color:white;
+  border:0px transparent;
+  text-align: center;
+}
