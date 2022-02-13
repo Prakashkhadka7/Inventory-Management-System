@@ -25,20 +25,30 @@ export class CustomerPage implements OnInit {
   ngOnInit() {
     this.itemId = this.actRoute.snapshot.params['id'];
     this.customerForm = this.formBuilder.group({
-      firstname: ['', Validators.required],
-      middlename: ['', Validators.required],
-      lastname: ['', Validators.required],
-      email: ['', Validators.required],
-      address: ['', Validators.required],
-      phone: ['', Validators.required],
+      firstname: ['', { validators: Validators.required, updateOn: 'blur' }],
+      middlename: [''],
+      lastname: ['', { validators: Validators.required, updateOn: 'blur' }],
+      email: ['', { validators: Validators.required, updateOn: 'blur' }],
+      address: ['', { validators: Validators.required, updateOn: 'blur' }],
+      phone: ['', { validators: Validators.required, updateOn: 'blur' }],
     });
     this.showPage = true;
   }
 
-  onSubmit() {
+  async onSubmit() {
+    this.submitted = true;
     if (this.customerForm.invalid) {
       this.publicService.scrollintoToError();
       return;
+    }
+    try {
+      this.publicService.loadingPresent();
+      await this.mainService.addCustomer(this.customerForm.value);
+      this.publicService.dismiss();
+      this.publicService.presentToast('Customer added successfully');
+      this.returnBack();
+    } catch (error) {
+      this.publicService.dismiss();
     }
   }
 
@@ -51,6 +61,7 @@ export class CustomerPage implements OnInit {
       .alertBeforeConfirmation()
       .then(async (res) => {
         try {
+          this.publicService.loadingPresent();
           await this.mainService.deleteItem(this.itemId);
           this.publicService.dismiss();
           this.returnBack();

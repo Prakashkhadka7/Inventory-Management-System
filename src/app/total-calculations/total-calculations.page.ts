@@ -42,6 +42,7 @@ export class TotalCalculationsPage implements OnInit {
       if (res) {
         this.codeList = res.body;
       }
+      this.publicService.dismiss();
     } catch (error) {
       this.publicService.dismiss();
     }
@@ -94,6 +95,7 @@ export class TotalCalculationsPage implements OnInit {
             `The total amount of items sold is Rs.${res}`
           );
         }
+        this.publicService.dismiss();
       } catch (error) {
         this.publicService.dismiss();
       }

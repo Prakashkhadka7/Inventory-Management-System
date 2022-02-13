@@ -9,7 +9,7 @@
         <ion-col size-sm="6" size-md="6" size-lg="6">
           <ion-item lines="none">
             <ion-icon color="primary" name="calculator" style="font-size: 20px;"></ion-icon>
-            <ion-title style="padding-left: 5px;">Total</ion-title>
+            <ion-title style="padding-left: 5px;">Summary</ion-title>
           </ion-item>
         </ion-col>
         <!-- <ion-col class="ion-no-padding" size-sm="5" size-md="5" size-lg="5"></ion-col> -->
@@ -35,18 +35,18 @@ Month to date
       </ion-row>
       <!-- <ion-row> -->
       <fieldset>
-        <legend style="float: none !important;">Calculate total </legend>
+        <legend style="float: none !important;">Calculate Summary</legend>
 
         <div>
           <ion-radio-group size-md="4.6" size-sm="4.6" size-xs="4.6" (ionChange)="changeSubmitflag()"
             [(ngModel)]='totaloptionSelect' [ngModelOptions]="{standalone: true}">
             <ion-list style="display: inline-flex;padding: 0px;">
               <ion-item lines="none">
-                <ion-text>Total price of all items sold</ion-text>
+                <ion-text>Summary of all items sold</ion-text>
                 <ion-radio slot="start" [value]='true' checked></ion-radio>
               </ion-item>
               <ion-item style="margin-left:45px;" lines="none">
-                <ion-text>Total price per items sold</ion-text>
+                <ion-text>Summary per items sold</ion-text>
                 <ion-radio slot="start" [value]='false'></ion-radio>
               </ion-item>
             </ion-list>

@@ -24,7 +24,7 @@
               <ion-button fill="outline" color="primary" margin-vertical class="bg-blue buttonsWithBorder"
                 (click)="returnBack()">
                 Back <span>&nbsp;&nbsp;<ion-icon color="primary" size="small" name="arrow-back-outline"></ion-icon>
-                  </span>
+                </span>
               </ion-button>
             </ion-buttons>
           </ion-toolbar>
@@ -60,7 +60,7 @@
               <div class="ion-justify-content-between">
                 <div class="input-section-form ">
                   <ng-select [selectOnTab]="true" class="custom" placeholder="Select customer" [items]="customerList"
-                    bindLabel="firstname" bindValue="id" [(ngModel)]="selectedCustomerId"
+                    bindLabel="fullname" bindValue="id" [(ngModel)]="selectedCustomerId"
                     (change)="onCustomerSelect($event)"
                     [ngClass]="{ 'is-invalid': submitted && (this.selectedCustomerId === '' || this.selectedCustomerId === null || this.selectedCustomerId === undefined  )}">
                   </ng-select>

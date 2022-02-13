@@ -19,7 +19,7 @@ export class PublicService {
   isLoggedIn = false;
   searchText: string = '';
   searchTextValue: Subject<any> = new Subject();
-  loadingIndicator: boolean;
+  loadingIndicator: boolean = false;
   pageLimitOptions = [{ value: 20 }, { value: 50 }, { value: 100 }];
   showSideMenu: boolean = true;
   public onToggle: EventEmitter<any> = new EventEmitter<any>();
@@ -142,7 +142,7 @@ export class PublicService {
 
   async presentLoadingWithOptions() {
     const loading = await this.loadingController.create({
-      spinner: null,
+      spinner: 'crescent',
       duration: 500000,
       message: 'Click the backdrop to dismiss early...',
       translucent: true,

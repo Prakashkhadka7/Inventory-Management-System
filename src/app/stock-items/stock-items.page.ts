@@ -153,9 +153,7 @@ export class StockItemsPage implements OnInit {
   }
 
   setPage(pageInfo, searchText) {
-    // this.publicService.presentLoading();
-    this.isLoading = true;
-
+    this.publicService.loadingPresent();
     this.publicService.currentPage = pageInfo.offset;
     this.page.pageNumber = pageInfo.offset;
     if (this.table) {
@@ -171,7 +169,6 @@ export class StockItemsPage implements OnInit {
         ''
       )
       .then((res) => {
-        console.log(this.page.totalElements);
         this.page.totalElements = res.headers.get('total-count');
         this.rows = res.body;
         // this.table.messages.emptyMessage = 'label-ItemUnavailable';

@@ -1,5 +1,7 @@
 /* eslint-disable @angular-eslint/use-lifecycle-interface */
+import { animate, style, transition, trigger } from '@angular/animations';
 import { Component, HostListener } from '@angular/core';
+import { LoadingController } from '@ionic/angular';
 import { MainService } from './services/main.service';
 import { PublicService } from './services/public.service';
 
@@ -7,6 +9,28 @@ import { PublicService } from './services/public.service';
   selector: 'app-root',
   templateUrl: 'app.component.html',
   styleUrls: ['app.component.scss'],
+  animations: [
+    trigger('loadingAnimation', [
+      transition(':enter', [
+        style({ opacity: 0 }),
+        animate('100ms', style({ opacity: 1 })),
+      ]),
+      transition(':leave', [
+        style({ opacity: 1 }),
+        animate('100ms', style({ opacity: 0 })),
+      ]),
+    ]),
+    trigger('alertMessageAnimation', [
+      transition(':enter', [
+        style({ opacity: 0 }),
+        animate('100ms', style({ opacity: 1 })),
+      ]),
+      transition(':leave', [
+        style({ opacity: 1 }),
+        animate('100ms', style({ opacity: 0 })),
+      ]),
+    ]),
+  ],
 })
 export class AppComponent {
   date: string;
@@ -16,6 +40,7 @@ export class AppComponent {
   callEventSmallScreen = true;
   constructor(
     public publicService: PublicService,
+    public loadingController: LoadingController,
     private mainService: MainService // this.initializeFunction(); // private platform: Platform, // private splashScreen: SplashScreen, // private statusBar: StatusBar
   ) {
     this.initializeFunction();

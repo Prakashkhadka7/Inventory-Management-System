@@ -41,7 +41,7 @@ export class DuekhaataPage implements OnInit {
   }
 
   async onBillSelect(event) {
-    let res = await this.getBillByCustomerAndBill();
+    await this.getBillByCustomerAndBill();
     this.customerSelected = true;
   }
 
@@ -53,10 +53,10 @@ export class DuekhaataPage implements OnInit {
         this.selectedBillId
       );
       if (res) {
-        console.log(res);
         this.dueDetails = JSON.parse(JSON.stringify(res));
         this.dueAmount = this.dueDetails[this.dueDetails.length - 1].due;
       }
+      this.publicService.dismiss();
     } catch (error) {
       this.publicService.dismiss();
     }
@@ -67,9 +67,9 @@ export class DuekhaataPage implements OnInit {
     try {
       let res = await this.mainService.getBillByCustomer(id);
       if (res) {
-        console.log(res);
         this.billList = JSON.parse(JSON.stringify(res));
       }
+      this.publicService.dismiss();
     } catch (error) {
       this.publicService.dismiss();
     }
@@ -83,12 +83,18 @@ export class DuekhaataPage implements OnInit {
   async getCustomerList() {
     this.publicService.loadingPresent();
     try {
-      let res = await this.mainService.getCustomersList();
-
+      let res = await this.mainService.getCustomersList(
+        '',
+        'asc',
+        'firstname',
+        0,
+        1,
+        ''
+      );
       if (res) {
-        console.log(res);
-        this.customerList = JSON.parse(JSON.stringify(res));
+        this.customerList = res.body;
       }
+      this.publicService.dismiss();
     } catch (error) {
       this.publicService.dismiss();
     }

@@ -95,6 +95,13 @@ const routes: Routes = [
     loadChildren: () =>
       import('./dashboard/dashboard.module').then((m) => m.DashboardPageModule),
   },
+  {
+    path: 'billprinting',
+    loadChildren: () =>
+      import('./sold-items/billprinting/billprinting.module').then(
+        (m) => m.BillprintingPageModule
+      ),
+  },
 ];
 @NgModule({
   imports: [

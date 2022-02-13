@@ -381,6 +381,11 @@ input.input-section-form {
   flex-direction: row;
   align-items: center;
 }
+@media only screen and (max-width: 768px) {
+  .searchBar {
+    max-width: 14.25rem;
+  }
+}
 
 #searchQueryInput {
   width: 100%;
@@ -1203,4 +1208,23 @@ legend {
   .left-margin-form {
     margin-left: 0px !important;
   }
+}
+
+// custom loader with spinner css
+.custom-loading-spinner ~ .loading-wrapper {
+  display: none !important;
+}
+.custom-alert ~ .alert-wrapper,
+.custom-alert ~ ion-backdrop:not(.custom-alert-backdrop) {
+  display: none !important;
+}
+
+.custom-loading-spinner {
+  --background: #e3e2e0;
+  --spinner-color: #2596be;
+}
+.sc-ion-loading-md-h {
+  // --background: var(--ion-color-step-50, #f2f2f2);
+  --min-width: 210px;
+  --min-height: 97px;
 }

@@ -30,6 +30,10 @@ Month to date
               (click)="returnBack()">
               Back <span>&nbsp;&nbsp;<ion-icon color="primary" size="small" name="arrow-back-outline"></ion-icon></span>
             </ion-button>
+            <ion-button fill="outline" color="primary" margin-vertical class="bg-blue buttonsWithBorder"
+              (click)="printBill()">
+              Print <span>&nbsp;&nbsp;<ion-icon color="primary" size="small" name="printer"></ion-icon></span>
+            </ion-button>
           </ion-buttons>
         </ion-toolbar>
       </ion-col>
@@ -46,8 +50,13 @@ Month to date
             <div class="ion-justify-content-between">
               <div class="input-section-form ">
                 <ng-select [selectOnTab]="true" class="custom" placeholder="Select customer" [items]="customerList"
-                  bindLabel="firstname" bindValue="id" [(ngModel)]="selectedCustomerId"
+                  bindLabel="fullname" bindValue="id" [(ngModel)]="selectedCustomerId"
                   [ngClass]="{ 'is-invalid': submitted && (this.selectedCustomerId === '' || this.selectedCustomerId === null || this.selectedCustomerId === undefined  )}">
+                  <ng-template ng-option-tmp let-item="item" let-search="searchTerm">
+                    <div><span>
+                        <ion-text [title]='item.fullname'>{{item.fullname}}</ion-text>
+                      </span></div>
+                  </ng-template>
                 </ng-select>
               </div>
             </div>

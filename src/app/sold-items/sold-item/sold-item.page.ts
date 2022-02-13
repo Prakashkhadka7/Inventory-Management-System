@@ -1,8 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
+import pdfMake from 'pdfmake/build/pdfmake';
+import pdfFonts from 'pdfmake/build/vfs_fonts';
 import { MainService } from 'src/app/services/main.service';
 import { PublicService } from 'src/app/services/public.service';
+
+pdfMake.vfs = pdfFonts.pdfMake.vfs;
 
 @Component({
   selector: 'app-sold-item',
@@ -48,7 +52,7 @@ export class SoldItemPage implements OnInit {
       name: ['', { validators: Validators.required, updateOn: 'blur' }],
       quantity: ['', { validators: Validators.required, updateOn: 'blur' }],
       amount: ['', { validators: Validators.required, updateOn: 'blur' }],
-      date: ['', { validators: Validators.required, updateOn: 'blur' }],
+      date: [''],
       customer_id: ['', { validators: Validators.required, updateOn: 'blur' }],
     });
   }
@@ -72,6 +76,7 @@ export class SoldItemPage implements OnInit {
         // this.codeList = JSON.parse(JSON.stringify(res.body));
         this.codeList = res.body;
       }
+      this.publicService.dismiss();
     } catch (error) {
       this.publicService.dismiss();
     }
@@ -80,12 +85,19 @@ export class SoldItemPage implements OnInit {
   async getCustomerList() {
     this.publicService.loadingPresent();
     try {
-      let res = await this.mainService.getCustomersList();
+      let res = await this.mainService.getCustomersList(
+        '',
+        'asc',
+        'firstname',
+        0,
+        1,
+        ''
+      );
 
       if (res) {
-        console.log(res);
-        this.customerList = JSON.parse(JSON.stringify(res));
+        this.customerList = res.body;
       }
+      this.publicService.dismiss();
     } catch (error) {
       this.publicService.dismiss();
     }
@@ -96,6 +108,7 @@ export class SoldItemPage implements OnInit {
       .alertBeforeConfirmation()
       .then(async (res) => {
         try {
+          this.publicService.loadingPresent();
           await this.mainService.deleteItem(this.itemId);
           this.publicService.dismiss();
           this.returnBack();
@@ -104,6 +117,7 @@ export class SoldItemPage implements OnInit {
         }
       })
       .catch((err) => {
+        this.publicService.dismiss();
         // this.publicService.log(err, this.publicService.LOG);
       });
   }
@@ -156,10 +170,17 @@ export class SoldItemPage implements OnInit {
       return;
     }
     let total: number = 0;
+    let counterFlag: number = 0;
     this.addItemsForm.value.data.forEach((element) => {
       total += element.amount;
+      if (element.date == '' || element.date == null) {
+        counterFlag++;
+      }
       // element.customer_id = this.selectedCustomerId
     });
+    if (counterFlag != 0) {
+      return;
+    }
     // if (counterTotal != 0) {
     //   this.publicService.presentAlert('Error in total calculation.');
     //   return;
@@ -167,9 +188,11 @@ export class SoldItemPage implements OnInit {
     // this.addItemsForm.value.data.total = 'j';
     this.tempData = this.addItemsForm.value;
     this.tempData.total = total;
+    console.log(this.tempData);
     try {
       await this.mainService.addSoldItem(JSON.stringify(this.tempData));
       this.publicService.presentToast('Items added successfully.');
+      this.returnBack();
     } catch (err) {
       this.publicService.presentAlert(err);
       //  this.publicService.log(err, this.publicService.LOG);
@@ -184,5 +207,198 @@ export class SoldItemPage implements OnInit {
   deleteItemRow(index: number) {
     const add = this.addItemsForm.get('data') as FormArray;
     add.removeAt(index);
+  }
+
+  // printBill() {
+
+  // }
+
+  printBill(action = 'open') {
+    let printData: Array<any> = [
+      {
+        amount: 7000,
+        code: 'chewgum',
+        customer_id: 8,
+        date: '2078/10/28',
+        name: 'chewing gums',
+        quantity: 50,
+      },
+      {
+        amount: 7000,
+        code: 'chewgum',
+        customer_id: 8,
+        date: '2078/10/28',
+        name: 'chewing gums',
+        quantity: 50,
+      },
+      {
+        amount: 7000,
+        code: 'chewgum',
+        customer_id: 8,
+        date: '2078/10/28',
+        name: 'chewing gums',
+        quantity: 50,
+      },
+      {
+        amount: 7000,
+        code: 'chewgum',
+        customer_id: 8,
+        date: '2078/10/28',
+        name: 'chewing gums',
+        quantity: 50,
+      },
+      {
+        amount: 7000,
+        code: 'chewgum',
+        customer_id: 8,
+        date: '2078/10/28',
+        name: 'chewing gums',
+        quantity: 50,
+      },
+      {
+        amount: 7000,
+        code: 'chewgum',
+        customer_id: 8,
+        date: '2078/10/28',
+        name: 'chewing gums',
+        quantity: 50,
+      },
+    ];
+    let i = 0;
+    let docDefinition = {
+      content: [
+        {
+          text: 'C H H A L A N',
+          fontSize: 16,
+          alignment: 'center',
+          bold: true,
+          margin: [0, 20, 0, 30],
+          // color: '#047886',
+        },
+        {
+          columns: [
+            [
+              {
+                text: 'DIWASH RETAILING',
+                bold: true,
+              },
+            ],
+            [
+              {
+                text: `MITI: ${new Date(
+                  new Date().getFullYear(),
+                  new Date().getMonth(),
+                  new Date().getDate()
+                ).toLocaleDateString()}`,
+                alignment: 'right',
+              },
+              {
+                text: `Bill No : `,
+                alignment: 'right',
+              },
+            ],
+          ],
+        },
+        // {
+        //   text: 'CASH DIWASH RETAILING',
+        //   fontSize: 20,
+        //   bold: true,
+        //   alignment: 'left',
+        //   // decoration: 'underline',
+        //   color: 'skyblue',
+        //
+        // {
+        //   columns: [
+        //     [
+        //       {
+        //         text: this.tempData.name,
+        //         bold: true,
+        //       },
+        //       { text: this.tempData.address },
+        //       { text: this.tempData.email },
+        //       { text: this.tempData.contactNo },
+        //     ],
+        //     [
+        //       {
+        //         text: `Date: ${new Date().toLocaleString()}`,
+        //         alignment: 'right',
+        //       },
+        //       {
+        //         text: `Bill No : ${(Math.random() * 1000).toFixed(0)}`,
+        //         alignment: 'right',
+        //       },
+        //     ],
+        //   ],
+        // },
+        {
+          text: 'Order Details',
+          style: 'sectionHeader',
+        },
+        {
+          table: {
+            headerRows: 1,
+            heights: '',
+            widths: ['auto', '*', 'auto', 'auto'],
+            body: [
+              ['S.N', 'Product', 'Quantity', 'Amount'],
+              ...printData.map((p) => [
+                i + 1,
+                p.name,
+                // p.pricePer,
+                p.quantity,
+                p.amount,
+                // (p.pricePer * p.quantity).toFixed(2),
+              ]),
+              [
+                { text: 'Total Amount', colSpan: 3 },
+                {},
+                {},
+                printData.reduce((sum, p) => sum + p.amount, 0).toFixed(2),
+              ],
+            ],
+          },
+        },
+        {
+          text: 'Additional Details',
+          style: 'sectionHeader',
+        },
+        // {
+        //   text: this.tempData.additionalDetails,
+        //   margin: [0, 0, 0, 15],
+        // },
+        {
+          columns: [
+            // [{ qr: `${printData.name}`, fit: '50' }],
+            [{ text: 'Signature', alignment: 'right', italics: true }],
+          ],
+        },
+        {
+          text: 'Terms and Conditions',
+          style: 'sectionHeader',
+        },
+        {
+          ul: [
+            'Order can be return in max 10 days.',
+            'Warrenty of the product will be subject to the manufacturer terms and conditions.',
+            'This is system generated tempData.',
+          ],
+        },
+      ],
+      styles: {
+        sectionHeader: {
+          bold: true,
+          decoration: 'underline',
+          fontSize: 14,
+          margin: [0, 15, 0, 15],
+        },
+      },
+    };
+    if (action === 'download') {
+      pdfMake.createPdf(docDefinition).download();
+    } else if (action === 'print') {
+      pdfMake.createPdf(docDefinition).print();
+    } else {
+      pdfMake.createPdf(docDefinition).open();
+    }
   }
 }

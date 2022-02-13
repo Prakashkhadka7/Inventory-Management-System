@@ -4,13 +4,13 @@
 
 <ion-content>
   <ion-row class=" ion-align-items-center">
-    <ion-col size-sm="4" size-md="4" size-lg="6">
+    <ion-col size-sm="4" size-md="4" size-lg="4">
       <ion-item lines="none">
         <ion-icon color="primary" name="grid" style="font-size: 20px;"></ion-icon>
         <ion-title style="padding-left: 5px;">Ordered items</ion-title>
       </ion-item>
     </ion-col>
-    <ion-col class="ion-no-padding" size-md="6" size-lg="6">
+    <ion-col class="ion-no-padding" size-md="8" size-lg="8">
       <ion-toolbar>
         <ion-buttons slot="end">
           <input id="searchIntable" type="text" [(ngModel)]="publicService.searchText" name="search"
@@ -29,6 +29,10 @@
             (click)="delete()" [disabled]="this.itemsSelected.length === 0">
             Delete<span>&nbsp;&nbsp;<ion-icon color="primary" size="small" name="trash"></ion-icon></span>
           </ion-button>
+          <!-- <ion-button [routerLink]="['/billprinting']" fill="outline" color="primary" margin-vertical
+            class="bg-blue buttonsWithBorder">
+            Print bill<span>&nbsp;&nbsp;<ion-icon color="primary" size="small" name="print-outline"></ion-icon></span>
+          </ion-button> -->
         </ion-buttons>
       </ion-toolbar>
     </ion-col>
@@ -36,7 +40,7 @@
 
   <div class="stored-items-content">
     <ngx-datatable #table class="material fullscreen data-table" [rows]="rows" [columnMode]="ColumnMode.force"
-      [headerHeight]="50" [footerHeight]="50" rowHeight="auto" [limit]="page.size" [selected]="selected"
+      [headerHeight]="50" [footerHeight]="50" [rowHeight]="50" [limit]="page.size" [selected]="selected"
       [selectionType]="SelectionType.checkbox" [selectAllRowsOnPage]="false" [count]="page.totalElements"
       [externalPaging]="true" (activate)="onActivate($event)" (select)="onSelect($event)" (sort)="onSort($event)"
       (page)='setPage($event, (this.publicService.searchText && this.publicService.searchText !== "") ? this.publicService.searchText : "")'

@@ -42,6 +42,10 @@ export class MainService {
       .toPromise();
   }
 
+  getStockitemDetails(stockId): Promise<any> {
+    return this.http.get(`${environment.apiUrl}/items/` + stockId).toPromise();
+  }
+
   deleteItem(ids) {
     return this.http.delete(`${environment.apiUrl}/items/` + ids).toPromise();
   }
@@ -84,9 +88,47 @@ export class MainService {
   }
 
   // customerlist
-  getCustomersList(): Promise<any> {
-    return this.http.get(`${environment.apiUrl}/customer`).toPromise();
+  getCustomersList(
+    searchText,
+    orderdirs,
+    orderBy,
+    pagesizes,
+    page,
+    customValue
+  ): Promise<any> {
+    return this.http
+      .get(
+        `${environment.apiUrl}/customers/search?` +
+          'searchtext=' +
+          searchText +
+          '&orderdirs=' +
+          orderdirs +
+          '&orderBy=' +
+          orderBy +
+          '&pagesizes=' +
+          pagesizes +
+          '&page=' +
+          page +
+          '&select=' +
+          customValue,
+        { observe: 'response' }
+      )
+      .toPromise();
   }
+
+  deleteCustomer(ids) {
+    return this.http
+      .delete(`${environment.apiUrl}/customer/` + ids)
+      .toPromise();
+  }
+  // getCustomersList(): Promise<any> {
+  //   return this.http.get(`${environment.apiUrl}/customer`).toPromise();
+  // }
+
+  addCustomer(data) {
+    return this.http.post(`${environment.apiUrl}/customer`, data).toPromise();
+  }
+
   // due khaata api
   getDueListByBillAndCustomer(customerId, billId): Promise<any> {
     return this.http

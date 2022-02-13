@@ -87,19 +87,17 @@ export class CustomersPage implements OnInit {
   adjustColumnWidth() {
     if (this.table && window.innerWidth > 800) {
       let tableWidth = this.table._innerWidth - 30;
-      this.ColumnsWidth.CustomerId = (20 / 100) * tableWidth;
-      this.ColumnsWidth.ItemSellId = (20 / 100) * tableWidth;
-      this.ColumnsWidth.Quantity = (20 / 100) * tableWidth;
-      this.ColumnsWidth.Dateofentry = (20 / 100) * tableWidth;
-      this.ColumnsWidth.Amount = (20 / 100) * tableWidth;
+      this.ColumnsWidth.fullname = (20 / 100) * tableWidth;
+      this.ColumnsWidth.email = (20 / 100) * tableWidth;
+      this.ColumnsWidth.phone = (20 / 100) * tableWidth;
+      this.ColumnsWidth.address = (20 / 100) * tableWidth;
     }
     if (this.table && window.innerWidth < 800) {
       let tableWidth = this.table._innerWidth - 30;
-      this.ColumnsWidth.CustomerId = (20 / 100) * tableWidth;
-      this.ColumnsWidth.ItemSellId = (20 / 100) * tableWidth;
-      this.ColumnsWidth.Quantity = (20 / 100) * tableWidth;
-      this.ColumnsWidth.Dateofentry = (20 / 100) * tableWidth;
-      this.ColumnsWidth.Amount = (20 / 100) * tableWidth;
+      this.ColumnsWidth.fullname = (20 / 100) * tableWidth;
+      this.ColumnsWidth.email = (20 / 100) * tableWidth;
+      this.ColumnsWidth.phone = (20 / 100) * tableWidth;
+      this.ColumnsWidth.address = (20 / 100) * tableWidth;
     }
   }
 
@@ -111,7 +109,7 @@ export class CustomersPage implements OnInit {
   onActivate(event) {
     if (event.type == 'click' && event.cellIndex != 0 && event.cellIndex < 5) {
       if (this.preventClick) {
-        this.router.navigate(['/solditem/' + event.row.id]);
+        this.router.navigate(['/customer/' + event.row.id]);
       }
     }
     if (event.type == 'checkbox') {
@@ -123,13 +121,13 @@ export class CustomersPage implements OnInit {
   }
 
   delete() {
+    this.publicService.loadingPresent();
     var tempCsv = this.itemsSelected.join(',');
     this.publicService
       .alertBeforeConfirmation()
       .then(async (res) => {
         try {
-          await this.mainService.deleteItem(tempCsv);
-          this.publicService.dismiss();
+          await this.mainService.deleteCustomer(tempCsv);
           this.setPage(
             { offset: this.page.pageNumber },
             this.publicService.searchText
@@ -153,16 +151,14 @@ export class CustomersPage implements OnInit {
   }
 
   setPage(pageInfo, searchText) {
-    // this.publicService.presentLoading();
-    this.isLoading = true;
-
+    this.publicService.loadingPresent();
     this.publicService.currentPage = pageInfo.offset;
     this.page.pageNumber = pageInfo.offset;
     if (this.table) {
       this.table.offset = this.page.pageNumber;
     }
     this.mainService
-      .orderedItems(
+      .getCustomersList(
         searchText,
         this.page.orderDir,
         this.page.orderBy,
@@ -171,9 +167,7 @@ export class CustomersPage implements OnInit {
         ''
       )
       .then(async (res) => {
-        console.log(this.page.totalElements);
-        this.rows = res.body.data;
-        console.log(this.rows);
+        this.rows = res.body;
         this.page.totalElements = res.headers.get('total-count');
         // this.table.messages.emptyMessage = 'label-ItemUnavailable';
         this.table.selected = [];

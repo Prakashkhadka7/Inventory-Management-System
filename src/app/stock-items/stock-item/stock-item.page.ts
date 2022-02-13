@@ -16,6 +16,8 @@ export class StockItemPage implements OnInit {
   itemId: any;
   isAddButtonDisable: boolean = false;
   nameDisable: boolean = false;
+  stockDetails: any;
+  test: any;
   constructor(
     private router: Router,
     private actRoute: ActivatedRoute,
@@ -33,7 +35,7 @@ export class StockItemPage implements OnInit {
   language: any = 'ne';
   date: any;
 
-  ngOnInit(): void {
+  async ngOnInit(): Promise<void> {
     this.itemId = this.actRoute.snapshot.params['id'];
     this.addItemsForm = this.formBuilder.group({
       itemsArray: this.formBuilder.array(
@@ -43,6 +45,7 @@ export class StockItemPage implements OnInit {
     });
     if (this.itemId !== '0') {
       this.isAddButtonDisable = true;
+      await this.getStockitemsById(this.itemId);
     }
     this.showPage = true;
   }
@@ -54,7 +57,7 @@ export class StockItemPage implements OnInit {
       quantity: ['', { validators: Validators.required, updateOn: 'blur' }],
       pricePer: ['', { validators: Validators.required, updateOn: 'blur' }],
       totalAmount: ['', { validators: Validators.required, updateOn: 'blur' }],
-      remarks: [''],
+      remarks: ['', { validators: Validators.required, updateOn: 'blur' }],
       dateOfEntry: ['', { validators: Validators.required, updateOn: 'blur' }],
     });
   }
@@ -85,6 +88,7 @@ export class StockItemPage implements OnInit {
       .alertBeforeConfirmation()
       .then(async (res) => {
         try {
+          this.publicService.loadingPresent();
           await this.mainService.deleteItem(this.itemId);
           this.publicService.dismiss();
           this.returnBack();
@@ -115,6 +119,7 @@ export class StockItemPage implements OnInit {
       if (res) {
         this.codeList = res.body;
       }
+      this.publicService.dismiss();
     } catch (error) {
       this.publicService.dismiss();
     }
@@ -149,6 +154,7 @@ export class StockItemPage implements OnInit {
 
   onSubmit() {
     this.submitted = true;
+    console.log(this.addItemsForm.value);
     if (this.addItemsForm.invalid) {
       this.publicService.scrollintoToError();
       return;
@@ -167,10 +173,13 @@ export class StockItemPage implements OnInit {
       return;
     }
     try {
+      this.publicService.loadingPresent();
       this.mainService.addNewItem(this.addItemsForm.value.itemsArray);
       this.publicService.presentToast('Items added successfully.');
+      this.publicService.dismiss();
     } catch (err) {
-      this.publicService.presentAlert(err);
+      this.publicService.dismiss();
+      // this.publicService.presentAlert(err);
       //  this.publicService.log(err, this.publicService.LOG);
     }
     console.log(this.addItemsForm.value);
@@ -187,6 +196,33 @@ export class StockItemPage implements OnInit {
   }
 
   show(event) {
+    console.log(event);
+  }
+
+  async getStockitemsById(id) {
+    this.publicService.loadingPresent();
+    try {
+      let res = await this.mainService.getStockitemDetails(id);
+      if (res) {
+        this.stockDetails = res;
+      }
+      console.log(this.stockDetails);
+      this.addItemsForm.get('itemsArray')['controls'][0].patchValue({
+        code: this.stockDetails.code,
+        name: this.stockDetails.name,
+        quantity: this.stockDetails.quantity,
+        pricePer: this.stockDetails.pricePer,
+        totalAmount: this.stockDetails.totalAmount,
+        remarks: this.stockDetails.remarks,
+        dateOfEntry: this.stockDetails.dateOfEntry,
+      });
+      this.publicService.dismiss();
+    } catch (error) {
+      this.publicService.dismiss();
+    }
+  }
+
+  testFn(event) {
     console.log(event);
   }
 }

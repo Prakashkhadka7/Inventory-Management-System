@@ -1,3 +1,4 @@
+/* eslint-disable @angular-eslint/use-lifecycle-interface */
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import {
@@ -153,8 +154,7 @@ export class SoldItemsPage implements OnInit {
   }
 
   setPage(pageInfo, searchText) {
-    // this.publicService.presentLoading();
-    this.isLoading = true;
+    this.publicService.loadingPresent();
 
     this.publicService.currentPage = pageInfo.offset;
     this.page.pageNumber = pageInfo.offset;

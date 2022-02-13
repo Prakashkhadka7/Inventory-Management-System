@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { PopoverController } from '@ionic/angular';
+import { LoadingController, PopoverController } from '@ionic/angular';
 import { PublicService } from 'src/app/services/public.service';
 import { ProfilepopoverComponent } from 'src/app/shared/components/profilepopover/profilepopover.component';
 
@@ -11,7 +11,8 @@ import { ProfilepopoverComponent } from 'src/app/shared/components/profilepopove
 export class DashboardPage implements OnInit {
   constructor(
     public popoverController: PopoverController,
-    public publicService: PublicService
+    public publicService: PublicService,
+    public loadingController: LoadingController
   ) {}
   ngOnInit(): void {}
 

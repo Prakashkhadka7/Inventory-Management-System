@@ -3,8 +3,8 @@
   <ion-row class="ion-justify-content-center ion-align-items-center">
     <ion-col style="" size-sm="6" size-md="6" size-lg="6">
       <ion-item lines="none">
-        <ion-icon color="primary" size="large" name="people" style="font-size: 20px;"></ion-icon>
-        <ion-title style="padding-left: 5px;">Customers</ion-title>
+        <ion-icon color="primary" size="large" name="cart-outline" style="font-size: 20px;"></ion-icon>
+        <ion-title style="padding-left: 5px;">Suppliers</ion-title>
       </ion-item>
     </ion-col>
     <ion-col class="ion-no-padding">
@@ -24,7 +24,7 @@
             Add<span>&nbsp;&nbsp;<ion-icon color="primary" size="small" name="add"></ion-icon></span>
           </ion-button>
           <ion-button fill="outline" color="primary" margin-vertical class="bg-blue buttonsWithBorder"
-            (click)="delete()" [disabled]="this.itemsSelected.length === 0">
+            (click)="delete()" [disabled]="this.itemsSelected?.length === 0">
             Delete<span>&nbsp;&nbsp;<ion-icon color="primary" size="small" name="trash"></ion-icon></span>
           </ion-button>
 

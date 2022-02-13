@@ -1,17 +1,17 @@
 import { NgModule } from '@angular/core';
-import { Routes, RouterModule } from '@angular/router';
-
+import { RouterModule, Routes } from '@angular/router';
 import { SoldItemsPage } from './sold-items.page';
 
 const routes: Routes = [
   {
     path: '',
-    component: SoldItemsPage
+    component: SoldItemsPage,
   },
   {
     path: 'sold-item',
-    loadChildren: () => import('./sold-item/sold-item.module').then( m => m.SoldItemPageModule)
-  }
+    loadChildren: () =>
+      import('./sold-item/sold-item.module').then((m) => m.SoldItemPageModule),
+  },
 ];
 
 @NgModule({

@@ -12,6 +12,7 @@ import { DashboardPage } from './dashboard.page';
     FormsModule,
     IonicModule,
     DashboardPageRoutingModule,
+    // BrowserAnimationsModule,
     SharedModule,
   ],
   declarations: [DashboardPage],

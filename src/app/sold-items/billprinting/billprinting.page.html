@@ -1,0 +1,102 @@
+<app-main-header>
+
+</app-main-header>
+<ion-content>
+  <ion-grid class="ion-no-padding">
+    <ion-row class="ion-justify-content-center ion-align-items-center">
+      <ion-col size-sm="6" size-md="6" size-lg="6">
+        <ion-item lines="none">
+          <ion-icon color="primary" name="grid" style="font-size: 20px;"></ion-icon>
+          <ion-title style="padding-left: 5px;">Bill Printings</ion-title>
+        </ion-item>
+      </ion-col>
+      <!-- <ion-col class="ion-no-padding" size-sm="5" size-md="5" size-lg="5"></ion-col> -->
+      <ion-col class="ion-no-padding">
+        <!-- <ion-button color="primary">
+Month to date
+</ion-button> -->
+        <ion-toolbar>
+          <ion-buttons slot="end">
+            <ion-button fill="outline" color="primary" margin-vertical class="bg-blue buttonsWithBorder"
+              (click)="onSubmit()">
+              Save<span>&nbsp;&nbsp;<ion-icon color="primary" size="small" name="save"></ion-icon></span>
+            </ion-button>
+
+            <ion-button fill="outline" color="primary" margin-vertical class="bg-blue buttonsWithBorder"
+              (click)="returnBack()">
+              Back <span>&nbsp;&nbsp;<ion-icon color="primary" size="small" name="arrow-back-outline"></ion-icon></span>
+            </ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-col>
+    </ion-row>
+
+    <fieldset>
+      <legend style="float: none !important;">Print bill </legend>
+      <div class="form-div">
+        <ion-row class="ion-align-items-center ion-justify-content-start margin-X padding-V-row ion-margin-top">
+          <ion-col class="ion-no-padding left-margin-form" size-md="3" size-sm="10" size-xs="10">
+            <div class="label-formInputAddnew">
+              <ion-text class="font-size-Text">Select Customer
+              </ion-text>
+            </div>
+            <div class="ion-justify-content-between">
+              <div class="input-section-form ">
+                <ng-select [selectOnTab]="true" class="custom" placeholder="Select customer" [items]="customerList"
+                  bindLabel="fullname" bindValue="id" [(ngModel)]="selectedCustomerId"
+                  (change)="onCustomerSelect($event)"
+                  [ngClass]="{ 'is-invalid': submitted && (this.selectedCustomerId === '' || this.selectedCustomerId === null || this.selectedCustomerId === undefined  )}">
+                </ng-select>
+                <!-- <input type="text" id="nepali-datepicker" class="form-control" [ngClass]="{ 'is-invalid': submitted && a.get('date').errors?.required }" formControlName="date" maxlength="50" placeholder="Date of entry" name="date"> -->
+              </div>
+            </div>
+          </ion-col>
+          <ion-col class="ion-no-padding left-margin-form" offset="0.25" size-md="3" size-sm="10" size-xs="10">
+            <div class="label-formInputAddnew">
+              <ion-text class="font-size-Text">Select Bill No
+              </ion-text>
+            </div>
+            <div class="ion-justify-content-between">
+              <div class="input-section-form ">
+                <ng-select [selectOnTab]="true" [disabled]="!customerSelected" class="custom"
+                  placeholder="Select customer" [items]="billList" bindLabel="id" bindValue="id"
+                  [(ngModel)]="selectedBillId" (change)="onBillSelect($event)"
+                  [ngClass]="{ 'is-invalid': submitted && (this.selectedCustomerId === '' || this.selectedCustomerId === null || this.selectedCustomerId === undefined  )}">
+                </ng-select>
+              </div>
+            </div>
+          </ion-col>
+          <!-- <ion-col class="ion-no-padding left-margin-form" offset="0.25" size-md="3" size-sm="10" size-xs="10">
+            <div class="label-formInputAddnew">
+              <ion-text class="font-size-Text">Total Due Amount
+              </ion-text>
+            </div>
+            <div class="ion-justify-content-between">
+              <div class="input-section-form ">
+                <input type="text" readonly class="form-control" [(ngModel)]="dueAmount" maxlength="50"
+                  placeholder="dueAmount" name="dueAmount">
+              </div>
+            </div>
+          </ion-col> -->
+
+          <!-- <ion-col class="ion-no-padding left-margin-form" offset="0.25" size-md="2.25" size-sm="10" size-xs="10">
+            <div class="label-formInputAddnew">
+              <ion-text class="font-size-Text">Pay Amount
+              </ion-text>
+            </div>
+            <div class="ion-justify-content-between">
+              <div class="input-section-form ">
+                <input type="number" class="form-control" [(ngModel)]="paidAmount" maxlength="50"
+                  placeholder="Pay amount" name="paidAmount">
+              </div>
+            </div>
+          </ion-col> -->
+
+        </ion-row>
+      </div>
+    </fieldset>
+  </ion-grid>
+
+
+
+</ion-content>
