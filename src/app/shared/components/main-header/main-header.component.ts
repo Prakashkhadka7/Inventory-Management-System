@@ -12,9 +12,7 @@ export class MainHeaderComponent implements OnInit {
   constructor(
     public popoverController: PopoverController,
     public publicService: PublicService
-  ) {
-    console.log(this.publicService.showSideMenu);
-  }
+  ) {}
   currentColor: string = '#23195c';
   ngOnInit(): void {}
 
@@ -29,7 +27,6 @@ export class MainHeaderComponent implements OnInit {
     await popover.present();
 
     const { role } = await popover.onDidDismiss();
-    console.log('onDidDismiss resolved with role', role);
   }
 
   menuToggler() {

@@ -147,7 +147,6 @@ export class DuekhaatasPage implements OnInit {
       selected.push(element.id);
     });
     this.itemsSelected = selected;
-    console.log(this.itemsSelected);
   }
 
   setPage(pageInfo, searchText) {
@@ -169,7 +168,6 @@ export class DuekhaatasPage implements OnInit {
         ''
       )
       .then((res) => {
-        console.log(this.page.totalElements);
         this.rows = res;
         this.page.totalElements = res.length;
         // this.table.messages.emptyMessage = 'label-ItemUnavailable';

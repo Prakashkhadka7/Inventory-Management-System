@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
 import {
-  Router,
-  CanActivate,
   ActivatedRouteSnapshot,
+  CanActivate,
+  Router,
   RouterStateSnapshot,
 } from '@angular/router';
 import { AccountService } from '../services/account.service';
@@ -19,11 +19,13 @@ export class AuthGuard implements CanActivate {
     }
 
     // not logged in so redirect to login page with the return url
-    this.router.navigate(['/login'], {
-      queryParams: { returnUrl: state.url },
-    }).then(() => {
-      window.location.reload();
-    });;
+    this.router
+      .navigate(['/login'], {
+        queryParams: { returnUrl: state.url },
+      })
+      .then(() => {
+        window.location.reload();
+      });
     return false;
   }
 }

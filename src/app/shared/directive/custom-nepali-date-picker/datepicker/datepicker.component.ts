@@ -1,40 +1,40 @@
 import {
   Component,
-  OnInit,
   forwardRef,
   Input,
-  ViewEncapsulation
-} from "@angular/core";
-import * as NepaliDateConverter from "nepali-date";
-import { ControlValueAccessor, NG_VALUE_ACCESSOR } from "@angular/forms";
+  OnInit,
+  ViewEncapsulation,
+} from '@angular/core';
+import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import * as NepaliDateConverter from 'nepali-date';
+import { daysMapping, monthsMapping } from './mapping';
 import {
-  NepaliDate,
-  MonthData,
+  DateFormatter,
   DaysMapping,
+  MonthData,
   MonthMapping,
-  DateFormatter
-} from "./types";
-import { daysMapping, monthsMapping } from "./mapping";
+  NepaliDate,
+} from './types';
 
 @Component({
-  selector: "np-datepicker",
-  templateUrl: "./datepicker.component.html",
-  styleUrls: ["./datepicker.component.scss"],
+  selector: 'np-datepicker',
+  templateUrl: './datepicker.component.html',
+  styleUrls: ['./datepicker.component.scss'],
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
       useExisting: forwardRef(() => DatepickerComponent),
-      multi: true
-    }
+      multi: true,
+    },
   ],
-  encapsulation: ViewEncapsulation.None
+  encapsulation: ViewEncapsulation.None,
 })
 export class DatepickerComponent implements OnInit, ControlValueAccessor {
   nepaliDateToday: NepaliDate = { day: 0, month: 0, year: 0 };
   currentNepaliDate: NepaliDate = { day: 0, month: 0, year: 0 };
   selectedDate: NepaliDate | any;
-  npmonths:number;
-  formattedDate = "";
+  npmonths: number;
+  formattedDate = '';
   currentDate = new Date();
 
   displayDate: string;
@@ -59,37 +59,38 @@ export class DatepickerComponent implements OnInit, ControlValueAccessor {
   inputClass: string;
 
   @Input()
-  language: "en" | "ne" = "ne";
+  language: 'en' | 'ne' = 'ne';
 
   @Input()
-  monthDisplayType: "default" | "modern" | "short" = "default";
+  monthDisplayType: 'default' | 'modern' | 'short' = 'default';
 
   @Input()
-  dayDisplayType: "default" | "short" = "default";
+  dayDisplayType: 'default' | 'short' = 'default';
 
   @Input()
   dateFormatter: DateFormatter = (selectedDate: NepaliDate | any) => {
-    if(typeof this.selectedDate.year ==='number' && typeof this.selectedDate.month === 'number' && typeof this.selectedDate.day ==='number')
-    {
+    if (
+      typeof this.selectedDate.year === 'number' &&
+      typeof this.selectedDate.month === 'number' &&
+      typeof this.selectedDate.day === 'number'
+    ) {
       const dd =
-      selectedDate.day < 10 ? "0" + selectedDate.day : selectedDate.day;
-      ;
-      this.npmonths=0;
-      this.npmonths=selectedDate.month+1;
-      const mm =  this.npmonths < 10 ? "0" +  this.npmonths: this.npmonths;
+        selectedDate.day < 10 ? '0' + selectedDate.day : selectedDate.day;
+      this.npmonths = 0;
+      this.npmonths = selectedDate.month + 1;
+      const mm = this.npmonths < 10 ? '0' + this.npmonths : this.npmonths;
       return `${this.selectedDate.year}/${mm}/${dd}`;
-    }
-    else {
+    } else {
       selectedDate = new NepaliDateConverter(selectedDate);
       const dd =
-      selectedDate.day < 10 ? "0" + selectedDate.day : selectedDate.day;
-      ;
-      this.npmonths=0;
-      this.npmonths=selectedDate.month+1;
-      const mm =  this.npmonths < 10 ? "0" +  this.npmonths: this.npmonths;
+        selectedDate.day < 10 ? '0' + selectedDate.day : selectedDate.day;
+      this.npmonths = 0;
+      this.npmonths = selectedDate.month + 1;
+      const mm = this.npmonths < 10 ? '0' + this.npmonths : this.npmonths;
       return `${selectedDate.year}/${mm}/${dd}`;
     }
   };
+  @Input() callbackFunction: (args: any) => {};
 
   constructor() {}
 
@@ -98,7 +99,7 @@ export class DatepickerComponent implements OnInit, ControlValueAccessor {
     this.nepaliDateToday = {
       year: nepaliDateToday.getYear(),
       month: nepaliDateToday.getMonth(),
-      day: nepaliDateToday.getDate()
+      day: nepaliDateToday.getDate(),
     };
 
     this.setCurrentDate();
@@ -111,14 +112,22 @@ export class DatepickerComponent implements OnInit, ControlValueAccessor {
     if (!this.selectedDate) {
       currentNepaliDate = new NepaliDateConverter(this.currentDate);
     } else {
-      if(typeof this.selectedDate.year ==='number' && typeof this.selectedDate.month === 'number' && typeof this.selectedDate.day ==='number'){
-      const { year, month, day } = this.selectedDate;
-      currentNepaliDate = new NepaliDateConverter(year, month, day);
-      this.currentDate = currentNepaliDate.getEnglishDate();
-      }
-      else {
-        const year = parseInt(this.selectedDate[0]+this.selectedDate[1]+this.selectedDate[2]+this.selectedDate[3]);
-        const month= parseInt(this.selectedDate[5]+this.selectedDate[6]);
+      if (
+        typeof this.selectedDate.year === 'number' &&
+        typeof this.selectedDate.month === 'number' &&
+        typeof this.selectedDate.day === 'number'
+      ) {
+        const { year, month, day } = this.selectedDate;
+        currentNepaliDate = new NepaliDateConverter(year, month, day);
+        this.currentDate = currentNepaliDate.getEnglishDate();
+      } else {
+        const year = parseInt(
+          this.selectedDate[0] +
+            this.selectedDate[1] +
+            this.selectedDate[2] +
+            this.selectedDate[3]
+        );
+        const month = parseInt(this.selectedDate[5] + this.selectedDate[6]);
         const day = parseInt(this.selectedDate.day);
         currentNepaliDate = new NepaliDateConverter(year, month, day);
         this.currentDate = currentNepaliDate.getEnglishDate();
@@ -127,7 +136,7 @@ export class DatepickerComponent implements OnInit, ControlValueAccessor {
     this.currentNepaliDate = {
       year: currentNepaliDate.getYear(),
       month: currentNepaliDate.getMonth(),
-      day: currentNepaliDate.getDate()
+      day: currentNepaliDate.getDate(),
     };
   }
 
@@ -145,7 +154,7 @@ export class DatepickerComponent implements OnInit, ControlValueAccessor {
       3: [],
       4: [],
       5: [],
-      6: []
+      6: [],
     };
   }
 
@@ -172,7 +181,6 @@ export class DatepickerComponent implements OnInit, ControlValueAccessor {
   registerOnChange(fn) {
     this.propagateChange = fn;
     //console.log(fn);
-    
   }
 
   setCurrentMonthData() {
@@ -242,42 +250,56 @@ export class DatepickerComponent implements OnInit, ControlValueAccessor {
 
   selectDate(day: number) {
     this.selectedDate = { ...this.currentNepaliDate, day };
-    
-    if(typeof this.selectedDate.year ==='number' && typeof this.selectedDate.month === 'number' && typeof this.selectedDate.day ==='number'){ 
+    console.log(this.selectedDate);
+
+    if (
+      typeof this.selectedDate.year === 'number' &&
+      typeof this.selectedDate.month === 'number' &&
+      typeof this.selectedDate.day === 'number'
+    ) {
       this.formatValue();
       this.close();
       const dd =
-      this.selectedDate.day < 10 ? "0" +  this.selectedDate.day :  this.selectedDate.day;
-       ;
-       this.npmonths=0;
-       this.npmonths= this.selectedDate.month+1;
-       const mm =  this.npmonths < 10 ? "0" +  this.npmonths: this.npmonths;
-       const dates= `${this.selectedDate.year}/${mm}/${dd}`;     
-       this.propagateChange(dates);
-      }
-      else {     
-        const year = parseInt(this.selectedDate[0]+this.selectedDate[1]+this.selectedDate[2]+this.selectedDate[3]);
-        const month= parseInt(this.selectedDate[5]+this.selectedDate[6]);
-        const day = parseInt(this.selectedDate.day);
-        this.selectedDate = new NepaliDateConverter(year, month, day);
-        this.formatValue();
-        this.close();
-        const dd =
-        this.selectedDate.day < 10 ? "0" +  this.selectedDate.day :  this.selectedDate.day;
-         ;
-         this.npmonths=0;
-         this.npmonths= this.selectedDate.month+1;
-         const mm =  this.npmonths < 10 ? "0" +  this.npmonths: this.npmonths;
-         const dates= `${this.selectedDate.year}/${mm}/${dd}`;     
-         this.propagateChange(dates);
+        this.selectedDate.day < 10
+          ? '0' + this.selectedDate.day
+          : this.selectedDate.day;
+      this.npmonths = 0;
+      this.npmonths = this.selectedDate.month + 1;
+      const mm = this.npmonths < 10 ? '0' + this.npmonths : this.npmonths;
+      const dates = `${this.selectedDate.year}/${mm}/${dd}`;
+      this.propagateChange(dates);
+    } else {
+      const year = parseInt(
+        this.selectedDate[0] +
+          this.selectedDate[1] +
+          this.selectedDate[2] +
+          this.selectedDate[3]
+      );
+      const month = parseInt(this.selectedDate[5] + this.selectedDate[6]);
+      const day = parseInt(this.selectedDate.day);
+      this.selectedDate = new NepaliDateConverter(year, month, day);
+      this.formatValue();
+      this.close();
+      const dd =
+        this.selectedDate.day < 10
+          ? '0' + this.selectedDate.day
+          : this.selectedDate.day;
+      this.npmonths = 0;
+      this.npmonths = this.selectedDate.month + 1;
+      const mm = this.npmonths < 10 ? '0' + this.npmonths : this.npmonths;
+      const dates = `${this.selectedDate.year}/${mm}/${dd}`;
+      this.propagateChange(dates);
     }
   }
 
-  selectYear(year: string) {
-    if(typeof this.selectedDate.year ==='number' && typeof this.selectedDate.month === 'number' && typeof this.selectedDate.day ==='number'){
+  selectYear(year: any) {
+    if (
+      typeof this.selectedDate.year === 'number' &&
+      typeof this.selectedDate.month === 'number' &&
+      typeof this.selectedDate.day === 'number'
+    ) {
       this.currentNepaliDate.year = +year;
-    }
-    else {
+    } else {
       this.currentNepaliDate = new NepaliDateConverter(this.currentNepaliDate);
       this.currentNepaliDate.year = +year;
     }
@@ -291,17 +313,18 @@ export class DatepickerComponent implements OnInit, ControlValueAccessor {
     this.setCurrentMonthData();
   }
 
-  selectMonth(month: string) {
-    if(typeof this.selectedDate.year ==='number' && typeof this.selectedDate.month === 'number' && typeof this.selectedDate.day ==='number'){
-      this.currentNepaliDate.month = this.monthsMapping[this.language][
-        this.monthDisplayType
-      ].indexOf(month);
-    }
-    else {
+  selectMonth(month: any) {
+    if (
+      typeof this.selectedDate.year === 'number' &&
+      typeof this.selectedDate.month === 'number' &&
+      typeof this.selectedDate.day === 'number'
+    ) {
+      this.currentNepaliDate.month =
+        this.monthsMapping[this.language][this.monthDisplayType].indexOf(month);
+    } else {
       this.currentNepaliDate = new NepaliDateConverter(this.currentNepaliDate);
-      this.currentNepaliDate.month = this.monthsMapping[this.language][
-        this.monthDisplayType
-      ].indexOf(month);
+      this.currentNepaliDate.month =
+        this.monthsMapping[this.language][this.monthDisplayType].indexOf(month);
     }
     const newDate = new NepaliDateConverter(
       this.currentNepaliDate.year,

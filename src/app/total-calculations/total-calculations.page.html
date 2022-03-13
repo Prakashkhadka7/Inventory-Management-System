@@ -34,7 +34,7 @@ Month to date
         </ion-col>
       </ion-row>
       <!-- <ion-row> -->
-      <fieldset>
+      <fieldset *ngIf="showPage">
         <legend style="float: none !important;">Calculate Summary</legend>
 
         <div>
@@ -54,8 +54,9 @@ Month to date
         </div>
         <div class="form-div">
 
-          <ion-row class="ion-align-items-center ion-justify-content-start margin-X padding-V-row ion-margin-top">
-            <ion-col class="ion-no-padding" size-md="3" size-sm="10" size-xs="10" *ngIf="!totaloptionSelect">
+          <ion-row *ngIf="totaloptionSelect"
+            class="ion-align-items-center ion-justify-content-start margin-X padding-V-row ion-margin-top">
+            <!-- <ion-col class="ion-no-padding" size-md="3" size-sm="10" size-xs="10" *ngIf="!totaloptionSelect">
               <div class="label-formInputAddnew">
                 <ion-text class="font-size-Text">Select items
                 </ion-text>
@@ -66,6 +67,22 @@ Month to date
                     bindLabel="name" bindValue="code" [(ngModel)]="selectedCode" (change)="onCustomerSelect($event)"
                     [ngClass]="{ 'is-invalid': submitted && (this.selectedCode === '' || this.selectedCode === null || this.selectedCode === undefined  )}">
                   </ng-select>
+                </div>
+              </div>
+            </ion-col> -->
+            <ion-col class="ion-no-padding left-margin-form" size-md="3" size-sm="10" size-xs="10">
+              <div class="label-formInputAddnew">
+                <ion-text class="font-size-Text">Select Customer
+                </ion-text>
+              </div>
+              <div class="ion-justify-content-between">
+                <div class="input-section-form ">
+                  <ng-select [selectOnTab]="true" class="custom" placeholder="Select customer" [items]="customerList"
+                    bindLabel="fullname" bindValue="id" [(ngModel)]="selectedCustomerId"
+                    (change)="onCustomerSelect($event)"
+                    [ngClass]="{ 'is-invalid': submitted && (this.selectedCustomerId === '' || this.selectedCustomerId === null || this.selectedCustomerId === undefined  )}">
+                  </ng-select>
+                  <!-- <input type="text" id="nepali-datepicker" class="form-control" [ngClass]="{ 'is-invalid': submitted && a.get('date').errors?.required }" formControlName="date" maxlength="50" placeholder="Date of entry" name="date"> -->
                 </div>
               </div>
             </ion-col>
@@ -85,8 +102,40 @@ Month to date
                 </div>
               </div>
             </ion-col>
+            <ion-col class="ion-no-padding left-margin-form" offset="0.25" size-md="3" size-sm="10" size-xs="10">
+              <div class="label-formInputAddnew">
+                <ion-text class="font-size-Text">Select Bill No
+                </ion-text>
+              </div>
+              <div class="ion-justify-content-between">
+                <div class="input-section-form ">
+                  <ng-select [selectOnTab]="true"
+                    [disabled]="!customerSelected || (date === null || date === undefined || date === '') "
+                    class="custom" placeholder="Select customer" [items]="billList" bindLabel="id" bindValue="id"
+                    [(ngModel)]="selectedBillId" (change)="onBillSelect($event)"
+                    [ngClass]="{ 'is-invalid': submitted && (this.selectedCustomerId === '' || this.selectedCustomerId === null || this.selectedCustomerId === undefined  )}">
+                  </ng-select>
+                </div>
+              </div>
+            </ion-col>
 
-
+          </ion-row>
+          <ion-row *ngIf="!totaloptionSelect"
+            class="ion-align-items-center ion-justify-content-start margin-X padding-V-row ion-margin-top">
+            <ion-col class="ion-no-padding" size-md="3" size-sm="10" size-xs="10">
+              <div class="label-formInputAddnew">
+                <ion-text class="font-size-Text">Select items
+                </ion-text>
+              </div>
+              <div class="ion-justify-content-between">
+                <div class="input-section-form ">
+                  <ng-select [selectOnTab]="true" class="custom" placeholder="Select item" [items]="codeList"
+                    bindLabel="name" bindValue="code" [(ngModel)]="selectedCode" (change)="onCustomerSelect($event)"
+                    [ngClass]="{ 'is-invalid': submitted && (this.selectedCode === '' || this.selectedCode === null || this.selectedCode === undefined  )}">
+                  </ng-select>
+                </div>
+              </div>
+            </ion-col>
           </ion-row>
           <ion-row class="ion-align-items-center ion-justify-content-start margin-X padding-V-row ion-margin-top">
             <ion-col class="ion-no-padding" offset="9.5" size-md="2.25" size-sm="10" size-xs="10">
@@ -102,7 +151,59 @@ Month to date
               </div>
             </ion-col>
           </ion-row>
+          <ion-row style="margin-top: 20px;" *ngIf="this.summaryData.length !== 0">
+            <div class="print-section">
+            </div>
+            <table class="table table-hover">
+              <thead>
+                <tr>
+                  <th scope="col">Date</th>
+                  <th scope="col">Description</th>
+                  <th scope="col">Due amount</th>
+                  <th scope="col">Paid Amount</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of summaryData">
+                  <!-- <td>{{item.fullName}}</td> -->
+                  <td>{{item.date}}</td>
+                  <td>Bill No: {{item.bill_id}}</td>
+                  <td>{{item.due}}</td>
+                  <td>{{item.pay}}</td>
+                </tr>
+              </tbody>
+            </table>
+          </ion-row>
+
+          <ion-row class="ion-align-items-center ion-justify-content-start margin-X padding-V-row ion-margin-top">
+            <ion-col class="ion-no-padding" size-md="1.5" size-sm="5" size-xs="10">
+              <div class="label-formInputAddnew">
+
+              </div>
+              <div class="ion-justify-content-between">
+                <ion-button fill="outline" color="primary" margin-vertical class="bg-blue buttonsWithBorder"
+                  (click)="printSummary('open')">
+                  View <span>&nbsp;&nbsp;<ion-icon color="primary" size="small" name="eye-outline"></ion-icon>
+                  </span>
+                </ion-button>
+              </div>
+            </ion-col>
+            <ion-col class="ion-no-padding" offset="9" size-md="1.5" size-sm="5" size-xs="10">
+              <div class="label-formInputAddnew">
+
+              </div>
+              <div class="ion-justify-content-between">
+                <ion-button fill="outline" color="primary" margin-vertical class="bg-blue buttonsWithBorder"
+                  (click)="printSummary('print')">
+                  Print <span>&nbsp;&nbsp;<ion-icon color="primary" size="small" name="print-outline"></ion-icon>
+                  </span>
+                </ion-button>
+              </div>
+            </ion-col>
+
+          </ion-row>
         </div>
+
       </fieldset>
     </ion-grid>
   </div>

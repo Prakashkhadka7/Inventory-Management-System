@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { environment } from 'src/environments/environment';
 
@@ -6,7 +6,14 @@ import { environment } from 'src/environments/environment';
   providedIn: 'root',
 })
 export class MainService {
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) {
+    const httpOptions = {
+      headers: new HttpHeaders({
+        Accept: 'application/json, text/plain',
+        'Content-Type': 'application/json',
+      }),
+    };
+  }
 
   // items apis
   // createItems(data){
@@ -14,6 +21,7 @@ export class MainService {
   // }
 
   // stock items
+
   getItemsCreated(
     searchText,
     orderdirs,
@@ -51,7 +59,7 @@ export class MainService {
   }
 
   addNewItem(data) {
-    return this.http.post(`${environment.apiUrl}/items/`, data).toPromise();
+    return this.http.post(`${environment.apiUrl}/items`, data).toPromise();
   }
 
   // sold items
@@ -63,6 +71,12 @@ export class MainService {
     page,
     customValue
   ): Promise<any> {
+    const httpOptions = {
+      headers: new HttpHeaders({
+        Accept: 'application/json, text/plain',
+        'Content-Type': 'application/json',
+      }),
+    };
     return this.http
       .get(
         `${environment.apiUrl}/itemsells/search?` +
@@ -84,7 +98,21 @@ export class MainService {
   }
 
   addSoldItem(data) {
-    return this.http.post(`${environment.apiUrl}/itemsell/`, data).toPromise();
+    const httpOptions = {
+      headers: new HttpHeaders({
+        // Accept: 'application/json',
+        'Content-Type': 'application/json',
+      }),
+    };
+    return this.http
+      .post(`${environment.apiUrl}/itemsell`, data, httpOptions)
+      .toPromise();
+  }
+
+  deleteSoldItem(ids) {
+    return this.http
+      .delete(`${environment.apiUrl}/itemsell/` + ids)
+      .toPromise();
   }
 
   // customerlist
@@ -116,6 +144,12 @@ export class MainService {
       .toPromise();
   }
 
+  getCustomerDetails(customerId): Promise<any> {
+    return this.http
+      .get(`${environment.apiUrl}/customer/` + customerId)
+      .toPromise();
+  }
+
   deleteCustomer(ids) {
     return this.http
       .delete(`${environment.apiUrl}/customer/` + ids)
@@ -142,6 +176,10 @@ export class MainService {
       .toPromise();
   }
 
+  dueBookPayZero(billId): Promise<any> {
+    return this.http.get(`${environment.apiUrl}/duebook` + billId).toPromise();
+  }
+
   payDue(data, billId) {
     return this.http
       .post(`${environment.apiUrl}/duebook/${billId}`, data)
@@ -156,6 +194,14 @@ export class MainService {
   getTotalofeachOrder(code, date): Promise<any> {
     return this.http
       .get(`${environment.apiUrl}/totalorder?code=${code}&date=${date}`)
+      .toPromise();
+  }
+
+  getSummaryByBillAndDate(billId, date) {
+    return this.http
+      .get(
+        `${environment.apiUrl}/summary/search?bill_id=${billId}&date=${date}`
+      )
       .toPromise();
   }
 }

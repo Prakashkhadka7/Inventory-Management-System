@@ -1,3 +1,4 @@
+import { APP_BASE_HREF } from '@angular/common';
 import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
@@ -6,7 +7,6 @@ import { RouteReuseStrategy } from '@angular/router';
 import { IonicModule, IonicRouteStrategy } from '@ionic/angular';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-import { LoginModule } from './auth/login/login.module';
 import { DashboardPageModule } from './dashboard/dashboard.module';
 import { NpDatepickerModule } from './shared/directive/custom-nepali-date-picker/angular-nepali-datepicker.module';
 import { SharedModule } from './shared/shared.module';
@@ -20,7 +20,6 @@ import { JwtInterceptor } from './_helpers/jwt.interceptor';
     BrowserModule,
     IonicModule.forRoot({ animated: true }),
     AppRoutingModule,
-    LoginModule,
     DashboardPageModule,
     HttpClientModule,
     SharedModule,
@@ -32,6 +31,7 @@ import { JwtInterceptor } from './_helpers/jwt.interceptor';
     { provide: HTTP_INTERCEPTORS, useClass: JwtInterceptor, multi: true },
     { provide: HTTP_INTERCEPTORS, useClass: ErrorInterceptor, multi: true },
     // StatusBar,
+    { provide: APP_BASE_HREF, useValue: '/' },
     // SplashScreen,
   ],
   bootstrap: [AppComponent],

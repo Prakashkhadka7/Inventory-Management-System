@@ -1,5 +1,5 @@
 import { NgModule } from '@angular/core';
-import { PreloadAllModules, RouterModule, Routes } from '@angular/router';
+import { RouterModule, Routes } from '@angular/router';
 import { AuthGuard } from './_helpers/authguard';
 
 const routes: Routes = [
@@ -7,7 +7,7 @@ const routes: Routes = [
   {
     path: 'login',
     loadChildren: () =>
-      import('./auth/login/login.module').then((m) => m.LoginModule),
+      import('./auth/login/login.module').then((m) => m.LoginPageModule),
   },
   {
     path: 'dashboard',
@@ -37,11 +37,13 @@ const routes: Routes = [
       import('./customers/customer/customer.module').then(
         (m) => m.CustomerPageModule
       ),
+    canActivate: [AuthGuard],
   },
   {
     path: 'customers',
     loadChildren: () =>
       import('./customers/customers.module').then((m) => m.CustomersPageModule),
+    canActivate: [AuthGuard],
   },
   {
     path: 'solditem/:id',
@@ -49,6 +51,7 @@ const routes: Routes = [
       import('./sold-items/sold-item/sold-item.module').then(
         (m) => m.SoldItemPageModule
       ),
+    canActivate: [AuthGuard],
   },
   {
     path: 'solditems',
@@ -56,6 +59,7 @@ const routes: Routes = [
       import('./sold-items/sold-items.module').then(
         (m) => m.SoldItemsPageModule
       ),
+    canActivate: [AuthGuard],
   },
   {
     path: 'duekhaatas',
@@ -63,18 +67,21 @@ const routes: Routes = [
       import('./duekhaatas/duekhaatas.module').then(
         (m) => m.DuekhaatasPageModule
       ),
+    canActivate: [AuthGuard],
   },
   {
-    path: 'duekhaata/:id',
+    path: 'duekhaata',
     loadChildren: () =>
       import('./duekhaatas/duekhaata/duekhaata.module').then(
         (m) => m.DuekhaataPageModule
       ),
+    canActivate: [AuthGuard],
   },
   {
     path: 'suppliers',
     loadChildren: () =>
       import('./suppliers/suppliers.module').then((m) => m.SuppliersPageModule),
+    canActivate: [AuthGuard],
   },
   {
     path: 'supplier/:id',
@@ -82,6 +89,7 @@ const routes: Routes = [
       import('./suppliers/supplier/supplier.module').then(
         (m) => m.SupplierPageModule
       ),
+    canActivate: [AuthGuard],
   },
   {
     path: 'total-calculations',
@@ -89,24 +97,24 @@ const routes: Routes = [
       import('./total-calculations/total-calculations.module').then(
         (m) => m.TotalCalculationsPageModule
       ),
+    canActivate: [AuthGuard],
   },
-  {
-    path: 'dashboard',
-    loadChildren: () =>
-      import('./dashboard/dashboard.module').then((m) => m.DashboardPageModule),
-  },
+  // {
+  //   path: 'dashboard',
+  //   loadChildren: () =>
+  //     import('./dashboard/dashboard.module').then((m) => m.DashboardPageModule),
+  // },
   {
     path: 'billprinting',
     loadChildren: () =>
       import('./sold-items/billprinting/billprinting.module').then(
         (m) => m.BillprintingPageModule
       ),
-  },
+    canActivate: [AuthGuard],
+  }
 ];
 @NgModule({
-  imports: [
-    RouterModule.forRoot(routes, { preloadingStrategy: PreloadAllModules }),
-  ],
+  imports: [RouterModule.forRoot(routes, { onSameUrlNavigation: 'reload' })],
   exports: [RouterModule],
 })
 export class AppRoutingModule {}

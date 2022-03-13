@@ -32,7 +32,6 @@ export class PublicService {
   ) {
     if (localStorage.accessToken) {
       this.isLoggedIn = true;
-      console.log('Logged In value', this.isLoggedIn);
     }
   }
 
@@ -58,7 +57,6 @@ export class PublicService {
     await alert.present();
 
     const { role } = await alert.onDidDismiss();
-    console.log('onDidDismiss resolved with role', role);
   }
 
   // async alertBeforeConfirmation(){
@@ -152,7 +150,6 @@ export class PublicService {
     await loading.present();
 
     const { role, data } = await loading.onDidDismiss();
-    console.log('Loading dismissed with role:', role);
   }
 
   customActivityListSelectOptions: any = {

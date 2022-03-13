@@ -33,6 +33,7 @@ export class SoldItemPage implements OnInit {
   subjectCheck: boolean = false;
   addItemsForm: FormGroup;
   data: FormArray;
+  date: any;
 
   ngOnInit(): void {
     this.itemId = this.actRoute.snapshot.params['id'];
@@ -52,7 +53,7 @@ export class SoldItemPage implements OnInit {
       name: ['', { validators: Validators.required, updateOn: 'blur' }],
       quantity: ['', { validators: Validators.required, updateOn: 'blur' }],
       amount: ['', { validators: Validators.required, updateOn: 'blur' }],
-      date: [''],
+      // date: [''],
       customer_id: ['', { validators: Validators.required, updateOn: 'blur' }],
     });
   }
@@ -154,7 +155,6 @@ export class SoldItemPage implements OnInit {
       this.selectedCustomerId != undefined
     ) {
       this.addItemsForm.value.data.forEach((element, index) => {
-        console.log(index);
         this.addItemsForm.get('data')['controls'][index].patchValue({
           customer_id: this.selectedCustomerId,
         });
@@ -164,7 +164,10 @@ export class SoldItemPage implements OnInit {
       this.addItemsForm.invalid ||
       this.selectedCustomerId === '' ||
       this.selectedCustomerId === null ||
-      this.selectedCustomerId === undefined
+      this.selectedCustomerId === undefined ||
+      this.date == '' ||
+      this.date == null ||
+      this.date == undefined
     ) {
       this.publicService.scrollintoToError();
       return;
@@ -172,6 +175,7 @@ export class SoldItemPage implements OnInit {
     let total: number = 0;
     let counterFlag: number = 0;
     this.addItemsForm.value.data.forEach((element) => {
+      element.date = this.date;
       total += element.amount;
       if (element.date == '' || element.date == null) {
         counterFlag++;
@@ -187,8 +191,7 @@ export class SoldItemPage implements OnInit {
     // }
     // this.addItemsForm.value.data.total = 'j';
     this.tempData = this.addItemsForm.value;
-    this.tempData.total = total;
-    console.log(this.tempData);
+    this.tempData['total'] = total;
     try {
       await this.mainService.addSoldItem(JSON.stringify(this.tempData));
       this.publicService.presentToast('Items added successfully.');
@@ -214,6 +217,7 @@ export class SoldItemPage implements OnInit {
   // }
 
   printBill(action = 'open') {
+    let i = 0;
     let printData: Array<any> = [
       {
         amount: 7000,
@@ -264,7 +268,6 @@ export class SoldItemPage implements OnInit {
         quantity: 50,
       },
     ];
-    let i = 0;
     let docDefinition = {
       content: [
         {
@@ -337,52 +340,76 @@ export class SoldItemPage implements OnInit {
         {
           table: {
             headerRows: 1,
-            heights: '',
+            // heights: '500',
+            // minHeight: 500,
             widths: ['auto', '*', 'auto', 'auto'],
             body: [
-              ['S.N', 'Product', 'Quantity', 'Amount'],
-              ...printData.map((p) => [
-                i + 1,
-                p.name,
-                // p.pricePer,
-                p.quantity,
-                p.amount,
-                // (p.pricePer * p.quantity).toFixed(2),
-              ]),
               [
-                { text: 'Total Amount', colSpan: 3 },
+                { text: 'S.N', bold: true },
+                {
+                  text: 'Product',
+                  bold: true,
+                },
+                {
+                  text: 'Quantity',
+                  bold: true,
+                },
+                {
+                  text: 'Amount',
+                  bold: true,
+                },
+              ],
+              ...printData.map(
+                (p) => (
+                  (i = i + 1),
+                  [
+                    `${i}`,
+                    p.name,
+                    // p.pricePer,
+                    p.quantity,
+                    p.amount,
+                  ]
+                  // (p.pricePer * p.quantity).toFixed(2),
+                )
+              ),
+              [
+                { text: 'Total Amount', colSpan: 2 },
                 {},
-                {},
+                printData.reduce((sum, p) => sum + p.quantity, 0).toFixed(2),
                 printData.reduce((sum, p) => sum + p.amount, 0).toFixed(2),
               ],
             ],
           },
         },
-        {
-          text: 'Additional Details',
-          style: 'sectionHeader',
-        },
         // {
-        //   text: this.tempData.additionalDetails,
-        //   margin: [0, 0, 0, 15],
+        //   text: 'Additional Details',
+        //   style: 'sectionHeader',
         // },
-        {
-          columns: [
-            // [{ qr: `${printData.name}`, fit: '50' }],
-            [{ text: 'Signature', alignment: 'right', italics: true }],
-          ],
-        },
-        {
-          text: 'Terms and Conditions',
-          style: 'sectionHeader',
-        },
-        {
-          ul: [
-            'Order can be return in max 10 days.',
-            'Warrenty of the product will be subject to the manufacturer terms and conditions.',
-            'This is system generated tempData.',
-          ],
-        },
+        // {
+        //   columns: [
+        //     // [{ qr: `${printData.name}`, fit: '50' }],
+        //     [{ text: 'Signature', alignment: 'right', italics: true }],
+        //   ],
+        // },
+        // {
+        //   columns: [
+        //     [
+        //       {
+        //         text: 'Received by',
+        //         bold: true,
+        //         margin: [0, 0, 20, 0],
+        //       },
+        //     ],
+        //     [
+        //       {
+        //         text: 'Checked by',
+        //         alignment: 'right',
+        //         bold: true,
+        //         margin: [20, 0, 0, 0],
+        //       },
+        //     ],
+        //   ],
+        // },
       ],
       styles: {
         sectionHeader: {
@@ -392,6 +419,39 @@ export class SoldItemPage implements OnInit {
           margin: [0, 15, 0, 15],
         },
       },
+      // footer: {
+      //   // columns: [
+      //   //   { text: 'Total Amount', colSpan: 2 },
+      //   //   {},
+      //   //   printData.reduce((sum, p) => sum + p.quantity, 0).toFixed(2),
+      //   //   printData.reduce((sum, p) => sum + p.amount, 0).toFixed(2),
+      //   // ]
+      //   columns: [
+      //     [
+      //       { text: 'Received by', alignment: 'left', margin: [20, 0, 0, 0] },
+      //       { text: 'Checked by', alignment: 'right', margin: [0, 0, 20, 0] },
+      //     ],
+      //   ],
+      // },
+      footer: {
+        // columns: [
+        //   { text: 'Total Amount', colSpan: 2 },
+        //   {},
+        //   printData.reduce((sum, p) => sum + p.quantity, 0).toFixed(2),
+        //   printData.reduce((sum, p) => sum + p.amount, 0).toFixed(2),
+        // ],
+        // columns: {
+        //   text: 'Received by',
+        //   alignment: 'left',
+        //   margin: [20, 0, 0, 0],
+        // },
+        columns: [
+          [
+            { text: 'Received by', alignment: 'left', margin: [20, 0, 0, 0] },
+            { text: 'Checked by', alignment: 'right', margin: [0, 0, 20, 0] },
+          ],
+        ],
+      },
     };
     if (action === 'download') {
       pdfMake.createPdf(docDefinition).download();
@@ -400,5 +460,12 @@ export class SoldItemPage implements OnInit {
     } else {
       pdfMake.createPdf(docDefinition).open();
     }
+  }
+
+  onCodeSelect(event, i) {
+    console.log(event.name, event);
+    this.addItemsForm.get('data')['controls'][i].patchValue({
+      name: event.name,
+    });
   }
 }

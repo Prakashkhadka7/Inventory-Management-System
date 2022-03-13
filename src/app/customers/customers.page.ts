@@ -121,7 +121,6 @@ export class CustomersPage implements OnInit {
   }
 
   delete() {
-    this.publicService.loadingPresent();
     var tempCsv = this.itemsSelected.join(',');
     this.publicService
       .alertBeforeConfirmation()
@@ -132,11 +131,13 @@ export class CustomersPage implements OnInit {
             { offset: this.page.pageNumber },
             this.publicService.searchText
           );
+          this.publicService.loadingPresent();
         } catch (error) {
           this.publicService.dismiss();
         }
       })
       .catch((err) => {
+        this.publicService.loadingPresent();
         // this.publicService.log(err, this.publicService.LOG);
       });
   }
@@ -147,7 +148,6 @@ export class CustomersPage implements OnInit {
       selected.push(element.id);
     });
     this.itemsSelected = selected;
-    console.log(this.itemsSelected);
   }
 
   setPage(pageInfo, searchText) {

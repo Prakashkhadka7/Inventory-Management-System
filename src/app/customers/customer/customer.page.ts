@@ -14,6 +14,7 @@ export class CustomerPage implements OnInit {
   customerForm: FormGroup;
   submitted: boolean = false;
   itemId: any;
+  customerDetails: any;
   constructor(
     private router: Router,
     private actRoute: ActivatedRoute,
@@ -22,7 +23,7 @@ export class CustomerPage implements OnInit {
     public publicService: PublicService
   ) {}
 
-  ngOnInit() {
+  async ngOnInit() {
     this.itemId = this.actRoute.snapshot.params['id'];
     this.customerForm = this.formBuilder.group({
       firstname: ['', { validators: Validators.required, updateOn: 'blur' }],
@@ -32,6 +33,9 @@ export class CustomerPage implements OnInit {
       address: ['', { validators: Validators.required, updateOn: 'blur' }],
       phone: ['', { validators: Validators.required, updateOn: 'blur' }],
     });
+    if (this.itemId !== '0') {
+      await this.getCustomerDetailsById(this.itemId);
+    }
     this.showPage = true;
   }
 
@@ -72,5 +76,26 @@ export class CustomerPage implements OnInit {
       .catch((err) => {
         // this.publicService.log(err, this.publicService.LOG);
       });
+  }
+
+  async getCustomerDetailsById(id) {
+    this.publicService.loadingPresent();
+    try {
+      let res = await this.mainService.getCustomerDetails(id);
+      if (res) {
+        this.customerDetails = res;
+      }
+      this.customerForm.patchValue({
+        firstname: this.customerDetails.firstname,
+        middlename: this.customerDetails.middlename,
+        lastname: this.customerDetails.lastname,
+        email: this.customerDetails.email,
+        address: this.customerDetails.address,
+        phone: this.customerDetails.phone,
+      });
+      this.publicService.dismiss();
+    } catch (error) {
+      this.publicService.dismiss();
+    }
   }
 }

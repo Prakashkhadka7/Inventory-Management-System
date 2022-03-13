@@ -149,7 +149,6 @@ export class StockItemsPage implements OnInit {
       selected.push(element.id);
     });
     this.itemsSelected = selected;
-    console.log(this.itemsSelected);
   }
 
   setPage(pageInfo, searchText) {

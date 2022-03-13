@@ -33,7 +33,7 @@ export class StockItemPage implements OnInit {
   addItemsForm: FormGroup;
   itemsArray: FormArray;
   language: any = 'ne';
-  date: any;
+  dateOfEntry: any;
 
   async ngOnInit(): Promise<void> {
     this.itemId = this.actRoute.snapshot.params['id'];
@@ -58,7 +58,7 @@ export class StockItemPage implements OnInit {
       pricePer: ['', { validators: Validators.required, updateOn: 'blur' }],
       totalAmount: ['', { validators: Validators.required, updateOn: 'blur' }],
       remarks: ['', { validators: Validators.required, updateOn: 'blur' }],
-      dateOfEntry: ['', { validators: Validators.required, updateOn: 'blur' }],
+      // dateOfEntry: ['', { validators: Validators.required, updateOn: 'blur' }],
     });
   }
 
@@ -154,13 +154,18 @@ export class StockItemPage implements OnInit {
 
   onSubmit() {
     this.submitted = true;
-    console.log(this.addItemsForm.value);
-    if (this.addItemsForm.invalid) {
+    if (
+      this.addItemsForm.invalid ||
+      this.dateOfEntry == '' ||
+      this.dateOfEntry == null ||
+      this.dateOfEntry == undefined
+    ) {
       this.publicService.scrollintoToError();
       return;
     }
     let counterTotal = 0;
     this.addItemsForm.value.itemsArray.forEach((element) => {
+      element.dateOfEntry = this.dateOfEntry;
       if (element.totalAmount == 0 || element.totalAmount == null) {
         counterTotal++;
       }
@@ -177,6 +182,7 @@ export class StockItemPage implements OnInit {
       this.mainService.addNewItem(this.addItemsForm.value.itemsArray);
       this.publicService.presentToast('Items added successfully.');
       this.publicService.dismiss();
+      this.returnBack();
     } catch (err) {
       this.publicService.dismiss();
       // this.publicService.presentAlert(err);
@@ -214,15 +220,16 @@ export class StockItemPage implements OnInit {
         pricePer: this.stockDetails.pricePer,
         totalAmount: this.stockDetails.totalAmount,
         remarks: this.stockDetails.remarks,
-        dateOfEntry: this.stockDetails.dateOfEntry,
+        // dateOfEntry: this.stockDetails.dateOfEntry,
       });
+      this.dateOfEntry = this.stockDetails.dateOfEntry;
       this.publicService.dismiss();
     } catch (error) {
       this.publicService.dismiss();
     }
   }
 
-  testFn(event) {
-    console.log(event);
+  testFn() {
+    console.log('hello');
   }
 }

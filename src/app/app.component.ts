@@ -75,7 +75,6 @@ export class AppComponent {
       this.publicService.showSideMenu = false;
     }
     let x = document.querySelector('.bod-picker');
-    console.log(x);
   }
 
   @HostListener('window:resize', ['$event'])

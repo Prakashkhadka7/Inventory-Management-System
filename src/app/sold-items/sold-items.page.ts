@@ -129,7 +129,8 @@ export class SoldItemsPage implements OnInit {
       .alertBeforeConfirmation()
       .then(async (res) => {
         try {
-          await this.mainService.deleteItem(tempCsv);
+          this.publicService.loadingPresent();
+          await this.mainService.deleteSoldItem(tempCsv);
           this.publicService.dismiss();
           this.setPage(
             { offset: this.page.pageNumber },
@@ -150,7 +151,6 @@ export class SoldItemsPage implements OnInit {
       selected.push(element.id);
     });
     this.itemsSelected = selected;
-    console.log(this.itemsSelected);
   }
 
   setPage(pageInfo, searchText) {
@@ -171,9 +171,7 @@ export class SoldItemsPage implements OnInit {
         ''
       )
       .then(async (res) => {
-        console.log(this.page.totalElements);
         this.rows = res.body.data;
-        console.log(this.rows);
         this.page.totalElements = res.headers.get('total-count');
         // this.table.messages.emptyMessage = 'label-ItemUnavailable';
         this.table.selected = [];
