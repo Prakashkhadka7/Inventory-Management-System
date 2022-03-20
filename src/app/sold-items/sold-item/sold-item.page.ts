@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
+import NepaliDate from 'nepali-date-converter';
 import pdfMake from 'pdfmake/build/pdfmake';
 import pdfFonts from 'pdfmake/build/vfs_fonts';
 import { MainService } from 'src/app/services/main.service';
@@ -194,6 +195,7 @@ export class SoldItemPage implements OnInit {
     this.tempData['total'] = total;
     try {
       await this.mainService.addSoldItem(JSON.stringify(this.tempData));
+      this.printBill();
       this.publicService.presentToast('Items added successfully.');
       this.returnBack();
     } catch (err) {
@@ -215,255 +217,278 @@ export class SoldItemPage implements OnInit {
   // printBill() {
 
   // }
+  convertTowords(numberValue) {
+    // System for American Numbering
+    var th_val = ['', 'thousand', 'million', 'billion', 'trillion'];
+    // System for uncomment this line for Number of English
+    // var th_val = ['','thousand','million', 'milliard','billion'];
+    var dg_val = [
+      'zero',
+      'one',
+      'two',
+      'three',
+      'four',
+      'five',
+      'six',
+      'seven',
+      'eight',
+      'nine',
+    ];
+    var tn_val = [
+      'ten',
+      'eleven',
+      'twelve',
+      'thirteen',
+      'fourteen',
+      'fifteen',
+      'sixteen',
+      'seventeen',
+      'eighteen',
+      'nineteen',
+    ];
+    var tw_val = [
+      'twenty',
+      'thirty',
+      'forty',
+      'fifty',
+      'sixty',
+      'seventy',
+      'eighty',
+      'ninety',
+    ];
+
+    function toWordsconver(s) {
+      s = s.toString();
+      s = s.replace(/[\, ]/g, '');
+      if (s != parseFloat(s)) return 'not a number ';
+      var x_val = s.indexOf('.');
+      if (x_val == -1) x_val = s.length;
+      if (x_val > 15) return 'too big';
+      var n_val = s.split('');
+      var str_val = '';
+      var sk_val = 0;
+      for (var i = 0; i < x_val; i++) {
+        if ((x_val - i) % 3 == 2) {
+          if (n_val[i] == '1') {
+            str_val += tn_val[Number(n_val[i + 1])] + ' ';
+            i++;
+            sk_val = 1;
+          } else if (n_val[i] != 0) {
+            str_val += tw_val[n_val[i] - 2] + ' ';
+            sk_val = 1;
+          }
+        } else if (n_val[i] != 0) {
+          str_val += dg_val[n_val[i]] + ' ';
+          if ((x_val - i) % 3 == 0) str_val += 'hundred ';
+          sk_val = 1;
+        }
+        if ((x_val - i) % 3 == 1) {
+          if (sk_val) str_val += th_val[(x_val - i - 1) / 3] + ' ';
+          sk_val = 0;
+        }
+      }
+      if (x_val != s.length) {
+        var y_val = s.length;
+        str_val += 'point ';
+        for (var i: number = x_val + 1; i < y_val; i++)
+          str_val += dg_val[n_val[i]] + ' ';
+      }
+      return str_val.replace(/\s+/g, ' ');
+    }
+    return toWordsconver(numberValue);
+  }
 
   printBill(action = 'open') {
+    let nepaliDate = new NepaliDate();
+    let summaryMiti = nepaliDate.format('YYYY/MM/DD');
     let i = 0;
-    let printData: Array<any> = [
-      {
-        amount: 7000,
-        code: 'chewgum',
-        customer_id: 8,
-        date: '2078/10/28',
-        name: 'chewing gums',
-        quantity: 50,
-      },
-      {
-        amount: 7000,
-        code: 'chewgum',
-        customer_id: 8,
-        date: '2078/10/28',
-        name: 'chewing gums',
-        quantity: 50,
-      },
-      {
-        amount: 7000,
-        code: 'chewgum',
-        customer_id: 8,
-        date: '2078/10/28',
-        name: 'chewing gums',
-        quantity: 50,
-      },
-      {
-        amount: 7000,
-        code: 'chewgum',
-        customer_id: 8,
-        date: '2078/10/28',
-        name: 'chewing gums',
-        quantity: 50,
-      },
-      {
-        amount: 7000,
-        code: 'chewgum',
-        customer_id: 8,
-        date: '2078/10/28',
-        name: 'chewing gums',
-        quantity: 50,
-      },
-      {
-        amount: 7000,
-        code: 'chewgum',
-        customer_id: 8,
-        date: '2078/10/28',
-        name: 'chewing gums',
-        quantity: 50,
-      },
-    ];
-    let docDefinition = {
-      content: [
-        {
-          text: 'C H H A L A N',
-          fontSize: 16,
-          alignment: 'center',
-          bold: true,
-          margin: [0, 20, 0, 30],
-          // color: '#047886',
-        },
-        {
-          columns: [
-            [
-              {
-                text: 'DIWASH RETAILING',
-                bold: true,
-              },
-            ],
-            [
-              {
-                text: `MITI: ${new Date(
-                  new Date().getFullYear(),
-                  new Date().getMonth(),
-                  new Date().getDate()
-                ).toLocaleDateString()}`,
-                alignment: 'right',
-              },
-              {
-                text: `Bill No : `,
-                alignment: 'right',
-              },
-            ],
-          ],
-        },
-        // {
-        //   text: 'CASH DIWASH RETAILING',
-        //   fontSize: 20,
-        //   bold: true,
-        //   alignment: 'left',
-        //   // decoration: 'underline',
-        //   color: 'skyblue',
-        //
-        // {
-        //   columns: [
-        //     [
-        //       {
-        //         text: this.tempData.name,
-        //         bold: true,
-        //       },
-        //       { text: this.tempData.address },
-        //       { text: this.tempData.email },
-        //       { text: this.tempData.contactNo },
-        //     ],
-        //     [
-        //       {
-        //         text: `Date: ${new Date().toLocaleString()}`,
-        //         alignment: 'right',
-        //       },
-        //       {
-        //         text: `Bill No : ${(Math.random() * 1000).toFixed(0)}`,
-        //         alignment: 'right',
-        //       },
-        //     ],
-        //   ],
-        // },
-        {
-          text: 'Order Details',
-          style: 'sectionHeader',
-        },
-        {
-          table: {
-            headerRows: 1,
-            // heights: '500',
-            // minHeight: 500,
-            widths: ['auto', '*', 'auto', 'auto'],
-            body: [
+    let printData: Array<any> = this.tempData.data;
+
+    if (printData && printData.length > 0) {
+      //   {
+      //     amount: 7000,
+      //     code: 'chewgum',
+      //     customer_id: 8,
+      //     date: '2078/10/28',
+      //     name: 'chewing gums',
+      //     quantity: 50,
+      //   },
+      //   {
+      //     amount: 7000,
+      //     code: 'chewgum',
+      //     customer_id: 8,
+      //     date: '2078/10/28',
+      //     name: 'chewing gums',
+      //     quantity: 50,
+      //   },
+      //   {
+      //     amount: 7000,
+      //     code: 'chewgum',
+      //     customer_id: 8,
+      //     date: '2078/10/28',
+      //     name: 'chewing gums',
+      //     quantity: 50,
+      //   },
+      //   {
+      //     amount: 7000,
+      //     code: 'chewgum',
+      //     customer_id: 8,
+      //     date: '2078/10/28',
+      //     name: 'chewing gums',
+      //     quantity: 50,
+      //   },
+      //   {
+      //     amount: 7000,
+      //     code: 'chewgum',
+      //     customer_id: 8,
+      //     date: '2078/10/28',
+      //     name: 'chewing gums',
+      //     quantity: 50,
+      //   },
+      //   {
+      //     amount: 7000,
+      //     code: 'chewgum',
+      //     customer_id: 8,
+      //     date: '2078/10/28',
+      //     name: 'chewing gums',
+      //     quantity: 50,
+      //   },
+      // ];
+      let docDefinition = {
+        content: [
+          {
+            text: 'C H H A L A N',
+            fontSize: 16,
+            alignment: 'center',
+            bold: true,
+            margin: [0, 20, 0, 30],
+            // color: '#047886',
+          },
+          {
+            columns: [
               [
-                { text: 'S.N', bold: true },
                 {
-                  text: 'Product',
-                  bold: true,
-                },
-                {
-                  text: 'Quantity',
-                  bold: true,
-                },
-                {
-                  text: 'Amount',
+                  text: 'DIWASH RETAILING',
                   bold: true,
                 },
               ],
-              ...printData.map(
-                (p) => (
-                  (i = i + 1),
-                  [
-                    `${i}`,
-                    p.name,
-                    // p.pricePer,
-                    p.quantity,
-                    p.amount,
-                  ]
-                  // (p.pricePer * p.quantity).toFixed(2),
-                )
-              ),
               [
-                { text: 'Total Amount', colSpan: 2 },
-                {},
-                printData.reduce((sum, p) => sum + p.quantity, 0).toFixed(2),
-                printData.reduce((sum, p) => sum + p.amount, 0).toFixed(2),
+                {
+                  text: `MITI: ${summaryMiti}`,
+                  alignment: 'right',
+                },
+                {
+                  text: `Bill No : `,
+                  alignment: 'right',
+                },
               ],
             ],
           },
-        },
-        // {
-        //   text: 'Additional Details',
-        //   style: 'sectionHeader',
-        // },
-        // {
-        //   columns: [
-        //     // [{ qr: `${printData.name}`, fit: '50' }],
-        //     [{ text: 'Signature', alignment: 'right', italics: true }],
-        //   ],
-        // },
-        // {
-        //   columns: [
-        //     [
-        //       {
-        //         text: 'Received by',
-        //         bold: true,
-        //         margin: [0, 0, 20, 0],
-        //       },
-        //     ],
-        //     [
-        //       {
-        //         text: 'Checked by',
-        //         alignment: 'right',
-        //         bold: true,
-        //         margin: [20, 0, 0, 0],
-        //       },
-        //     ],
-        //   ],
-        // },
-      ],
-      styles: {
-        sectionHeader: {
-          bold: true,
-          decoration: 'underline',
-          fontSize: 14,
-          margin: [0, 15, 0, 15],
-        },
-      },
-      // footer: {
-      //   // columns: [
-      //   //   { text: 'Total Amount', colSpan: 2 },
-      //   //   {},
-      //   //   printData.reduce((sum, p) => sum + p.quantity, 0).toFixed(2),
-      //   //   printData.reduce((sum, p) => sum + p.amount, 0).toFixed(2),
-      //   // ]
-      //   columns: [
-      //     [
-      //       { text: 'Received by', alignment: 'left', margin: [20, 0, 0, 0] },
-      //       { text: 'Checked by', alignment: 'right', margin: [0, 0, 20, 0] },
-      //     ],
-      //   ],
-      // },
-      footer: {
-        // columns: [
-        //   { text: 'Total Amount', colSpan: 2 },
-        //   {},
-        //   printData.reduce((sum, p) => sum + p.quantity, 0).toFixed(2),
-        //   printData.reduce((sum, p) => sum + p.amount, 0).toFixed(2),
-        // ],
-        // columns: {
-        //   text: 'Received by',
-        //   alignment: 'left',
-        //   margin: [20, 0, 0, 0],
-        // },
-        columns: [
-          [
-            { text: 'Received by', alignment: 'left', margin: [20, 0, 0, 0] },
-            { text: 'Checked by', alignment: 'right', margin: [0, 0, 20, 0] },
-          ],
+          {
+            text: 'Order Details',
+            style: 'sectionHeader',
+          },
+          {
+            table: {
+              headerRows: 1,
+              // heights: '500',
+              // minHeight: 500,
+              widths: ['auto', '*', 'auto', 'auto'],
+              body: [
+                [
+                  { text: 'S.N', bold: true },
+                  {
+                    text: 'Product',
+                    bold: true,
+                  },
+                  {
+                    text: 'Quantity',
+                    bold: true,
+                  },
+                  {
+                    text: 'Amount',
+                    bold: true,
+                  },
+                ],
+                ...printData.map(
+                  (p) => (
+                    (i = i + 1),
+                    [
+                      `${i}`,
+                      p.name,
+                      // p.pricePer,
+                      p.quantity,
+                      p.amount,
+                    ]
+                    // (p.pricePer * p.quantity).toFixed(2),
+                  )
+                ),
+                [
+                  { text: 'Total Amount', colSpan: 2 },
+                  {},
+                  printData.reduce((sum, p) => sum + p.quantity, 0).toFixed(2),
+                  printData.reduce((sum, p) => sum + p.amount, 0).toFixed(2),
+                ],
+              ],
+            },
+          },
         ],
-      },
-    };
-    if (action === 'download') {
-      pdfMake.createPdf(docDefinition).download();
-    } else if (action === 'print') {
-      pdfMake.createPdf(docDefinition).print();
-    } else {
-      pdfMake.createPdf(docDefinition).open();
+        styles: {
+          sectionHeader: {
+            bold: true,
+            decoration: 'underline',
+            fontSize: 14,
+            margin: [0, 15, 0, 15],
+          },
+        },
+        footer: {
+          columns: [
+            {
+              stack: [
+                // second column consists of paragraphs
+                {
+                  text: 'Total Amount in words',
+                  alignment: 'left',
+                  margin: [20, 0, 0, 0],
+                },
+                {
+                  text: 'Received By..........',
+                  alignment: 'left',
+                  margin: [20, 0, 0, 0],
+                },
+              ],
+            },
+            {
+              stack: [
+                // second column consists of paragraphs
+                {
+                  text: `${this.convertTowords(
+                    this.tempData.total
+                  ).toUpperCase()}`,
+                  alignment: 'right',
+                  margin: [0, 0, 20, 0],
+                },
+                {
+                  text: 'Checked by...........',
+                  alignment: 'right',
+                  margin: [0, 0, 20, 0],
+                },
+              ],
+            },
+          ],
+        },
+      };
+      if (action === 'download') {
+        pdfMake.createPdf(docDefinition).download();
+      } else if (action === 'print') {
+        pdfMake.createPdf(docDefinition).print();
+      } else {
+        pdfMake.createPdf(docDefinition).open();
+      }
     }
   }
 
   onCodeSelect(event, i) {
-    console.log(event.name, event);
     this.addItemsForm.get('data')['controls'][i].patchValue({
       name: event.name,
     });

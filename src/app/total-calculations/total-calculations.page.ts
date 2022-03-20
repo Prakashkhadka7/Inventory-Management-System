@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import NepaliDate from 'nepali-date-converter';
 import pdfMake from 'pdfmake/build/pdfmake';
 import pdfFonts from 'pdfmake/build/vfs_fonts';
 import { MainService } from '../services/main.service';
@@ -17,28 +18,7 @@ export class TotalCalculationsPage implements OnInit {
   codeList: any;
   totaloptionSelect: boolean = true;
   totalPrice: any;
-  summaryData = [
-    {
-      id: 1,
-      customer_id: 1,
-      bill_id: 2,
-      due: 5850,
-      pay: 100,
-      date: '2078/11/29',
-      // "created_at": "2022-03-13T05:02:24.000000Z",
-      // "updated_at": "2022-03-13T05:02:24.000000Z"
-    },
-    {
-      id: 2,
-      customer_id: 1,
-      bill_id: 2,
-      due: 0,
-      pay: 5850,
-      date: '2078/11/29',
-      // "created_at": "2022-03-13T05:08:51.000000Z",
-      // "updated_at": "2022-03-13T05:08:51.000000Z"
-    },
-  ];
+  summaryData: any = [];
   customerList: any = [];
   billList: any = [];
   customerSelected: boolean = false;
@@ -85,6 +65,8 @@ export class TotalCalculationsPage implements OnInit {
   ionViewDidLeave() {
     this.date = '';
     this.selectedCode = '';
+    this.customerSelected = null;
+    this.selectedBillId = '';
   }
 
   async calculateTotal() {
@@ -120,12 +102,12 @@ export class TotalCalculationsPage implements OnInit {
           this.selectedCode,
           tempDate
         );
-        if (res) {
-          this.totalPrice = res;
-          this.publicService.presentAlert(
-            `The total amount of items sold is Rs.${res}`
-          );
-        }
+        // if (res) {
+        this.totalPrice = res;
+        this.publicService.presentAlert(
+          `The total amount of items sold is Rs. ${res}`
+        );
+        // }
         this.publicService.dismiss();
       } catch (error) {
         this.publicService.dismiss();
@@ -154,31 +136,12 @@ export class TotalCalculationsPage implements OnInit {
   }
 
   printSummary(action) {
-    let printData: Array<any> = [
-      {
-        id: 1,
-        customer_id: 1,
-        bill_id: 4,
-        due: 200,
-        pay: 0,
-        date: '2078/09/20',
-        // created_at: '2022-02-28 06:51:42',
-        // updated_at: '2022-02-28 06:51:42',
-      },
-      {
-        id: 2,
-        customer_id: 1,
-        bill_id: 4,
-        due: 100,
-        pay: 100,
-        date: '2078/09/20',
-        // created_at: '2022-02-28 07:00:03',
-        // updated_at: '2022-02-28 07:00:03',
-      },
-    ];
+    let nepaliDate = new NepaliDate();
+    let summaryMiti = nepaliDate.format('YYYY/MM/DD');
     let docDefinition = {
       content: [
         {
+          layout: 'lightHorizontalLines',
           text: 'TOTAL SALES SUMMARY',
           fontSize: 16,
           alignment: 'center',
@@ -194,15 +157,12 @@ export class TotalCalculationsPage implements OnInit {
                 bold: true,
               },
             ],
-            // [
-            //   {
-            //     text: `MITI: ${new Date(
-            //       new Date().getFullYear(),
-            //       new Date().getMonth(),
-            //       new Date().getDate()
-            //     ).toLocaleDateString()}`,
-            //     alignment: 'right',
-            //   },
+            [
+              {
+                text: `MITI: ${summaryMiti}`,
+                alignment: 'right',
+              },
+            ],
             //   {
             //     text: `Bill No : `,
             //     alignment: 'right',
@@ -236,7 +196,7 @@ export class TotalCalculationsPage implements OnInit {
                   bold: true,
                 },
               ],
-              ...printData.map((p) => [
+              ...this.summaryData.map((p) => [
                 p.date,
                 p.bill_id,
                 // p.pricePer,
@@ -247,8 +207,8 @@ export class TotalCalculationsPage implements OnInit {
               // [
               //   { text: 'Total Amount', colSpan: 2 },
               //   {},
-              //   printData.reduce((sum, p) => sum + p.quantity, 0).toFixed(2),
-              //   printData.reduce((sum, p) => sum + p.amount, 0).toFixed(2),
+              //   this.summaryData.reduce((sum, p) => sum + p.quantity, 0).toFixed(2),
+              //   this.summaryData.reduce((sum, p) => sum + p.amount, 0).toFixed(2),
               // ],
             ],
           },
@@ -266,8 +226,8 @@ export class TotalCalculationsPage implements OnInit {
       //   // columns: [
       //   //   { text: 'Total Amount', colSpan: 2 },
       //   //   {},
-      //   //   printData.reduce((sum, p) => sum + p.quantity, 0).toFixed(2),
-      //   //   printData.reduce((sum, p) => sum + p.amount, 0).toFixed(2),
+      //   //   this.summaryData.reduce((sum, p) => sum + p.quantity, 0).toFixed(2),
+      //   //   this.summaryData.reduce((sum, p) => sum + p.amount, 0).toFixed(2),
       //   // ]
       //   columns: [
       //     [
@@ -280,8 +240,8 @@ export class TotalCalculationsPage implements OnInit {
         // columns: [
         //   { text: 'Total Amount', colSpan: 2 },
         //   {},
-        //   printData.reduce((sum, p) => sum + p.quantity, 0).toFixed(2),
-        //   printData.reduce((sum, p) => sum + p.amount, 0).toFixed(2),
+        //   this.summaryData.reduce((sum, p) => sum + p.quantity, 0).toFixed(2),
+        //   this.summaryData.reduce((sum, p) => sum + p.amount, 0).toFixed(2),
         // ],
         // columns: {
         //   text: 'Received by',

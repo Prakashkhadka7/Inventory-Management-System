@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import NepaliDate from 'nepali-date-converter';
 import { MainService } from '../../services/main.service';
 import { PublicService } from '../../services/public.service';
 
@@ -103,9 +104,13 @@ export class DuekhaataPage implements OnInit {
   onSubmit() {}
 
   async payDue() {
+    let date1 = new NepaliDate();
+    let testDate = date1.format('YYYY/MM/DD'); // 'Monday, 24 Aswin 2051'
+    console.log(testDate);
     let data = {
       customer_id: this.selectedCustomerId,
-      pay: this.payDue,
+      pay: this.paidAmount,
+      date: testDate,
     };
     this.publicService.loadingPresent();
     try {
