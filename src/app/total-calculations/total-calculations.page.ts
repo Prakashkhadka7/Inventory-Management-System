@@ -105,7 +105,7 @@ export class TotalCalculationsPage implements OnInit {
         // if (res) {
         this.totalPrice = res;
         this.publicService.presentAlert(
-          `The total amount of items sold is Rs. ${res}`
+          `The total quantity of  items sold is  ${res}`
         );
         // }
         this.publicService.dismiss();

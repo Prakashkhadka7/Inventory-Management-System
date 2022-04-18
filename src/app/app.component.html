@@ -3,10 +3,12 @@
 
   <ion-split-pane contentId="main" [when]="publicService.isLoggedIn && publicService.showSideMenu">
     <!--  the side menu  -->
-    <ion-menu contentId="main">
+    <ion-menu contentId="main" [hidden]="!publicService.isLoggedIn">
       <ion-header>
         <ion-header id='menuHeader'>
           <ion-toolbar color="primary" style="padding-top: 0 !important;">
+            {{publicService.isLoggedIn}}
+
             <ion-buttons id="label-MenusideButtons" slot="start" class="light-shade-buttons" style="margin-left: 4px;">
               <ion-button (click)="menuToggler()">
                 <ion-icon id="sideMenuIcon" slot="icon-only" name="menu"></ion-icon>
@@ -58,7 +60,7 @@
                 <ion-icon color="primary" name="cart" size="small" slot="start"></ion-icon>Suppliers
               </ion-item>
               <ion-item [routerLink]="['/total-calculations']" routerLinkActive="active-link">
-                <ion-icon color="primary" name="calculator" size="small" slot="start"></ion-icon>Summary and Total
+                <ion-icon color="primary" name="calculator" size="small" slot="start"></ion-icon>Customers Statement
               </ion-item>
             </ion-menu-toggle>
           </ion-list>
