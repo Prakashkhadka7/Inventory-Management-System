@@ -4,11 +4,13 @@ import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { RouteReuseStrategy } from '@angular/router';
+import { ServiceWorkerModule } from '@angular/service-worker';
 import { IonicModule, IonicRouteStrategy } from '@ionic/angular';
+import { NpDatepickerModule } from 'angular-nepali-datepicker';
+import { environment } from '../environments/environment';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { DashboardPageModule } from './dashboard/dashboard.module';
-import { NpDatepickerModule } from './shared/directive/custom-nepali-date-picker/angular-nepali-datepicker.module';
 import { SharedModule } from './shared/shared.module';
 import { ErrorInterceptor } from './_helpers/error.interceptor';
 import { JwtInterceptor } from './_helpers/jwt.interceptor';
@@ -22,9 +24,15 @@ import { JwtInterceptor } from './_helpers/jwt.interceptor';
     AppRoutingModule,
     DashboardPageModule,
     HttpClientModule,
+    NpDatepickerModule,
     SharedModule,
     BrowserAnimationsModule,
-    NpDatepickerModule,
+    ServiceWorkerModule.register('ngsw-worker.js', {
+      enabled: environment.production,
+      // Register the ServiceWorker as soon as the application is stable
+      // or after 30 seconds (whichever comes first).
+      registrationStrategy: 'registerWhenStable:30000',
+    }),
   ],
   providers: [
     { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },

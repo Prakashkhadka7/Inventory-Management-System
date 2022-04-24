@@ -176,7 +176,8 @@ Month to date
                           [ngClass]="{ 'is-invalid': submitted && a.get('dateOfEntry').errors?.required }"
                           formControlName="dateOfEntry" maxlength="50" placeholder="Date of entry" name="date">
                         </np-datepicker> -->
-                        <np-datepicker title="Select Date" class="form-control" mask="0000/00/00" language='ne'
+                        <np-datepicker title="Select Date" class="form-control"
+                          [dateFormatter]="this.publicService.formatter" mask="0000/00/00" language='ne'
                           [ngClass]="{ 'is-invalid': submitted && (dateOfEntry === '' || dateOfEntry === null || dateOfEntry === undefined )}"
                           [(ngModel)]="dateOfEntry" [ngModelOptions]="{standalone: true}" maxlength="50"
                           placeholder="Date of entry" name="date">

@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { DateFormatter } from 'src/app/shared/directive/custom-nepali-date-picker/datepicker/types';
 import { MainService } from '../../services/main.service';
 import { PublicService } from '../../services/public.service';
 
@@ -79,9 +78,9 @@ export class StockItemPage implements OnInit {
     }
   }
 
-  formatter: DateFormatter = (date) => {
-    return `${date.year} साल, ${date.month} महिना, ${date.day} गते`;
-  };
+  // formatter: DateFormatter = (date) => {
+  //   return `${date.year} साल, ${date.month} महिना, ${date.day} गते`;
+  // };
 
   delete() {
     this.publicService
@@ -165,7 +164,7 @@ export class StockItemPage implements OnInit {
     }
     let counterTotal = 0;
     this.addItemsForm.value.itemsArray.forEach((element) => {
-      element.dateOfEntry = this.dateOfEntry;
+      element.dateOfEntry = this.publicService.dateConverter(this.dateOfEntry);
       if (element.totalAmount == 0 || element.totalAmount == null) {
         counterTotal++;
       }
@@ -222,7 +221,9 @@ export class StockItemPage implements OnInit {
         remarks: this.stockDetails.remarks,
         // dateOfEntry: this.stockDetails.dateOfEntry,
       });
-      this.dateOfEntry = this.stockDetails.dateOfEntry;
+      this.dateOfEntry = this.publicService.reversedDateConverter(
+        this.stockDetails.dateOfEntry
+      );
       this.publicService.dismiss();
     } catch (error) {
       this.publicService.dismiss();

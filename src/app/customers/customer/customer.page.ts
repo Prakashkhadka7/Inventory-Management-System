@@ -29,7 +29,7 @@ export class CustomerPage implements OnInit {
       firstname: ['', { validators: Validators.required, updateOn: 'blur' }],
       middlename: [''],
       lastname: ['', { validators: Validators.required, updateOn: 'blur' }],
-      email: ['', { validators: Validators.required, updateOn: 'blur' }],
+      email: [''],
       address: ['', { validators: Validators.required, updateOn: 'blur' }],
       phone: ['', { validators: Validators.required, updateOn: 'blur' }],
     });

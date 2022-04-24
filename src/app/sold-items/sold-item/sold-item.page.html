@@ -10,11 +10,8 @@
           <ion-title style="padding-left: 5px;">Ordered items</ion-title>
         </ion-item>
       </ion-col>
-      <!-- <ion-col class="ion-no-padding" size-sm="5" size-md="5" size-lg="5"></ion-col> -->
       <ion-col class="ion-no-padding">
-        <!-- <ion-button color="primary">
-Month to date
-</ion-button> -->
+
         <ion-toolbar>
           <ion-buttons slot="end">
             <ion-button fill="outline" color="primary" margin-vertical class="bg-blue buttonsWithBorder"
@@ -199,7 +196,8 @@ Month to date
                       </div>
                       <div class="ion-justify-content-between ">
                         <div class="input-section-form ">
-                          <np-datepicker title="Select Date" class="form-control" mask="0000/00/00" language='ne'
+                          <np-datepicker title="Select Date" class="form-control"
+                            [dateFormatter]="this.publicService.formatter" mask="0000/00/00" language='ne'
                             [ngClass]="{ 'is-invalid': submitted && (date === '' || date === null || date === undefined )}"
                             [(ngModel)]="date" [ngModelOptions]="{standalone: true}" maxlength="50"
                             placeholder="Date of entry" name="date">

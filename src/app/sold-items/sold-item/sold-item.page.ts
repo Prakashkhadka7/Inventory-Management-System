@@ -176,7 +176,8 @@ export class SoldItemPage implements OnInit {
     let total: number = 0;
     let counterFlag: number = 0;
     this.addItemsForm.value.data.forEach((element) => {
-      element.date = this.date;
+      element.date = this.publicService.dateConverter(this.date);
+
       total += element.amount;
       if (element.date == '' || element.date == null) {
         counterFlag++;

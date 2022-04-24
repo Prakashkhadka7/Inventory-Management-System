@@ -204,4 +204,17 @@ export class MainService {
       )
       .toPromise();
   }
+
+  getSummaryDetailsFromTo(dateFrom, dateTo): Promise<any> {
+    return this.http
+      .get(
+        `${environment.apiUrl}/summary/search?` +
+          'from=' +
+          dateFrom +
+          '&to=' +
+          dateTo,
+        { observe: 'response' }
+      )
+      .toPromise();
+  }
 }

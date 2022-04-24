@@ -2,10 +2,10 @@ import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { IonicModule } from '@ionic/angular';
+import { NgSelectModule } from '@ng-select/ng-select';
+import { NpDatepickerModule } from 'angular-nepali-datepicker';
 import { MainHeaderComponent } from './components/main-header/main-header.component';
 import { ProfilepopoverComponent } from './components/profilepopover/profilepopover.component';
-import { NpDatepickerModule } from './directive/custom-nepali-date-picker/angular-nepali-datepicker.module';
-import { NepalinumberDirective } from './directive/nepalinumber.directive';
 import { MaterialExampleModule } from './module/material.module';
 import { CustomdatePipe } from './pipes/customdate.pipe';
 import { SharedRoutingModule } from './shared-routing.module';
@@ -15,7 +15,7 @@ import { SharedRoutingModule } from './shared-routing.module';
     ProfilepopoverComponent,
     MainHeaderComponent,
     CustomdatePipe,
-    NepalinumberDirective,
+    // NepalinumberDirective,
   ],
   imports: [
     CommonModule,
@@ -23,7 +23,6 @@ import { SharedRoutingModule } from './shared-routing.module';
     IonicModule,
     FormsModule,
     ReactiveFormsModule,
-    NpDatepickerModule,
   ],
   exports: [
     ProfilepopoverComponent,
@@ -32,7 +31,11 @@ import { SharedRoutingModule } from './shared-routing.module';
     ReactiveFormsModule,
     MaterialExampleModule,
     CustomdatePipe,
+    // CustomdatePipe,
+    // NpDatepickerModule,
     NpDatepickerModule,
+
+    NgSelectModule,
   ],
 })
 export class SharedModule {}

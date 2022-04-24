@@ -111,7 +111,13 @@ const routes: Routes = [
         (m) => m.BillprintingPageModule
       ),
     canActivate: [AuthGuard],
-  }
+  },
+  {
+    path: 'summary',
+    loadChildren: () =>
+      import('./summary/summary.module').then((m) => m.SummaryPageModule),
+    canActivate: [AuthGuard],
+  },
 ];
 @NgModule({
   imports: [RouterModule.forRoot(routes, { onSameUrlNavigation: 'reload' })],

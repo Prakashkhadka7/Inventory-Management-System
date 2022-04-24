@@ -4,6 +4,7 @@ import {
   LoadingController,
   ToastController,
 } from '@ionic/angular';
+import { DateFormatter } from 'angular-nepali-datepicker';
 import { Subject } from 'rxjs';
 
 @Injectable({
@@ -32,6 +33,29 @@ export class PublicService {
   ) {
     if (localStorage.accessToken) {
       this.isLoggedIn = true;
+    }
+  }
+
+  formatter: DateFormatter = (date) => {
+    return `${date.year}/${date.month + 1}/${date.day}`;
+  };
+
+  dateConverter(value) {
+    if (value) {
+      let formattedDate = `${value.year}/${value.month + 1}/${value.day}`;
+      return formattedDate;
+    }
+  }
+
+  reversedDateConverter(value) {
+    if (value) {
+      let temp = value.split('/');
+      let formattedDate = {
+        year: parseInt(temp[0], 10),
+        month: parseInt(temp[1], 10),
+        day: parseInt(temp[2], 10),
+      };
+      return formattedDate;
     }
   }
 
