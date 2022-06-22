@@ -66,7 +66,6 @@ export class StockItemPage implements OnInit {
   }
 
   onCodeSelect(event, i) {
-    console.log(event);
     // this.actRoute
     this.addItemsForm.get('itemsArray')['controls'][i].patchValue({
       name: event.name,
@@ -187,7 +186,6 @@ export class StockItemPage implements OnInit {
       // this.publicService.presentAlert(err);
       //  this.publicService.log(err, this.publicService.LOG);
     }
-    console.log(this.addItemsForm.value);
   }
 
   addItem() {
@@ -201,7 +199,7 @@ export class StockItemPage implements OnInit {
   }
 
   show(event) {
-    console.log(event);
+    // console.log(event);
   }
 
   async getStockitemsById(id) {
@@ -211,7 +209,6 @@ export class StockItemPage implements OnInit {
       if (res) {
         this.stockDetails = res;
       }
-      console.log(this.stockDetails);
       this.addItemsForm.get('itemsArray')['controls'][0].patchValue({
         code: this.stockDetails.code,
         name: this.stockDetails.name,
@@ -228,9 +225,5 @@ export class StockItemPage implements OnInit {
     } catch (error) {
       this.publicService.dismiss();
     }
-  }
-
-  testFn() {
-    console.log('hello');
   }
 }

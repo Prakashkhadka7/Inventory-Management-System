@@ -1,6 +1,6 @@
-<app-main-header>
+<!-- <app-main-header>
 
-</app-main-header>
+</app-main-header> -->
 <ion-content>
   <div style="padding-left: 20px; padding-right: 20px;overflow:auto">
     <ion-grid class="content-header ion-no-padding">
@@ -75,11 +75,14 @@
               </div>
               <div class="ion-justify-content-between">
                 <div class="input-section-form ">
-                  <ng-select [selectOnTab]="true" [disabled]="!customerSelected" class="custom"
+                  <!-- <ng-select [selectOnTab]="true" [disabled]="!customerSelected" class="custom"
                     placeholder="Select customer" [items]="billList" bindLabel="id" bindValue="id"
                     [(ngModel)]="selectedBillId" (change)="onBillSelect($event)"
                     [ngClass]="{ 'is-invalid': submitted && (this.selectedCustomerId === '' || this.selectedCustomerId === null || this.selectedCustomerId === undefined  )}">
-                  </ng-select>
+                  </ng-select> -->
+                  <input type="number" class="form-control" [(ngModel)]="selectedBillId" (change)="onBillSelect($event)"
+                    maxlength="10" placeholder="Select customer" name="customer"
+                    [ngClass]="{ 'is-invalid': submitted && (this.selectedBillId === '' || this.selectedBillId === null || this.selectedBillId === undefined  )}">
                 </div>
               </div>
             </ion-col>

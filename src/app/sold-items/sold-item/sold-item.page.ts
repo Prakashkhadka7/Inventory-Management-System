@@ -8,6 +8,22 @@ import { MainService } from 'src/app/services/main.service';
 import { PublicService } from 'src/app/services/public.service';
 
 pdfMake.vfs = pdfFonts.pdfMake.vfs;
+pdfMake.fonts = {
+  Roboto: {
+    normal:
+      'https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.66/fonts/Roboto/Roboto-Regular.ttf',
+    bold: 'https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.66/fonts/Roboto/Roboto-Medium.ttf',
+    italics:
+      'https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.66/fonts/Roboto/Roboto-Italic.ttf',
+    bolditalics:
+      'https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.66/fonts/Roboto/Roboto-MediumItalic.ttf',
+  },
+  Nepali: {
+    normal: 'https://cdn.jsdelivr.net/gh/Prakashkhadka7/fonts@main/AGRA.TTF',
+    bold: 'https://cdn.jsdelivr.net/gh/Prakashkhadka7/fonts@main/AGRA.TTF',
+    italics: 'https://cdn.jsdelivr.net/gh/Prakashkhadka7/fonts@main/AGRA.TTF',
+  },
+};
 
 @Component({
   selector: 'app-sold-item',
@@ -54,7 +70,7 @@ export class SoldItemPage implements OnInit {
       name: ['', { validators: Validators.required, updateOn: 'blur' }],
       quantity: ['', { validators: Validators.required, updateOn: 'blur' }],
       amount: ['', { validators: Validators.required, updateOn: 'blur' }],
-      // date: [''],
+      pricePer: ['', { validators: Validators.required, updateOn: 'blur' }],
       customer_id: ['', { validators: Validators.required, updateOn: 'blur' }],
     });
   }
@@ -146,6 +162,18 @@ export class SoldItemPage implements OnInit {
     //       this.addItemsForm.value.data[i].pricePer,
     //   });
     // }
+    if (
+      this.addItemsForm.value.data[i].quantity != null &&
+      this.addItemsForm.value.data[i].quantity != '' &&
+      this.addItemsForm.value.data[i].pricePer != null &&
+      this.addItemsForm.value.data[i].pricePer != ''
+    ) {
+      this.addItemsForm.get('data')['controls'][i].patchValue({
+        amount:
+          this.addItemsForm.value.data[i].quantity *
+          this.addItemsForm.value.data[i].pricePer,
+      });
+    }
   }
 
   async onSubmit() {
@@ -177,7 +205,7 @@ export class SoldItemPage implements OnInit {
     let counterFlag: number = 0;
     this.addItemsForm.value.data.forEach((element) => {
       element.date = this.publicService.dateConverter(this.date);
-
+      delete element.pricePer;
       total += element.amount;
       if (element.date == '' || element.date == null) {
         counterFlag++;
@@ -195,7 +223,7 @@ export class SoldItemPage implements OnInit {
     this.tempData = this.addItemsForm.value;
     this.tempData['total'] = total;
     try {
-      await this.mainService.addSoldItem(JSON.stringify(this.tempData));
+      // await this.mainService.addSoldItem(JSON.stringify(this.tempData));
       this.printBill();
       this.publicService.presentToast('Items added successfully.');
       this.returnBack();
@@ -356,6 +384,9 @@ export class SoldItemPage implements OnInit {
       //   },
       // ];
       let docDefinition = {
+        defaultStyle: {
+          font: 'Roboto',
+        },
         content: [
           {
             text: 'C H H A L A N',
@@ -400,7 +431,6 @@ export class SoldItemPage implements OnInit {
                   { text: 'S.N', bold: true },
                   {
                     text: 'Product',
-                    bold: true,
                   },
                   {
                     text: 'Quantity',
@@ -416,7 +446,10 @@ export class SoldItemPage implements OnInit {
                     (i = i + 1),
                     [
                       `${i}`,
-                      p.name,
+                      {
+                        text: p.name,
+                        font: 'Nepali',
+                      },
                       // p.pricePer,
                       p.quantity,
                       p.amount,

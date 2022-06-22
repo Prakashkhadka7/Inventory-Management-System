@@ -35,7 +35,6 @@ export class SummaryPage implements OnInit {
   async calculateSummary() {
     let tempdateFrom = this.publicService.dateConverter(this.dateFrom);
     let tempdateTo = this.publicService.dateConverter(this.dateTo);
-    console.log(this.dateFrom);
 
     this.submitted = true;
     // this.dateFrom = `${this.dateFrom.year}`
@@ -61,6 +60,6 @@ export class SummaryPage implements OnInit {
   }
 
   clicked(event) {
-    console.log(event);
+    // console.log(event);
   }
 }

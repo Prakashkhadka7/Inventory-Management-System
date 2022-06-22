@@ -1,22 +1,19 @@
-<app-main-header>
+<!-- <app-main-header>
 
-</app-main-header>
+</app-main-header> -->
 <ion-content>
 
   <div style=" padding-right: 20px;overflow:auto">
     <ion-grid class="content-header ion-no-padding">
-      <ion-row class="ion-justify-content-center ion-align-items-center">
+      <ion-row class="ion-justify-content-center ion-align-items-center secondary-navigation-bar"
+        style="top:0 !important;position:sticky !important;">
         <ion-col size-sm="6" size-md="6" size-lg="6">
           <ion-item lines="none">
             <ion-icon color="primary" name="grid" style="font-size: 20px;"></ion-icon>
             <ion-title style="padding-left: 5px;">Stock items</ion-title>
           </ion-item>
         </ion-col>
-        <!-- <ion-col class="ion-no-padding" size-sm="5" size-md="5" size-lg="5"></ion-col> -->
         <ion-col class="ion-no-padding">
-          <!-- <ion-button color="primary">
-Month to date
-</ion-button> -->
           <ion-toolbar>
             <ion-buttons slot="end">
               <ion-button fill="outline" color="primary" margin-vertical class="bg-blue buttonsWithBorder"
@@ -54,6 +51,11 @@ Month to date
               formArrayName="itemsArray" *ngFor="let a of addItemsForm.get('itemsArray')['controls']; let i = index">
               <div [formGroupName]="i">
                 <ion-row *ngIf="i!==0" class="ion-align-items-center ion-justify-content-end" style="margin-top: 15px;">
+
+                  <ion-button fill="outline" margin-vertical class="bg-blue buttonsWithBorder" (click)="addItem()"
+                    [disabled]="this.isAddButtonDisable">
+                    Add more<span>&nbsp;&nbsp;<ion-icon color="secondary" size="small" name="add"></ion-icon></span>
+                  </ion-button>
                   <ion-button fill="outline" margin-vertical class="bg-blue buttonsWithBorder"
                     (click)="deleteItemRow(i)">
                     Delete<span>&nbsp;&nbsp;<ion-icon color="secondary" size="small" name="trash"></ion-icon></span>
@@ -77,7 +79,6 @@ Month to date
                             <b>Create code</b>: {{search}}
                           </ng-template>
                         </ng-select>
-                        <!-- <input type="text" id="nepali-datepicker" class="form-control" [ngClass]="{ 'is-invalid': submitted && a.get('date').errors?.required }" formControlName="date" maxlength="50" placeholder="Date of entry" name="date"> -->
                       </div>
                     </div>
                   </ion-col>
@@ -172,33 +173,15 @@ Month to date
                     </div>
                     <div class="ion-justify-content-between">
                       <div class="input-section-form ">
-                        <!-- <np-datepicker title="Select Date" class="form-control" mask="0000/00/00" language='ne'
-                          [ngClass]="{ 'is-invalid': submitted && a.get('dateOfEntry').errors?.required }"
-                          formControlName="dateOfEntry" maxlength="50" placeholder="Date of entry" name="date">
-                        </np-datepicker> -->
                         <np-datepicker title="Select Date" class="form-control"
                           [dateFormatter]="this.publicService.formatter" mask="0000/00/00" language='ne'
                           [ngClass]="{ 'is-invalid': submitted && (dateOfEntry === '' || dateOfEntry === null || dateOfEntry === undefined )}"
                           [(ngModel)]="dateOfEntry" [ngModelOptions]="{standalone: true}" maxlength="50"
                           placeholder="Date of entry" name="date">
                         </np-datepicker>
-                        <!-- <input type="text" id="nepali-datepicker" class="form-control"
-                          [ngClass]="{ 'is-invalid': submitted && a.get('dateOfEntry').errors?.required }"
-                          formControlName="dateOfEntry" maxlength="50" placeholder="Date of entry" name="date"> -->
                       </div>
                     </div>
                   </ion-col>
-                  <!-- <ion-col class="ion-no-padding left-margin-form" size-md="3.25" size-sm="10" size-xs="10">
-                    <div class="label-formInputAddnew">
-                      <ion-text class="font-size-Text">
-                      </ion-text>
-                    </div>
-                    <ion-button style="margin-top: 18px;" fill="outline" margin-vertical
-                      class="bg-blue buttonsWithBorder" (click)="updateTotal(i)">
-                      Calculate Total
-                    </ion-button>
-                  </ion-col> -->
-
                 </ion-row>
 
               </div>

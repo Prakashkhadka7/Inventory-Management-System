@@ -1,6 +1,6 @@
-<app-main-header>
+<!-- <app-main-header>
 
-</app-main-header>
+</app-main-header> -->
 
 <ion-content>
   <div style=" padding-right: 20px;">
@@ -21,22 +21,6 @@
       </ion-row>
       <fieldset *ngIf="showPage">
         <legend style="float: none !important;">Summary</legend>
-
-        <!-- <div>
-          <ion-radio-group size-md="4.6" size-sm="4.6" size-xs="4.6" (ionChange)="changeSubmitflag()"
-            [(ngModel)]='totaloptionSelect' [ngModelOptions]="{standalone: true}">
-            <ion-list style="display: inline-flex;padding: 0px;">
-              <ion-item lines="none">
-                <ion-text>Summary of all items sold</ion-text>
-                <ion-radio slot="start" [value]='true' checked></ion-radio>
-              </ion-item>
-              <ion-item style="margin-left:45px;" lines="none">
-                <ion-text>Summary per items sold</ion-text>
-                <ion-radio slot="start" [value]='false'></ion-radio>
-              </ion-item>
-            </ion-list>
-          </ion-radio-group>
-        </div> -->
 
         <div class="form-div">
           <ion-row class="ion-align-items-center ion-justify-content-start margin-X padding-V-row ion-margin-top">
@@ -77,7 +61,7 @@
           </ion-row>
           <ion-row class="ion-align-items-center ion-justify-content-center margin-X padding-V-row ion-margin-top">
             <ion-col class="ion-no-padding" offsetMd="9" size-md="3">
-              <div class="ion-justify-content-center">
+              <div class="ion-justify-content-center calculate-summary">
                 <ion-button fill="outline" color="primary" margin-vertical class="bg-blue buttonsWithBorder"
                   (click)="calculateSummary()">
                   Calculate summary<span>&nbsp;&nbsp;<ion-icon color="primary" size="small" name="calculator">
@@ -94,6 +78,7 @@
               <table class="table table-hover">
                 <thead>
                   <tr>
+                    <th scope="col">S.N</th>
                     <th scope="col">Name</th>
                     <th scope="col">Quantity</th>
                     <th scope="col">Date</th>
@@ -102,8 +87,8 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr *ngFor="let item of summaryList">
-                    <!-- <td>{{item.fullName}}</td> -->
+                  <tr *ngFor="let item of summaryList;let i=index">
+                    <td>{{i+1}}</td>
                     <td>{{item.name}}</td>
                     <td>{{item.quantity}}</td>
                     <td>{{item.date}}</td>

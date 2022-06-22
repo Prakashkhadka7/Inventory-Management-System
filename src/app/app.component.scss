@@ -1,15 +1,21 @@
 ion-list ion-item {
-    cursor: pointer;
+  cursor: pointer;
 }
 
 .inventory-list {
-    margin-left: 50px;
+  margin-left: 50px;
 }
 
 ion-list ion-menu-toggle ion-item ion-label {
-    font-family: "Poppins", sans-serif;
+  font-family: "Poppins", sans-serif;
 }
 
 ion-list ion-menu-toggle ion-item.active-link {
-    --ion-item-background: #d5dbd5d5;
+  --ion-item-background: #d5dbd5d5;
+}
+ion-toolbar {
+  --padding-top: 0px !important;
+}
+ion-header ion-toolbar:first-of-type {
+  --padding-top: 0px;
 }

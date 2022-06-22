@@ -118,6 +118,10 @@ const routes: Routes = [
       import('./summary/summary.module').then((m) => m.SummaryPageModule),
     canActivate: [AuthGuard],
   },
+  {
+    path: 'profit-loss',
+    loadChildren: () => import('./profit-loss/profit-loss.module').then( m => m.ProfitLossPageModule)
+  },
 ];
 @NgModule({
   imports: [RouterModule.forRoot(routes, { onSameUrlNavigation: 'reload' })],

@@ -1,76 +1,61 @@
 <ion-app>
 
 
-  <ion-split-pane contentId="main" [when]="publicService.isLoggedIn && publicService.showSideMenu">
+  <ion-split-pane contentId="main" when="sm" [when]="publicService.isLoggedIn && publicService.showSideMenu">
     <!--  the side menu  -->
-    <ion-menu contentId="main" [hidden]="!publicService.isLoggedIn">
+    <ion-menu contentId="main" [hidden]="!publicService.isLoggedIn" [swipeEnabled]="!publicService.isLoggedIn"
+      class="ion-menu-custom">
       <ion-header>
         <ion-header id='menuHeader'>
           <ion-toolbar color="primary" style="padding-top: 0 !important;">
-            {{publicService.isLoggedIn}}
-
-            <ion-buttons id="label-MenusideButtons" slot="start" class="light-shade-buttons" style="margin-left: 4px;">
+            <!-- <ion-buttons id="label-MenusideButtons" slot="start" class="light-shade-buttons" style="margin-left: 4px;">
               <ion-button (click)="menuToggler()">
                 <ion-icon id="sideMenuIcon" slot="icon-only" name="menu"></ion-icon>
               </ion-button>
-            </ion-buttons>
-            <ion-title id="sideMenu-title" style="padding-left: 2px; background-color: #2596BE;">Inventory Menu
+            </ion-buttons> -->
+            <ion-title id="sideMenu-title" style="padding-left: 35px; background-color: #2596BE;">Inventory Menu
             </ion-title>
           </ion-toolbar>
         </ion-header>
-        <!-- <ion-toolbar style="padding-top: 5px;margin-bottom: 10px;">
-                    <ion-title>Inventory</ion-title>
-                </ion-toolbar> -->
       </ion-header>
-      <ion-content>
-        <ion-menu-toggle auto-hide="false">
+      <!-- <ion-menu-toggle auto-hide="false">
           <ion-list lines="none">
-            <ion-menu-toggle auto-hide="false">
-              <ion-item [routerLink]="['/dashboard']" routerLinkActive="active-link">
-                <ion-icon color="primary" name="grid" size="small" slot="start"></ion-icon>
-                Dashboard
-              </ion-item>
-              <!-- <ion-item class="sub-menu" (click)='showHideInventoryList()' lines="none">
-                                <ion-icon color="primary" name="podium" size="small" slot="start"></ion-icon>
+            <ion-menu-toggle auto-hide="false"> -->
+      <ion-content>
 
-                                <ion-label>Inventory
-                                </ion-label>
-                                <ion-icon color="primary" name="chevron-down-outline" *ngIf="!isInventory" slot="end"></ion-icon>
-                                <ion-icon color="primary" name="chevron-up-outline" *ngIf="isInventory" slot="end"></ion-icon>
-                            </ion-item> -->
-              <ion-item value="nes" [routerLink]="['/stockitems']" routerLinkActive="active-link">
-                <ion-icon color="primary" size="small" slot="start" name="storefront"></ion-icon>
-                <ion-label>Stored Items
-                </ion-label>
+        <ion-list lines="none">
+          <ion-menu-toggle [autoHide]="false">
+            <div *ngFor="let item of menuItems">
+              <ion-item [routerLink]="'/' + item.route" routerLinkActive="active-link">
+                <ion-icon color="primary" [name]="item.iconName" size="small" slot="start"></ion-icon>
+                {{item.menuName}}
               </ion-item>
-
-              <!-- <ion-list [hidden]="!isInventory" class="inventory-list">
-                                <ion-item value="n64" [routerLink]="['/dashboard']">Nintendo64</ion-item>
-                            </ion-list> -->
-              <ion-item [routerLink]="['/solditems']" routerLinkActive="active-link">
-                <ion-icon color="primary" name="bag-check" size="small" slot="start"></ion-icon>Orders
-              </ion-item>
-              <ion-item [routerLink]="['/duekhaata']" routerLinkActive="active-link">
-                <ion-icon color="primary" name="newspaper" size="small" slot="start"></ion-icon>Due Calculation
-              </ion-item>
-              <ion-item [routerLink]="['/customers']" routerLinkActive="active-link">
-                <ion-icon color="primary" name="people" size="small" slot="start"></ion-icon>Customers
-              </ion-item>
-              <ion-item [routerLink]="['/suppliers']" routerLinkActive="active-link">
-                <ion-icon color="primary" name="cart" size="small" slot="start"></ion-icon>Suppliers
-              </ion-item>
-              <ion-item [routerLink]="['/total-calculations']" routerLinkActive="active-link">
-                <ion-icon color="primary" name="calculator" size="small" slot="start"></ion-icon>Customers Statement
-              </ion-item>
-              <ion-item [routerLink]="['/summary']" routerLinkActive="active-link">
-                <ion-icon color="primary" name="reader-outline" size="small" slot="start"></ion-icon>Summary
-              </ion-item>
-            </ion-menu-toggle>
-          </ion-list>
-        </ion-menu-toggle>
+            </div>
+          </ion-menu-toggle>
+        </ion-list>
       </ion-content>
+      <!-- </ion-menu-toggle>
+          </ion-list>
+        </ion-menu-toggle> -->
     </ion-menu>
-    <ion-router-outlet id="main"></ion-router-outlet>
+    <div class="ion-page" id="main">
+      <!-- <ion-header no-border > -->
+      <ion-toolbar style="padding-top: 0;" *ngIf="publicService.isLoggedIn">
+        <ion-buttons slot="start">
+          <ion-menu-toggle>
+            <ion-button>
+              <ion-icon color="primary" slot="icon-only" name="menu"></ion-icon>
+            </ion-button>
+          </ion-menu-toggle>
+        </ion-buttons>
+        <app-main-header></app-main-header>
+      </ion-toolbar>
+
+      <!-- </ion-header> -->
+      <ion-content class="ion-padding">
+        <ion-router-outlet></ion-router-outlet>
+      </ion-content>
+    </div>
   </ion-split-pane>
 
   <ion-loading *ngIf="publicService.loadingIndicator === true" class="sc-ion-loading-md-h sc-ion-loading-md-s"

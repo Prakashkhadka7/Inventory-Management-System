@@ -12,7 +12,6 @@ export class CustomdatePipe implements PipeTransform {
       // value = JSON.parse(value);
       let formattedDate = `${value.year}/${value.month}/${value.day}`;
       // let formattedDate = ${value.year}/${value.month + 1}/${value.day}`;
-      console.log(formattedDate);
       return formattedDate;
     }
   }

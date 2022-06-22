@@ -1,6 +1,6 @@
-<app-main-header>
+<!-- <app-main-header>
 
-</app-main-header>
+</app-main-header> -->
 <ion-content>
   <ion-grid class="ion-no-padding">
     <ion-row class="ion-justify-content-center ion-align-items-center">
@@ -74,9 +74,9 @@
 
 
         <form *ngIf="showPage" [formGroup]="addItemsForm" (ngSubmit)="onSubmit()">
-
           <fieldset>
-            <legend style="float: none !important;">New Store Items</legend>
+            <legend style="float: none !important;" *ngIf="this.itemId !== '0'">Stock Items</legend>
+            <legend style="float: none !important;" *ngIf="this.itemId === '0'">New Stock Item</legend>
             <div class="form-div">
               <ion-row class="ion-align-items-center ion-justify-content-end" style="margin-bottom: 15px;">
                 <ion-button fill="outline" margin-vertical class="bg-blue buttonsWithBorder" (click)="addItem()"
@@ -90,6 +90,10 @@
                 <div [formGroupName]="i">
                   <ion-row *ngIf="i!==0" class="ion-align-items-center ion-justify-content-end"
                     style="margin-top: 15px;">
+                    <ion-button fill="outline" margin-vertical class="bg-blue buttonsWithBorder" (click)="addItem()"
+                      [disabled]="this.isAddButtonDisable">
+                      Add more<span>&nbsp;&nbsp;<ion-icon color="secondary" size="small" name="add"></ion-icon></span>
+                    </ion-button>
                     <ion-button fill="outline" margin-vertical class="bg-blue buttonsWithBorder"
                       (click)="deleteItemRow(i)">
                       Delete<span>&nbsp;&nbsp;<ion-icon color="secondary" size="small" name="trash"></ion-icon></span>
@@ -147,7 +151,7 @@
                         <div class="input-section-form ">
                           <input type="number" autocomplete="off" class="form-control"
                             [ngClass]="{ 'is-invalid': submitted && a.get('quantity').errors?.required }"
-                            formControlName="quantity" (input)="updateTotal(i)" maxlength="50" placeholder="quantity"
+                            formControlName="quantity" (blur)="updateTotal(i)" maxlength="50" placeholder="quantity"
                             name="quantity">
                         </div>
                       </div>
@@ -172,8 +176,24 @@
                                                 </div>
                                             </div>
                                         </ion-col> -->
-
                     <ion-col class="ion-no-padding left-margin-form" size-md="3.25" size-sm="10" size-xs="10">
+                      <div class="label-formInputAddnew">
+                        <ion-text class="font-size-Text">Price per unit
+                        </ion-text>
+                      </div>
+
+                      <div class="ion-justify-content-between ">
+                        <div class="input-section-form ">
+                          <input type="number" autocomplete="off" class="form-control"
+                            [ngClass]="{ 'is-invalid': submitted && a.get('pricePer').errors?.required }"
+                            formControlName="pricePer" (blur)="updateTotal(i)" maxlength="50"
+                            placeholder="Price per unit" name="pricePer">
+                        </div>
+                      </div>
+                    </ion-col>
+
+                    <ion-col class="ion-no-padding left-margin-form" size-md="3.25" offset="0.25" size-sm="10"
+                      size-xs="10">
                       <div class="label-formInputAddnew">
                         <ion-text class="font-size-Text">Total amount
                         </ion-text>
@@ -182,7 +202,7 @@
                       <div class="ion-justify-content-between ">
                         <div class="input-section-form ">
                           <input type="number" class="form-control" formControlName="amount" maxlength="50"
-                            placeholder="Total amount" name="amount">
+                            placeholder="Total amount" name="amount" readonly>
                         </div>
                       </div>
                     </ion-col>

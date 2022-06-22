@@ -28,9 +28,9 @@ export class CustomerPage implements OnInit {
     this.customerForm = this.formBuilder.group({
       firstname: ['', { validators: Validators.required, updateOn: 'blur' }],
       middlename: [''],
-      lastname: ['', { validators: Validators.required, updateOn: 'blur' }],
+      lastname: [''],
       email: [''],
-      address: ['', { validators: Validators.required, updateOn: 'blur' }],
+      address: [''],
       phone: ['', { validators: Validators.required, updateOn: 'blur' }],
     });
     if (this.itemId !== '0') {

@@ -385,6 +385,21 @@ input.input-section-form {
   .searchBar {
     max-width: 14.25rem;
   }
+
+  .ion-menu-custom {
+    position: absolute;
+    z-index: 9999;
+  }
+
+  .calculate-summary {
+    padding-left: 8px;
+  }
+}
+@media only screen and (max-width: 800px) {
+  .ion-menu-custom {
+    position: absolute;
+    z-index: 9999;
+  }
 }
 
 #searchQueryInput {
@@ -1210,6 +1225,10 @@ legend {
   }
 }
 
+.overlay-hidden.sc-ion-loading-md-h {
+  display: inherit;
+}
+
 // custom loader with spinner css
 .custom-loading-spinner ~ .loading-wrapper {
   display: none !important;
@@ -1227,4 +1246,8 @@ legend {
   // --background: var(--ion-color-step-50, #f2f2f2);
   --min-width: 210px;
   --min-height: 97px;
+}
+.secondary-navigation-bar{
+  top: 0;
+  position: sticky;
 }

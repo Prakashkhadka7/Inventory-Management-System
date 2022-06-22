@@ -217,4 +217,17 @@ export class MainService {
       )
       .toPromise();
   }
+
+  getProfitLossDetailsFromTo(dateFrom, dateTo): Promise<any> {
+    return this.http
+      .get(
+        `${environment.apiUrl}/profitloss/search?` +
+          'from=' +
+          dateFrom +
+          '&to=' +
+          dateTo,
+        { observe: 'response' }
+      )
+      .toPromise();
+  }
 }

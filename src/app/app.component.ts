@@ -1,7 +1,9 @@
 /* eslint-disable @angular-eslint/use-lifecycle-interface */
 import { animate, style, transition, trigger } from '@angular/animations';
 import { Component, HostListener } from '@angular/core';
-import { LoadingController } from '@ionic/angular';
+import { SplashScreen } from '@ionic-native/splash-screen/ngx';
+import { StatusBar } from '@ionic-native/status-bar/ngx';
+import { LoadingController, Platform } from '@ionic/angular';
 import { MainService } from './services/main.service';
 import { PublicService } from './services/public.service';
 
@@ -38,12 +40,71 @@ export class AppComponent {
   size: string = 'sm';
   callEventLargeScreen = true;
   callEventSmallScreen = true;
+  menuItems: Array<any> = [
+    {
+      menuName: 'Dashboard',
+      route: 'dashboard',
+      iconName: 'grid',
+    },
+    {
+      menuName: 'Stored Items',
+      route: 'stockitems',
+      iconName: 'storefront',
+    },
+    {
+      menuName: 'Orders',
+      route: 'solditems',
+      iconName: 'bag-check',
+    },
+    {
+      menuName: 'Due Calculation',
+      route: 'duekhaata',
+      iconName: 'newspaper',
+    },
+    {
+      menuName: 'Customers',
+      route: 'customers',
+      iconName: 'people',
+    },
+    {
+      menuName: 'Suppliers',
+      route: 'suppliers',
+      iconName: 'cart',
+    },
+    {
+      menuName: 'Customers Statement',
+      route: 'total-calculations',
+      iconName: 'calculator',
+    },
+    {
+      menuName: 'Summary',
+      route: 'summary',
+      iconName: 'reader-outline',
+    },
+    {
+      menuName: 'Accounting',
+      route: 'profit-loss',
+      iconName: 'receipt-outline',
+    },
+  ];
+
   constructor(
     public publicService: PublicService,
     public loadingController: LoadingController,
-    private mainService: MainService // this.initializeFunction(); // private platform: Platform, // private splashScreen: SplashScreen, // private statusBar: StatusBar
+    private mainService: MainService,
+    private platform: Platform,
+    private splashScreen: SplashScreen,
+    private statusBar: StatusBar
   ) {
     this.initializeFunction();
+    this.initializeApp();
+  }
+
+  initializeApp() {
+    this.platform.ready().then(() => {
+      this.statusBar.styleDefault();
+      this.splashScreen.hide();
+    });
   }
 
   initializeFunction() {
@@ -74,7 +135,6 @@ export class AppComponent {
       this.publicService.customActivityListSelectOptions.cssClass = '';
       this.publicService.showSideMenu = false;
     }
-    let x = document.querySelector('.bod-picker');
   }
 
   @HostListener('window:resize', ['$event'])
@@ -109,9 +169,5 @@ export class AppComponent {
       this.publicService.showSideMenu = true;
     }
     this.publicService.onToggle.emit('toggled');
-    if (this.publicService.showSideMenu)
-      this.publicService.customActivityListSelectOptions.cssClass =
-        'custom-select-interface';
-    else this.publicService.customActivityListSelectOptions.cssClass = '';
   }
 }

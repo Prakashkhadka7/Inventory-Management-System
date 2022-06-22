@@ -106,7 +106,6 @@ export class DuekhaataPage implements OnInit {
   async payDue() {
     let date1 = new NepaliDate();
     let testDate = date1.format('YYYY/MM/DD'); // 'Monday, 24 Aswin 2051'
-    console.log(testDate);
     let data = {
       customer_id: this.selectedCustomerId,
       pay: this.paidAmount,
