@@ -27,10 +27,10 @@
               (click)="returnBack()">
               Back <span>&nbsp;&nbsp;<ion-icon color="primary" size="small" name="arrow-back-outline"></ion-icon></span>
             </ion-button>
-            <ion-button fill="outline" color="primary" margin-vertical class="bg-blue buttonsWithBorder"
+            <!-- <ion-button fill="outline" color="primary" margin-vertical class="bg-blue buttonsWithBorder"
               (click)="printBill()">
               Print <span>&nbsp;&nbsp;<ion-icon color="primary" size="small" name="printer"></ion-icon></span>
-            </ion-button>
+            </ion-button> -->
           </ion-buttons>
         </ion-toolbar>
       </ion-col>
@@ -134,7 +134,6 @@
                           <input type="text" class="form-control"
                             [ngClass]="{ 'is-invalid': submitted && a.get('name').errors?.required }"
                             formControlName="name" maxlength="50" placeholder="name" name="name" readonly>
-
                         </div>
                       </div>
                     </ion-col>

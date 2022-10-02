@@ -1,10 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import NepaliDate from 'nepali-date-converter';
-import pdfMake from 'pdfmake/build/pdfmake';
-import pdfFonts from 'pdfmake/build/vfs_fonts';
+// import pdfMake from 'pdfmake/build/pdfmake';
+// import pdfFonts from 'pdfmake/build/vfs_fonts';
 import { MainService } from '../services/main.service';
 import { PublicService } from '../services/public.service';
-pdfMake.vfs = pdfFonts.pdfMake.vfs;
+// pdfMake.vfs = pdfFonts.pdfMake.vfs;
 @Component({
   selector: 'app-total-calculations',
   templateUrl: './total-calculations.page.html',
@@ -256,13 +256,13 @@ export class TotalCalculationsPage implements OnInit {
         // ],
       },
     };
-    if (action === 'download') {
-      pdfMake.createPdf(docDefinition).download();
-    } else if (action === 'print') {
-      pdfMake.createPdf(docDefinition).print();
-    } else {
-      pdfMake.createPdf(docDefinition).open();
-    }
+    // if (action === 'download') {
+    //   pdfMake.createPdf(docDefinition).download();
+    // } else if (action === 'print') {
+    //   pdfMake.createPdf(docDefinition).print();
+    // } else {
+    //   pdfMake.createPdf(docDefinition).open();
+    // }
   }
 
   onCustomerSelect(event) {

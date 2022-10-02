@@ -1,12 +1,15 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { catchError, map } from 'rxjs/operators';
 import { environment } from 'src/environments/environment';
+import { PublicService } from './public.service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class MainService {
-  constructor(private http: HttpClient) {
+  constructor(private http: HttpClient, public publicService: PublicService) {
     const httpOptions = {
       headers: new HttpHeaders({
         Accept: 'application/json, text/plain',
@@ -19,6 +22,24 @@ export class MainService {
   // createItems(data){
   // return this.http.post(`${environment.apiUrl}/`)
   // }
+
+  getPDF(customerId, date): Observable<any> {
+    this.publicService.loadingPresent();
+    return this.http
+      .get(`${environment.apiUrl}/print?date=${date}&customer=${customerId}`, {
+        responseType: 'text',
+      })
+      .pipe(
+        map((data) => {
+          this.publicService.dismiss();
+          return data;
+        }),
+        catchError((err): any => {
+          this.publicService.dismiss();
+          console.error('err', err);
+        })
+      );
+  }
 
   // stock items
 
@@ -164,6 +185,12 @@ export class MainService {
   }
 
   // due khaata api
+  checkPreviousDue(data) {
+    return this.http
+      .post(`${environment.apiUrl}/checkpreviousdue`, data)
+      .toPromise();
+  }
+
   getDueListByBillAndCustomer(customerId, billId): Promise<any> {
     return this.http
       .get(
@@ -183,6 +210,12 @@ export class MainService {
   payDue(data, billId) {
     return this.http
       .post(`${environment.apiUrl}/duebook/${billId}`, data)
+      .toPromise();
+  }
+
+  getDuelistByCustomer(id): Promise<any> {
+    return this.http
+      .get(`${environment.apiUrl}/customerwiseduelist/` + id)
       .toPromise();
   }
 
@@ -210,6 +243,18 @@ export class MainService {
       .get(
         `${environment.apiUrl}/summary/search?` +
           'from=' +
+          dateFrom +
+          '&to=' +
+          dateTo,
+        { observe: 'response' }
+      )
+      .toPromise();
+  }
+
+  getOrderSummaryFromTo(dateFrom, dateTo): Promise<any> {
+    return this.http
+      .get(
+        `${environment.apiUrl}/order/summary?from=` +
           dateFrom +
           '&to=' +
           dateTo,

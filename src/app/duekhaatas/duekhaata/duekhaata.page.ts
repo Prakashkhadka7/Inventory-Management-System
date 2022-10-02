@@ -37,22 +37,28 @@ export class DuekhaataPage implements OnInit {
   addCustomer() {}
 
   onCustomerSelect(event) {
-    this.getBillByCustomer(event.id);
+    this.getDuelistByCustomer(event.id);
     this.customerSelected = true;
   }
 
   async onBillSelect(event) {
-    await this.getBillByCustomerAndBill();
+    // await this.getBillByCustomerAndBill();
     this.customerSelected = true;
   }
 
-  async getBillByCustomerAndBill() {
+  checkPreviousDue() {
+    if (this.selectedBillId && this.selectedCustomerId) {
+    }
+  }
+
+  async checkIfPrevDueExists() {
     this.publicService.loadingPresent();
     try {
-      let res = await this.mainService.getDueListByBillAndCustomer(
-        this.selectedCustomerId,
-        this.selectedBillId
-      );
+      let obj = {
+        customer_id: this.selectedCustomerId,
+        bill_id: this.selectedBillId,
+      };
+      let res = await this.mainService.checkPreviousDue(obj);
       if (res) {
         this.dueDetails = JSON.parse(JSON.stringify(res));
         this.dueAmount = this.dueDetails[this.dueDetails.length - 1].due;
@@ -63,12 +69,14 @@ export class DuekhaataPage implements OnInit {
     }
   }
 
-  async getBillByCustomer(id) {
+  async getDuelistByCustomer(id) {
     this.publicService.loadingPresent();
     try {
-      let res = await this.mainService.getBillByCustomer(id);
+      let res = await this.mainService.getDuelistByCustomer(id);
       if (res) {
-        this.billList = JSON.parse(JSON.stringify(res));
+        // this.billList = JSON.parse(JSON.stringify(res));
+        this.dueDetails = res;
+        // this.dueAmount = this.dueDetails[this.dueDetails.length - 1].due;
       }
       this.publicService.dismiss();
     } catch (error) {

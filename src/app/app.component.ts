@@ -66,11 +66,11 @@ export class AppComponent {
       route: 'customers',
       iconName: 'people',
     },
-    {
-      menuName: 'Suppliers',
-      route: 'suppliers',
-      iconName: 'cart',
-    },
+    // {
+    //   menuName: 'Suppliers',
+    //   route: 'suppliers',
+    //   iconName: 'cart',
+    // },
     {
       menuName: 'Customers Statement',
       route: 'total-calculations',
@@ -85,6 +85,11 @@ export class AppComponent {
       menuName: 'Accounting',
       route: 'profit-loss',
       iconName: 'receipt-outline',
+    },
+    {
+      menuName: 'Bill Printing',
+      route: 'billprint',
+      iconName: 'print',
     },
   ];
 

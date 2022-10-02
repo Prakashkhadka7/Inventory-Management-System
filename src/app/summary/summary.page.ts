@@ -10,11 +10,12 @@ import { PublicService } from '../services/public.service';
 export class SummaryPage implements OnInit {
   summaryList: Array<any> = [];
   submitted: boolean = false;
-  dateTo: any;
-  dateFrom: string;
+  dateTo: string = '';
+  dateFrom: string = '';
   showPage: boolean = false;
   resultSummaryList: Array<any> = [];
   isresponseEmpty: boolean = false;
+  orderSummaryList: Array<any> = [];
   constructor(
     public publicService: PublicService,
     private mainService: MainService
@@ -61,5 +62,32 @@ export class SummaryPage implements OnInit {
 
   clicked(event) {
     // console.log(event);
+  }
+
+  async orderSummary() {
+    let tempdateFrom = this.publicService.dateConverter(this.dateFrom);
+    let tempdateTo = this.publicService.dateConverter(this.dateTo);
+
+    this.submitted = true;
+    // this.dateFrom = `${this.dateFrom.year}`
+    if (!this.dateFrom || !this.dateTo) {
+      return;
+    }
+    this.publicService.loadingPresent();
+    try {
+      let res = await this.mainService.getOrderSummaryFromTo(
+        tempdateFrom,
+        tempdateTo
+      );
+      if (res) {
+        this.orderSummaryList = res.body;
+        if (res.body.length === 0) {
+          this.isresponseEmpty = true;
+        }
+      }
+      this.publicService.dismiss();
+    } catch (error) {
+      this.publicService.dismiss();
+    }
   }
 }

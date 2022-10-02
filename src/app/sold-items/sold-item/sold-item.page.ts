@@ -1,29 +1,26 @@
 import { Component, OnInit } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import NepaliDate from 'nepali-date-converter';
-import pdfMake from 'pdfmake/build/pdfmake';
-import pdfFonts from 'pdfmake/build/vfs_fonts';
 import { MainService } from 'src/app/services/main.service';
 import { PublicService } from 'src/app/services/public.service';
 
-pdfMake.vfs = pdfFonts.pdfMake.vfs;
-pdfMake.fonts = {
-  Roboto: {
-    normal:
-      'https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.66/fonts/Roboto/Roboto-Regular.ttf',
-    bold: 'https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.66/fonts/Roboto/Roboto-Medium.ttf',
-    italics:
-      'https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.66/fonts/Roboto/Roboto-Italic.ttf',
-    bolditalics:
-      'https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.66/fonts/Roboto/Roboto-MediumItalic.ttf',
-  },
-  Nepali: {
-    normal: 'https://cdn.jsdelivr.net/gh/Prakashkhadka7/fonts@main/AGRA.TTF',
-    bold: 'https://cdn.jsdelivr.net/gh/Prakashkhadka7/fonts@main/AGRA.TTF',
-    italics: 'https://cdn.jsdelivr.net/gh/Prakashkhadka7/fonts@main/AGRA.TTF',
-  },
-};
+// pdfMake.vfs = pdfFonts.pdfMake.vfs;
+// pdfMake.fonts = {
+//   Roboto: {
+//     normal:
+//       'https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.66/fonts/Roboto/Roboto-Regular.ttf',
+//     bold: 'https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.66/fonts/Roboto/Roboto-Medium.ttf',
+//     italics:
+//       'https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.66/fonts/Roboto/Roboto-Italic.ttf',
+//     bolditalics:
+//       'https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.66/fonts/Roboto/Roboto-MediumItalic.ttf',
+//   },
+//   Nepali: {
+//     normal: 'https://cdn.jsdelivr.net/gh/Prakashkhadka7/fonts@main/AGRA.TTF',
+//     bold: 'https://cdn.jsdelivr.net/gh/Prakashkhadka7/fonts@main/AGRA.TTF',
+//     italics: 'https://cdn.jsdelivr.net/gh/Prakashkhadka7/fonts@main/AGRA.TTF',
+//   },
+// };
 
 @Component({
   selector: 'app-sold-item',
@@ -223,8 +220,8 @@ export class SoldItemPage implements OnInit {
     this.tempData = this.addItemsForm.value;
     this.tempData['total'] = total;
     try {
-      // await this.mainService.addSoldItem(JSON.stringify(this.tempData));
-      this.printBill();
+      await this.mainService.addSoldItem(JSON.stringify(this.tempData));
+      // this.printBill();
       this.publicService.presentToast('Items added successfully.');
       this.returnBack();
     } catch (err) {
@@ -327,200 +324,219 @@ export class SoldItemPage implements OnInit {
     return toWordsconver(numberValue);
   }
 
-  printBill(action = 'open') {
-    let nepaliDate = new NepaliDate();
-    let summaryMiti = nepaliDate.format('YYYY/MM/DD');
-    let i = 0;
-    let printData: Array<any> = this.tempData.data;
+  // detectLang(text) {
+  //   let lang = 'ENG';
 
-    if (printData && printData.length > 0) {
-      //   {
-      //     amount: 7000,
-      //     code: 'chewgum',
-      //     customer_id: 8,
-      //     date: '2078/10/28',
-      //     name: 'chewing gums',
-      //     quantity: 50,
-      //   },
-      //   {
-      //     amount: 7000,
-      //     code: 'chewgum',
-      //     customer_id: 8,
-      //     date: '2078/10/28',
-      //     name: 'chewing gums',
-      //     quantity: 50,
-      //   },
-      //   {
-      //     amount: 7000,
-      //     code: 'chewgum',
-      //     customer_id: 8,
-      //     date: '2078/10/28',
-      //     name: 'chewing gums',
-      //     quantity: 50,
-      //   },
-      //   {
-      //     amount: 7000,
-      //     code: 'chewgum',
-      //     customer_id: 8,
-      //     date: '2078/10/28',
-      //     name: 'chewing gums',
-      //     quantity: 50,
-      //   },
-      //   {
-      //     amount: 7000,
-      //     code: 'chewgum',
-      //     customer_id: 8,
-      //     date: '2078/10/28',
-      //     name: 'chewing gums',
-      //     quantity: 50,
-      //   },
-      //   {
-      //     amount: 7000,
-      //     code: 'chewgum',
-      //     customer_id: 8,
-      //     date: '2078/10/28',
-      //     name: 'chewing gums',
-      //     quantity: 50,
-      //   },
-      // ];
-      let docDefinition = {
-        defaultStyle: {
-          font: 'Roboto',
-        },
-        content: [
-          {
-            text: 'C H H A L A N',
-            fontSize: 16,
-            alignment: 'center',
-            bold: true,
-            margin: [0, 20, 0, 30],
-            // color: '#047886',
-          },
-          {
-            columns: [
-              [
-                {
-                  text: 'DIWASH RETAILING',
-                  bold: true,
-                },
-              ],
-              [
-                {
-                  text: `MITI: ${summaryMiti}`,
-                  alignment: 'right',
-                },
-                {
-                  text: `Bill No : `,
-                  alignment: 'right',
-                },
-              ],
-            ],
-          },
-          {
-            text: 'Order Details',
-            style: 'sectionHeader',
-          },
-          {
-            table: {
-              headerRows: 1,
-              // heights: '500',
-              // minHeight: 500,
-              widths: ['auto', '*', 'auto', 'auto'],
-              body: [
-                [
-                  { text: 'S.N', bold: true },
-                  {
-                    text: 'Product',
-                  },
-                  {
-                    text: 'Quantity',
-                    bold: true,
-                  },
-                  {
-                    text: 'Amount',
-                    bold: true,
-                  },
-                ],
-                ...printData.map(
-                  (p) => (
-                    (i = i + 1),
-                    [
-                      `${i}`,
-                      {
-                        text: p.name,
-                        font: 'Nepali',
-                      },
-                      // p.pricePer,
-                      p.quantity,
-                      p.amount,
-                    ]
-                    // (p.pricePer * p.quantity).toFixed(2),
-                  )
-                ),
-                [
-                  { text: 'Total Amount', colSpan: 2 },
-                  {},
-                  printData.reduce((sum, p) => sum + p.quantity, 0).toFixed(2),
-                  printData.reduce((sum, p) => sum + p.amount, 0).toFixed(2),
-                ],
-              ],
-            },
-          },
-        ],
-        styles: {
-          sectionHeader: {
-            bold: true,
-            decoration: 'underline',
-            fontSize: 14,
-            margin: [0, 15, 0, 15],
-          },
-        },
-        footer: {
-          columns: [
-            {
-              stack: [
-                // second column consists of paragraphs
-                {
-                  text: 'Total Amount in words',
-                  alignment: 'left',
-                  margin: [20, 0, 0, 0],
-                },
-                {
-                  text: 'Received By..........',
-                  alignment: 'left',
-                  margin: [20, 0, 0, 0],
-                },
-              ],
-            },
-            {
-              stack: [
-                // second column consists of paragraphs
-                {
-                  text: `${this.convertTowords(
-                    this.tempData.total
-                  ).toUpperCase()}`,
-                  alignment: 'right',
-                  margin: [0, 0, 20, 0],
-                },
-                {
-                  text: 'Checked by...........',
-                  alignment: 'right',
-                  margin: [0, 0, 20, 0],
-                },
-              ],
-            },
-          ],
-        },
-      };
-      if (action === 'download') {
-        pdfMake.createPdf(docDefinition).download();
-      } else if (action === 'print') {
-        pdfMake.createPdf(docDefinition).print();
-      } else {
-        pdfMake.createPdf(docDefinition).open();
-      }
-    }
-  }
+  //   if (/[A-Z]|[a-z]/g.test(text)) {
+  //     lang = 'ENG';
+  //   }
+
+  //   // if (/[क-ज्ञ ]/gi.test(text)) {
+  //   //     lang='Nep';
+  //   // }
+  //   let pattern = /^[\u0900-\u097F\s]*$/;
+  //   if (pattern.test(text)) {
+  //     lang = 'Nep';
+  //   }
+
+  //   if (lang === 'Nep') {
+  //     return true;
+  //   } else return false;
+  // }
+
+  // printBill(action = 'download') {
+  //   let nepaliDate = new NepaliDate();
+  //   let summaryMiti = nepaliDate.format('YYYY/MM/DD');
+  //   let i = 0;
+  //   let printData: Array<any> = this.tempData.data;
+
+  //   if (printData && printData.length > 0) {
+  //     //   {
+  //     //     amount: 7000,
+  //     //     code: 'chewgum',
+  //     //     customer_id: 8,
+  //     //     date: '2078/10/28',
+  //     //     name: 'chewing gums',
+  //     //     quantity: 50,
+  //     //   },
+  //     //   {
+  //     //     amount: 7000,
+  //     //     code: 'chewgum',
+  //     //     customer_id: 8,
+  //     //     date: '2078/10/28',
+  //     //     name: 'chewing gums',
+  //     //     quantity: 50,
+  //     //   },
+  //     //   {
+  //     //     amount: 7000,
+  //     //     code: 'chewgum',
+  //     //     customer_id: 8,
+  //     //     date: '2078/10/28',
+  //     //     name: 'chewing gums',
+  //     //     quantity: 50,
+  //     //   },
+  //     //   {
+  //     //     amount: 7000,
+  //     //     code: 'chewgum',
+  //     //     customer_id: 8,
+  //     //     date: '2078/10/28',
+  //     //     name: 'chewing gums',
+  //     //     quantity: 50,
+  //     //   },
+  //     //   {
+  //     //     amount: 7000,
+  //     //     code: 'chewgum',
+  //     //     customer_id: 8,
+  //     //     date: '2078/10/28',
+  //     //     name: 'chewing gums',
+  //     //     quantity: 50,
+  //     //   },
+  //     //   {
+  //     //     amount: 7000,
+  //     //     code: 'chewgum',
+  //     //     customer_id: 8,
+  //     //     date: '2078/10/28',
+  //     //     name: 'chewing gums',
+  //     //     quantity: 50,
+  //     //   },
+  //     // ];
+  //     let docDefinition = {
+  //       defaultStyle: {
+  //         font: 'Roboto',
+  //       },
+  //       content: [
+  //         {
+  //           text: 'C H H A L A N',
+  //           fontSize: 16,
+  //           alignment: 'center',
+  //           bold: true,
+  //           margin: [0, 20, 0, 30],
+  //           // color: '#047886',
+  //         },
+  //         {
+  //           columns: [
+  //             [
+  //               {
+  //                 text: 'DIWASH RETAILING',
+  //                 bold: true,
+  //               },
+  //             ],
+  //             [
+  //               {
+  //                 text: `MITI: ${summaryMiti}`,
+  //                 alignment: 'right',
+  //               },
+  //               {
+  //                 text: `Bill No : `,
+  //                 alignment: 'right',
+  //               },
+  //             ],
+  //           ],
+  //         },
+  //         {
+  //           text: 'Order Details',
+  //           style: 'sectionHeader',
+  //         },
+  //         {
+  //           table: {
+  //             headerRows: 1,
+  //             // heights: '500',
+  //             // minHeight: 500,
+  //             widths: ['auto', '*', 'auto', 'auto'],
+  //             body: [
+  //               [
+  //                 { text: 'S.N', bold: true },
+  //                 {
+  //                   text: 'Product',
+  //                 },
+  //                 {
+  //                   text: 'Quantity',
+  //                   bold: true,
+  //                 },
+  //                 {
+  //                   text: 'Amount',
+  //                   bold: true,
+  //                 },
+  //               ],
+  //               ...printData.map(
+  //                 (p) => (
+  //                   (i = i + 1),
+  //                   [
+  //                     `${i}`,
+  //                     {
+  //                       text: p.name,
+  //                     },
+  //                     // p.pricePer,
+  //                     p.quantity,
+  //                     p.amount,
+  //                   ]
+  //                   // (p.pricePer * p.quantity).toFixed(2),
+  //                 )
+  //               ),
+  //               [
+  //                 { text: 'Total Amount', colSpan: 2 },
+  //                 {},
+  //                 printData.reduce((sum, p) => sum + p.quantity, 0).toFixed(2),
+  //                 printData.reduce((sum, p) => sum + p.amount, 0).toFixed(2),
+  //               ],
+  //             ],
+  //           },
+  //         },
+  //       ],
+  //       styles: {
+  //         sectionHeader: {
+  //           bold: true,
+  //           decoration: 'underline',
+  //           fontSize: 14,
+  //           margin: [0, 15, 0, 15],
+  //         },
+  //       },
+  //       footer: {
+  //         columns: [
+  //           {
+  //             stack: [
+  //               // second column consists of paragraphs
+  //               {
+  //                 text: 'Total Amount in words',
+  //                 alignment: 'left',
+  //                 margin: [20, 0, 0, 0],
+  //               },
+  //               {
+  //                 text: 'Received By..........',
+  //                 alignment: 'left',
+  //                 margin: [20, 0, 0, 0],
+  //               },
+  //             ],
+  //           },
+  //           {
+  //             stack: [
+  //               // second column consists of paragraphs
+  //               {
+  //                 text: `${this.convertTowords(
+  //                   this.tempData.total
+  //                 ).toUpperCase()}`,
+  //                 alignment: 'right',
+  //                 margin: [0, 0, 20, 0],
+  //               },
+  //               {
+  //                 text: 'Checked by...........',
+  //                 alignment: 'right',
+  //                 margin: [0, 0, 20, 0],
+  //               },
+  //             ],
+  //           },
+  //         ],
+  //       },
+  //     };
+  //     if (action === 'download') {
+  //       pdfMake.createPdf(docDefinition).download();
+  //     } else if (action === 'print') {
+  //       pdfMake.createPdf(docDefinition).print();
+  //     } else {
+  //       pdfMake.createPdf(docDefinition).open();
+  //     }
+  //   }
+  // }
 
   onCodeSelect(event, i) {
     this.addItemsForm.get('data')['controls'][i].patchValue({

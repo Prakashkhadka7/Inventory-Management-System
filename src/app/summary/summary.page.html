@@ -60,11 +60,21 @@
             </ion-col>
           </ion-row>
           <ion-row class="ion-align-items-center ion-justify-content-center margin-X padding-V-row ion-margin-top">
-            <ion-col class="ion-no-padding" offsetMd="9" size-md="3">
+            <ion-col class="ion-no-padding" offsetMd="6" size-md="3">
               <div class="ion-justify-content-center calculate-summary">
                 <ion-button fill="outline" color="primary" margin-vertical class="bg-blue buttonsWithBorder"
                   (click)="calculateSummary()">
-                  Calculate summary<span>&nbsp;&nbsp;<ion-icon color="primary" size="small" name="calculator">
+                  All summary<span>&nbsp;&nbsp;<ion-icon color="primary" size="small" name="calculator">
+                    </ion-icon>
+                  </span>
+                </ion-button>
+              </div>
+            </ion-col>
+            <ion-col class="ion-no-padding" size-md="3">
+              <div class="ion-justify-content-center calculate-summary">
+                <ion-button fill="outline" color="primary" margin-vertical class="bg-blue buttonsWithBorder"
+                  (click)="orderSummary()">
+                  Order summary<span>&nbsp;&nbsp;<ion-icon color="primary" size="small" name="calculator">
                     </ion-icon>
                   </span>
                 </ion-button>
@@ -90,6 +100,34 @@
                   <tr *ngFor="let item of summaryList;let i=index">
                     <td>{{i+1}}</td>
                     <td>{{item.name}}</td>
+                    <td>{{item.quantity}}</td>
+                    <td>{{item.date}}</td>
+                    <td>Bill No: {{item.bill_id}}</td>
+                    <td>{{item.amount}}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </ion-row>
+          </ion-grid>
+          <ion-grid style="max-height:400px;overflow:scroll" *ngIf="this.orderSummaryList.length !== 0">
+            <ion-row style="margin-top: 20px;">
+              <div class="print-section">
+              </div>
+              <table class="table table-hover">
+                <thead>
+                  <tr>
+                    <th scope="col">S.N</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Quantity</th>
+                    <th scope="col">Date</th>
+                    <th scope="col">Bill</th>
+                    <th scope="col">Amount</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let item of orderSummaryList;let i=index">
+                    <td>{{i+1}}</td>
+                    <td>{{item.fullname}}</td>
                     <td>{{item.quantity}}</td>
                     <td>{{item.date}}</td>
                     <td>Bill No: {{item.bill_id}}</td>

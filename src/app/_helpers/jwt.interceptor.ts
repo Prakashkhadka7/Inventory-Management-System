@@ -1,14 +1,14 @@
 /* eslint-disable @typescript-eslint/naming-convention */
-import { Injectable } from '@angular/core';
 import {
-  HttpRequest,
-  HttpHandler,
   HttpEvent,
+  HttpHandler,
   HttpInterceptor,
+  HttpRequest,
 } from '@angular/common/http';
+import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { AccountService } from '../services/account.service';
 import { environment } from 'src/environments/environment';
+import { AccountService } from '../services/account.service';
 
 @Injectable()
 export class JwtInterceptor implements HttpInterceptor {
@@ -29,7 +29,6 @@ export class JwtInterceptor implements HttpInterceptor {
         },
       });
     }
-
     return next.handle(request);
   }
 }

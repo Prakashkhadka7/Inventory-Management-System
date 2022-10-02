@@ -38,10 +38,20 @@
         <legend style="float: none !important;">Due khaata calculation</legend>
         <div class="form-div">
           <ion-row class="ion-align-items-center ion-justify-content-start margin-X padding-V-row ion-margin-top">
-            <ion-col class="ion-no-padding left-margin-form" offset="9.75" size-md="2.25" size-sm="10" size-xs="10">
+            <ion-col class="ion-no-padding left-margin-form" offset-md="6.25" size-md="3.5" size-sm="10" size-xs="10">
               <div class="label-formInputAddnew">
-                <!-- <ion-text class="font-size-Text">Pay Amount
-                                </ion-text> -->
+              </div>
+              <div class="ion-justify-content-between">
+                <ion-button fill="outline" color="primary" margin-vertical class="bg-blue buttonsWithBorder"
+                  (click)="checkPreviousDue()">
+                  Check previous due<span>&nbsp;&nbsp;<ion-icon color="primary" size="small" name="wallet"></ion-icon>
+                  </span>
+                </ion-button>
+              </div>
+            </ion-col>
+
+            <ion-col class="ion-no-padding left-margin-form" size-md="2.25" size-sm="10" size-xs="10">
+              <div class="label-formInputAddnew">
               </div>
               <div class="ion-justify-content-between">
                 <ion-button fill="outline" color="primary" margin-vertical class="bg-blue buttonsWithBorder"
@@ -70,7 +80,7 @@
             </ion-col>
             <ion-col class="ion-no-padding left-margin-form" offset="0.25" size-md="3" size-sm="10" size-xs="10">
               <div class="label-formInputAddnew">
-                <ion-text class="font-size-Text">Select Bill No
+                <ion-text class="font-size-Text">Bill No
                 </ion-text>
               </div>
               <div class="ion-justify-content-between">
@@ -125,9 +135,9 @@
               </thead>
               <tbody>
                 <tr *ngFor="let item of dueDetails">
-                  <td>{{item.fullName}}</td>
-                  <td>{{item.due}}</td>
-                  <td>{{item.pay}}</td>
+                  <td>{{item?.firstname}} {{item?.middlename}}{{item?.lastname}}</td>
+                  <td>{{item.totaldue}}</td>
+                  <td>{{item.totalpay}}</td>
                 </tr>
               </tbody>
             </table>

@@ -168,10 +168,10 @@ export class SoldItemsPage implements OnInit {
         this.page.orderBy,
         this.page.size,
         this.page.pageNumber + 1,
-        ''
+        'custom'
       )
       .then(async (res) => {
-        this.rows = res.body.data;
+        this.rows = res.body;
         this.page.totalElements = res.headers.get('total-count');
         // this.table.messages.emptyMessage = 'label-ItemUnavailable';
         this.table.selected = [];

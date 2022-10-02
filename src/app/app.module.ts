@@ -21,7 +21,7 @@ import { JwtInterceptor } from './_helpers/jwt.interceptor';
   declarations: [AppComponent],
   entryComponents: [],
   imports: [
-    BrowserModule,
+    BrowserModule.withServerTransition({ appId: 'serverApp' }),
     IonicModule.forRoot({ animated: true }),
     AppRoutingModule,
     DashboardPageModule,

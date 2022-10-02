@@ -105,10 +105,10 @@ const routes: Routes = [
   //     import('./dashboard/dashboard.module').then((m) => m.DashboardPageModule),
   // },
   {
-    path: 'billprinting',
+    path: 'billprint',
     loadChildren: () =>
-      import('./sold-items/billprinting/billprinting.module').then(
-        (m) => m.BillprintingPageModule
+      import('./bill-print/bill-print.module').then(
+        (m) => m.BillPrintPageModule
       ),
     canActivate: [AuthGuard],
   },
@@ -120,11 +120,26 @@ const routes: Routes = [
   },
   {
     path: 'profit-loss',
-    loadChildren: () => import('./profit-loss/profit-loss.module').then( m => m.ProfitLossPageModule)
+    loadChildren: () =>
+      import('./profit-loss/profit-loss.module').then(
+        (m) => m.ProfitLossPageModule
+      ),
+  },
+  {
+    path: 'bill-print',
+    loadChildren: () =>
+      import('./bill-print/bill-print.module').then(
+        (m) => m.BillPrintPageModule
+      ),
   },
 ];
 @NgModule({
-  imports: [RouterModule.forRoot(routes, { onSameUrlNavigation: 'reload' })],
+  imports: [
+    RouterModule.forRoot(routes, {
+      onSameUrlNavigation: 'reload',
+      initialNavigation: 'enabled',
+    }),
+  ],
   exports: [RouterModule],
 })
 export class AppRoutingModule {}
