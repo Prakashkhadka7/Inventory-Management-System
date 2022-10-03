@@ -8,9 +8,6 @@ import { SharedModule } from '../shared/shared.module';
 import { SoldItemsPageRoutingModule } from './sold-items-routing.module';
 import { SoldItemsPage } from './sold-items.page';
 
-
-
-
 @NgModule({
   imports: [
     CommonModule,
@@ -21,6 +18,6 @@ import { SoldItemsPage } from './sold-items.page';
     NgxDatatableModule,
     NgSelectModule,
   ],
-  declarations: [SoldItemsPage]
+  declarations: [SoldItemsPage],
 })
 export class SoldItemsPageModule {}
