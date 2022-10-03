@@ -35,25 +35,29 @@
   </ion-row>
 
   <div class="stored-items-content">
-    <ngx-datatable #table class="material fullscreen data-table" [rows]="rows" [headerHeight]="50" [footerHeight]="50"
-      [rowHeight]="50" [limit]="page.size" [selected]="selected" [selectionType]="SelectionType.checkbox"
-      [selectAllRowsOnPage]="false" [count]="page.totalElements" [externalPaging]="true" (activate)="onActivate($event)"
-      (select)="onSelect($event)" (sort)="onSort($event)"
-      (page)='setPage($event, (this.publicService.searchText && this.publicService.searchText !== "") ? this.publicService.searchText : "")'>
+    <ngx-datatable #table class="material fullscreen data-table" [rows]="rows" [columnMode]="ColumnMode.force"
+      [headerHeight]="50" [footerHeight]="50" [rowHeight]="50" [limit]="page.size" [selected]="selected"
+      [selectionType]="SelectionType.checkbox" [selectAllRowsOnPage]="false" [count]="page.totalElements"
+      [externalPaging]="false" (activate)="onActivate($event)" (select)="onSelect($event)" (sort)="onSort($event)"
+      (page)='setPage($event, (this.publicService.searchText && this.publicService.searchText !== "") ? this.publicService.searchText : "")'
+      *ngIf="showPage">
       <ngx-datatable-column [width]="30" [sortable]="false" [canAutoResize]="false" [draggable]="false"
-        [resizeable]="false" [headerCheckboxable]="true" [checkboxable]="true">
+        [resizeable]="false" [headerCheckboxable]="true" [checkboxable]="true" *ngIf="showPage">
       </ngx-datatable-column>
-      <ngx-datatable-column name="Quantity" prop="quantity" [canAutoResize]="true" [resizeable]="false">
+      <ngx-datatable-column name="Quantity" prop="quantity" [canAutoResize]="true" [resizeable]="false"
+        *ngIf="showPage">
       </ngx-datatable-column>
-      <ngx-datatable-column name="Name" prop='name' [canAutoResize]="true" [resizeable]="false">
+      <ngx-datatable-column name="Name" prop='name' [canAutoResize]="true" [resizeable]="false" *ngIf="showPage">
 
       </ngx-datatable-column>
-      <!-- <ngx-datatable-column name="Customer" prop="fullname" [canAutoResize]="true" [resizeable]="false">
-      </ngx-datatable-column> -->
-
-      <ngx-datatable-column name="Date" prop="date" [canAutoResize]="true" [resizeable]="false">
+      <ngx-datatable-column name="Customer" prop="fullname" [canAutoResize]="true" [resizeable]="false"
+        *ngIf="showPage">
       </ngx-datatable-column>
-      <ngx-datatable-column name="Total Amount" prop='amount' [canAutoResize]="true" [resizeable]="false">
+
+      <ngx-datatable-column name="Date" prop="date" [canAutoResize]="true" [resizeable]="false" *ngIf="showPage">
+      </ngx-datatable-column>
+      <ngx-datatable-column name="Total Amount" prop='amount' [canAutoResize]="true" [resizeable]="false"
+        *ngIf="showPage">
       </ngx-datatable-column>
 
       <ngx-datatable-footer>

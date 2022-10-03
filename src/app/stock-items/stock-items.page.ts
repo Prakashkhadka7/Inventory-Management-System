@@ -169,7 +169,6 @@ export class StockItemsPage implements OnInit {
       )
       .then((res) => {
         this.page.totalElements = res.headers.get('total-count');
-        this.showPage = true;
         this.rows = res.body;
         console.log(this.rows);
         // this.table.messages.emptyMessage = 'label-ItemUnavailable';
@@ -209,5 +208,9 @@ export class StockItemsPage implements OnInit {
       { offset: this.page.pageNumber },
       this.publicService.searchText
     );
+  }
+
+  testFn(s) {
+    console.log(s);
   }
 }
