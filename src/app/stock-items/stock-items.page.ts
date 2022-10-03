@@ -169,7 +169,9 @@ export class StockItemsPage implements OnInit {
       )
       .then((res) => {
         this.page.totalElements = res.headers.get('total-count');
+        this.showPage = true;
         this.rows = res.body;
+        console.log(this.rows);
         // this.table.messages.emptyMessage = 'label-ItemUnavailable';
         this.table.selected = [];
         this.adjustColumnWidth();
