@@ -82,25 +82,25 @@ export class TotalCalculationsPage implements OnInit {
       this.publicService.scrollintoToError();
       return;
     }
-    let tempDate;
-    var formattedDate = new Date(`${this.date}`);
-    tempDate =
-      formattedDate.getFullYear() +
-      '/' +
-      (formattedDate.getMonth() > 8
-        ? formattedDate.getMonth() + 1
-        : '0' + (formattedDate.getMonth() + 1)) +
-      '/' +
-      (formattedDate.getDate() > 9
-        ? formattedDate.getDate()
-        : '0' + formattedDate.getDate());
+    // let tempDate;
+    // var formattedDate = new Date(`${this.date}`);
+    // tempDate =
+    //   formattedDate.getFullYear() +
+    //   '/' +
+    //   (formattedDate.getMonth() > 8
+    //     ? formattedDate.getMonth() + 1
+    //     : '0' + (formattedDate.getMonth() + 1)) +
+    //   '/' +
+    //   (formattedDate.getDate() > 9
+    //     ? formattedDate.getDate()
+    //     : '0' + formattedDate.getDate());
 
     if (this.totaloptionSelect == false) {
       this.publicService.loadingPresent();
       try {
         let res = await this.mainService.getTotalofeachOrder(
           this.selectedCode,
-          tempDate
+          this.publicService.dateConverter(this.date)
         );
         // if (res) {
         this.totalPrice = res;

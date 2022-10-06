@@ -1,5 +1,8 @@
 {
   "projects": {
-    "default": "inventory-management-743b2"
-  }
+    "default": "inventory-management-743b2",
+    "staging": "inventory-management-743b2"
+  },
+  "targets": {},
+  "etags": {}
 }

@@ -8,7 +8,6 @@ import { PublicService } from '../services/public.service';
   styleUrls: ['./bill-print.page.scss'],
 })
 export class BillPrintPage implements OnInit {
-  selectedCode: any;
   date: any;
   submitted: boolean = false;
   itemList: any;
@@ -17,10 +16,8 @@ export class BillPrintPage implements OnInit {
   totalPrice: any;
   summaryData: any = [];
   customerList: any = [];
-  billList: any = [];
   customerSelected: boolean = false;
   selectedCustomerId: any;
-  selectedBillId: any;
   showPage: boolean;
   selectedCustomerName: string = '';
   constructor(
@@ -36,9 +33,7 @@ export class BillPrintPage implements OnInit {
 
   ionViewDidLeave() {
     this.date = '';
-    this.selectedCode = '';
     this.customerSelected = null;
-    this.selectedBillId = '';
   }
 
   async getCustomerList() {
@@ -66,16 +61,45 @@ export class BillPrintPage implements OnInit {
   }
 
   printSummary(action) {
+    console.log(this.date);
+    if (
+      this.date == '' ||
+      this.date == null ||
+      this.date == undefined ||
+      this.selectedCustomerId == '' ||
+      this.selectedCustomerId == null ||
+      this.selectedCustomerId == undefined
+    ) {
+      this.publicService.scrollintoToError();
+      return;
+    }
+    // let tempDate;
+    // var formattedDate = new Date(`${this.date}`);
+    // tempDate =
+    //   formattedDate.getFullYear() +
+    //   '/' +
+    //   (formattedDate.getMonth() > 8
+    //     ? formattedDate.getMonth() + 1
+    //     : '0' + (formattedDate.getMonth() + 1)) +
+    //   '/' +
+    //   (formattedDate.getDate() > 9
+    //     ? formattedDate.getDate()
+    //     : '0' + formattedDate.getDate());
     this.mainService
-      .getPDF(this.selectedCustomerId, this.date)
+      .getPDF(
+        this.selectedCustomerId,
+        this.publicService.dateConverter(this.date)
+      )
       .subscribe((data) => {
-        const linkSource = 'data:application/octet-stream;base64,' + data;
-        const downloadLink = document.createElement('a');
-        const fileName = this.selectedCustomerName + 'bill.pdf';
+        if (data) {
+          const linkSource = 'data:application/octet-stream;base64,' + data;
+          const downloadLink = document.createElement('a');
+          const fileName = this.selectedCustomerName + 'bill.pdf';
 
-        downloadLink.href = linkSource;
-        downloadLink.download = fileName;
-        downloadLink.click();
+          downloadLink.href = linkSource;
+          downloadLink.download = fileName;
+          downloadLink.click();
+        }
       });
   }
 }
