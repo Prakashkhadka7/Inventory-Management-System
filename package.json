@@ -13,7 +13,7 @@
     "dev:ssr": "ng run app:serve-ssr",
     "serve:ssr": "node dist/app/server/main.js",
     "build:ssr": "ng build && ng run app:server",
-    "ionicbuild:production": "ionic build --configuration=production",
+    "ionicbuild:prod": "ionic build --configuration=production",
     "prerender": "ng run app:prerender"
   },
   "private": true,
