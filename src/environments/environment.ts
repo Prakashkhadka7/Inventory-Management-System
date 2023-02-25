@@ -4,7 +4,7 @@
 
 export const environment = {
   production: false,
-  apiUrl: 'http://test.inventory.com/api',
+  apiUrl: 'https://inventory.khanaldipesh.com.np/api',
   // apiUrl: 'http://127.0.0.1:8000/api',
 };
 
