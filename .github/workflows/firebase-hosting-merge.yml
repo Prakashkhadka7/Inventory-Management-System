@@ -9,6 +9,9 @@ name: Deploy to Firebase Hosting on merge
 jobs:
   build_and_deploy:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [16.x]
     steps:
       - uses: actions/checkout@v2
       # Add any build steps here. For example:
@@ -16,6 +19,7 @@ jobs:
       - run: ionic build --prod
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
+          node-version: ${{ matrix.node-version }}
           repoToken: "${{ secrets.GITHUB_TOKEN }}"
           firebaseServiceAccount: "${{ secrets.FIREBASE_SERVICE_ACCOUNT_INVENTORY_MANAGEMENT_743B2 }}"
           channelId: live
