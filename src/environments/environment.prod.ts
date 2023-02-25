@@ -1,6 +1,6 @@
 export const environment = {
   production: true,
-  apiUrl: 'https://ionic.gkadrs.com/api',
+  apiUrl: 'http://test.inventory.com/api',
   // apiUrl: 'http://127.0.0.1:8000/api',
   // For Firebase JS SDK v7.20.0 and later, measurementId is optional
   firebaseConfig: {
