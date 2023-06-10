@@ -53,7 +53,7 @@ export class MainService {
   ): Promise<any> {
     return this.http
       .get(
-        `${environment.apiUrl}/itemsadd/search?` +
+        `${environment.apiUrl}/products?` +
           'searchtext=' +
           searchText +
           '&orderdirs=' +
@@ -72,15 +72,19 @@ export class MainService {
   }
 
   getStockitemDetails(stockId): Promise<any> {
-    return this.http.get(`${environment.apiUrl}/items/` + stockId).toPromise();
+    return this.http
+      .get(`${environment.apiUrl}/product/show` + stockId)
+      .toPromise();
   }
 
   deleteItem(ids) {
-    return this.http.delete(`${environment.apiUrl}/items/` + ids).toPromise();
+    return this.http
+      .delete(`${environment.apiUrl}/product/delete` + ids)
+      .toPromise();
   }
 
   addNewItem(data) {
-    return this.http.post(`${environment.apiUrl}/items`, data).toPromise();
+    return this.http.post(`${environment.apiUrl}/product`, data).toPromise();
   }
 
   // sold items
