@@ -1,0 +1,103 @@
+<ion-content>
+  <div style=" padding-right: 20px;">
+    <ion-grid class="content-header ion-no-padding">
+      <ion-row class="ion-justify-content-center ion-align-items-center">
+        <ion-col size-sm="6" size-md="6" size-lg="6">
+          <ion-item lines="none">
+            <ion-icon color="primary" name="reader-outline" style="font-size: 20px;"></ion-icon>
+            <ion-title style="padding-left: 5px;">Accounting</ion-title>
+          </ion-item>
+        </ion-col>
+        <ion-col class="ion-no-padding">
+          <ion-toolbar>
+            <ion-buttons slot="end">
+            </ion-buttons>
+          </ion-toolbar>
+        </ion-col>
+      </ion-row>
+      <fieldset *ngIf="showPage">
+        <legend style="float: none !important;">Accounting section</legend>
+
+        <div class="form-div">
+          <ion-row class="ion-align-items-center ion-justify-content-start margin-X padding-V-row ion-margin-top">
+            <ion-col class="ion-no-padding" offset="0.25" size-md="3.25" size-sm="10" size-xs="10">
+              <div class="label-formInputAddnew">
+                <ion-text class="font-size-Text">Date from
+                </ion-text>
+              </div>
+              <div class="ion-justify-content-between">
+                <div class="input-section-form ">
+                  <np-datepicker title="Select Date" [dateFormatter]="this.publicService.formatter" class="form-control"
+                    mask="0000/00/00" language='ne'
+                    [ngClass]="{ 'is-invalid': submitted && (this.dateFrom === '' || this.dateFrom === null || this.dateFrom === undefined  )}"
+                    [(ngModel)]="dateFrom" maxlength="50" placeholder="Select Date from" name="dateFrom">
+                  </np-datepicker>
+                </div>
+
+              </div>
+
+            </ion-col>
+
+            <ion-col class="ion-no-padding" offset="0.25" size-md="3.25" size-sm="10" size-xs="10">
+              <div class="label-formInputAddnew">
+                <ion-text class="font-size-Text">Date to
+                </ion-text>
+              </div>
+              <div class="ion-justify-content-between">
+                <div class="input-section-form ">
+                  <np-datepicker [dateFormatter]="this.publicService.formatter" mask="0000/00/00" language="ne"
+                    title="Select Date to" class="form-control"
+                    [ngClass]="{ 'is-invalid': submitted && (this.dateTo === '' || this.dateTo === null || this.dateTo === undefined  )}"
+                    [(ngModel)]="dateTo" (ngModelChange)="clicked($event)" maxlength="50" placeholder="Select Date to"
+                    name="dateTo">
+                  </np-datepicker>
+                </div>
+              </div>
+            </ion-col>
+          </ion-row>
+          <ion-row class="ion-align-items-center ion-justify-content-center margin-X padding-V-row ion-margin-top">
+            <ion-col class="ion-no-padding" offsetMd="8.5" size-md="3.5">
+              <div class="ion-justify-content-center calculate-summary">
+                <ion-button fill="outline" color="primary" margin-vertical class="bg-blue buttonsWithBorder"
+                  (click)="calculateSummary()">
+                  Calculate profit/loss<span>&nbsp;&nbsp;<ion-icon color="primary" size="small" name="calculator">
+                    </ion-icon>
+                  </span>
+                </ion-button>
+              </div>
+            </ion-col>
+          </ion-row>
+          <ion-grid style="max-height:400px;overflow:scroll" *ngIf="this.summaryList">
+            <ion-row style="margin-top: 20px;">
+              <div class="print-section">
+              </div>
+              <table class="table table-hover">
+                <thead>
+                  <tr>
+                    <th scope="col">Buy amount </th>
+                    <th scope="col">Sell Amount</th>
+                    <th scope="col">Profit/Loss</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>{{this.summaryList?.buy_amount}}</td>
+                    <td>{{this.summaryList?.sold_amount}}</td>
+                    <td>{{this.summaryList?.loss?this.summaryList.loss : this.summaryList.profit}}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </ion-row>
+          </ion-grid>
+          <ion-row *ngIf="isresponseEmpty && submitted"
+            class="ion-align-items-center ion-justify-content-center margin-X padding-V-row ion-margin-top">
+            <ion-text class="text-center">There are no any transactions between the dates.</ion-text>
+          </ion-row>
+
+        </div>
+
+      </fieldset>
+    </ion-grid>
+  </div>
+
+</ion-content>

@@ -1,0 +1,241 @@
+<!-- <app-main-header>
+
+</app-main-header> -->
+<ion-content>
+  <ion-grid class="ion-no-padding">
+    <ion-row class="ion-justify-content-center ion-align-items-center">
+      <ion-col size-sm="6" size-md="6" size-lg="6">
+        <ion-item lines="none">
+          <ion-icon color="primary" name="grid" style="font-size: 20px;"></ion-icon>
+          <ion-title style="padding-left: 5px;">Ordered items</ion-title>
+        </ion-item>
+      </ion-col>
+      <ion-col class="ion-no-padding">
+
+        <ion-toolbar>
+          <ion-buttons slot="end">
+            <ion-button fill="outline" color="primary" margin-vertical class="bg-blue buttonsWithBorder"
+              (click)="onSubmit()">
+              Save<span>&nbsp;&nbsp;<ion-icon color="primary" size="small" name="save"></ion-icon></span>
+            </ion-button>
+
+            <ion-button fill="outline" color="primary" margin-vertical class="bg-blue buttonsWithBorder"
+              (click)="delete()" [disabled]="this.itemId === '0'">
+              Delete<span>&nbsp;&nbsp;<ion-icon color="primary" size="small" name="trash"></ion-icon></span>
+            </ion-button>
+            <ion-button fill="outline" color="primary" margin-vertical class="bg-blue buttonsWithBorder"
+              (click)="returnBack()">
+              Back <span>&nbsp;&nbsp;<ion-icon color="primary" size="small" name="arrow-back-outline"></ion-icon></span>
+            </ion-button>
+            <!-- <ion-button fill="outline" color="primary" margin-vertical class="bg-blue buttonsWithBorder"
+              (click)="printBill()">
+              Print <span>&nbsp;&nbsp;<ion-icon color="primary" size="small" name="printer"></ion-icon></span>
+            </ion-button> -->
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-col>
+    </ion-row>
+
+    <div style="padding-left: 20px; padding-right: 20px;overflow:auto">
+      <ion-grid class="content-header ion-no-padding">
+        <ion-row class="ion-align-items-center ion-justify-content-start margin-X padding-V-row ion-margin-top">
+          <ion-col class="ion-no-padding" size-md="3.25" size-sm="10" size-xs="10">
+            <div class="label-formInputAddnew">
+              <ion-text class="font-size-Text">Select Customer
+              </ion-text>
+            </div>
+            <div class="ion-justify-content-between">
+              <div class="input-section-form ">
+                <ng-select [selectOnTab]="true" class="custom" placeholder="Select customer" [items]="customerList"
+                  bindLabel="fullname" bindValue="id" [(ngModel)]="selectedCustomerId"
+                  [ngClass]="{ 'is-invalid': submitted && (this.selectedCustomerId === '' || this.selectedCustomerId === null || this.selectedCustomerId === undefined  )}">
+                  <ng-template ng-option-tmp let-item="item" let-search="searchTerm">
+                    <div><span>
+                        <ion-text [title]='item.fullname'>{{item.fullname}}</ion-text>
+                      </span></div>
+                  </ng-template>
+                </ng-select>
+              </div>
+            </div>
+          </ion-col>
+          <ion-col class="ion-no-padding" size-md="3.25" size-sm="10" size-xs="10">
+            <div class="label-formInputAddnew">
+              <ion-text class="font-size-Text">
+              </ion-text>
+            </div>
+            <!-- <ion-button style="margin-top: 18px;" fill="outline" margin-vertical class="bg-blue buttonsWithBorder" (click)="updateTotal(i)">
+                        Calculate Total
+                    </ion-button> -->
+          </ion-col>
+
+        </ion-row>
+
+
+
+
+        <form *ngIf="showPage" [formGroup]="addItemsForm" (ngSubmit)="onSubmit()">
+          <fieldset>
+            <legend style="float: none !important;" *ngIf="this.itemId !== '0'">Stock Items</legend>
+            <legend style="float: none !important;" *ngIf="this.itemId === '0'">New Stock Item</legend>
+            <div class="form-div">
+              <ion-row class="ion-align-items-center ion-justify-content-end" style="margin-bottom: 15px;">
+                <ion-button fill="outline" margin-vertical class="bg-blue buttonsWithBorder" (click)="addItem()"
+                  [disabled]="this.isAddButtonDisable">
+                  Add<span>&nbsp;&nbsp;<ion-icon color="secondary" size="small" name="add"></ion-icon></span>
+                </ion-button>
+              </ion-row>
+              <div
+                style="padding: 0px 10px 15px 15px;border-radius: 10px;border: 2px solid #2596BE;margin:10px 0 20px 0px"
+                formArrayName="data" *ngFor="let a of addItemsForm.get('data')['controls']; let i = index">
+                <div [formGroupName]="i">
+                  <ion-row *ngIf="i!==0" class="ion-align-items-center ion-justify-content-end"
+                    style="margin-top: 15px;">
+                    <ion-button fill="outline" margin-vertical class="bg-blue buttonsWithBorder" (click)="addItem()"
+                      [disabled]="this.isAddButtonDisable">
+                      Add more<span>&nbsp;&nbsp;<ion-icon color="secondary" size="small" name="add"></ion-icon></span>
+                    </ion-button>
+                    <ion-button fill="outline" margin-vertical class="bg-blue buttonsWithBorder"
+                      (click)="deleteItemRow(i)">
+                      Delete<span>&nbsp;&nbsp;<ion-icon color="secondary" size="small" name="trash"></ion-icon></span>
+                    </ion-button>
+                  </ion-row>
+                  <ion-row
+                    class="ion-align-items-center ion-justify-content-start margin-X padding-V-row ion-margin-top">
+
+                    <ion-col class="ion-no-padding left-margin-form" size-md="3.25" size-sm="10" size-xs="10">
+                      <div class="label-formInputAddnew">
+                        <ion-text class="font-size-Text">Code
+                        </ion-text>
+                      </div>
+                      <div class="ion-justify-content-between ">
+                        <div class="input-section-form ">
+                          <ng-select [selectOnTab]="true" class="custom" placeholder="Select customer"
+                            [items]="codeList" bindLabel="name" dropdownPosition="auto" bindValue="code"
+                            [ngClass]="{ 'is-invalid': submitted && a.get('code').errors?.required }"
+                            formControlName="code" maxlength="50" (change)="onCodeSelect($event,i)" placeholder="code"
+                            name="code">
+                            <ng-template ng-option-tmp let-item="item" let-search="searchTerm">
+                              <div><span>{{item.name}}</span></div>
+                            </ng-template>
+                          </ng-select>
+                          <!-- <input type="text" class="form-control" [ngClass]="{ 'is-invalid': submitted && a.get('code').errors?.required }" formControlName="code" maxlength="50" placeholder="code" name="code"> -->
+                        </div>
+                      </div>
+                    </ion-col>
+
+                    <ion-col class="ion-no-padding left-margin-form" size-md="3.25" offset="0.25" size-sm="10"
+                      size-xs="10">
+                      <div class="label-formInputAddnew">
+                        <ion-text class="font-size-Text">Name
+                        </ion-text>
+                      </div>
+                      <div class="ion-justify-content-between ">
+                        <div class="input-section-form ">
+                          <input type="text" class="form-control"
+                            [ngClass]="{ 'is-invalid': submitted && a.get('name').errors?.required }"
+                            formControlName="name" maxlength="50" placeholder="name" name="name" readonly>
+                        </div>
+                      </div>
+                    </ion-col>
+
+                    <ion-col class="ion-no-padding left-margin-form" size-md="3.25" offset="0.25" size-sm="10"
+                      size-xs="10">
+
+                      <div class="label-formInputAddnew">
+                        <ion-text class="font-size-Text">Quantity
+                        </ion-text>
+
+                      </div>
+                      <div class="ion-justify-content-between ">
+                        <div class="input-section-form ">
+                          <input type="number" autocomplete="off" class="form-control"
+                            [ngClass]="{ 'is-invalid': submitted && a.get('quantity').errors?.required }"
+                            formControlName="quantity" (blur)="updateTotal(i)" maxlength="50" placeholder="quantity"
+                            name="quantity">
+                        </div>
+                      </div>
+                    </ion-col>
+                  </ion-row>
+                  <ion-row
+                    class="ion-align-items-center ion-justify-content-start margin-X padding-V-row ion-margin-top">
+                    <!-- <ion-col class="ion-no-padding" size-md="3.25" size-sm="10" size-xs="10">
+                                            <div class="label-formInputAddnew">
+                                                <ion-text class="font-size-Text">Customer
+                                                </ion-text>
+                                            </div>
+                                            <div class="ion-justify-content-between ">
+                                                <div class="input-section-form ">
+                                                    <ion-item class="ion-no-padding lang-select " lines="none" slot="start" style="border-radius: 5px;border: 2px solid #2596BE; height: 40px;--ion-background-color: rgb(244 241 241);">
+                                                        <ion-label>Customer
+                                                        </ion-label>
+                                                        <mat-select formControlName="customer_id">
+                                                            <mat-option *ngFor="let item of customerList" [value]="item.id">{{item.firstname}} {{item.middlename}} {{item.lastname}}</mat-option>
+                                                        </mat-select>
+                                                    </ion-item>
+                                                </div>
+                                            </div>
+                                        </ion-col> -->
+                    <ion-col class="ion-no-padding left-margin-form" size-md="3.25" size-sm="10" size-xs="10">
+                      <div class="label-formInputAddnew">
+                        <ion-text class="font-size-Text">Price per unit
+                        </ion-text>
+                      </div>
+
+                      <div class="ion-justify-content-between ">
+                        <div class="input-section-form ">
+                          <input type="number" autocomplete="off" class="form-control"
+                            [ngClass]="{ 'is-invalid': submitted && a.get('pricePer').errors?.required }"
+                            formControlName="pricePer" (blur)="updateTotal(i)" maxlength="50"
+                            placeholder="Price per unit" name="pricePer">
+                        </div>
+                      </div>
+                    </ion-col>
+
+                    <ion-col class="ion-no-padding left-margin-form" size-md="3.25" offset="0.25" size-sm="10"
+                      size-xs="10">
+                      <div class="label-formInputAddnew">
+                        <ion-text class="font-size-Text">Total amount
+                        </ion-text>
+                      </div>
+
+                      <div class="ion-justify-content-between ">
+                        <div class="input-section-form ">
+                          <input type="number" class="form-control" formControlName="amount" maxlength="50"
+                            placeholder="Total amount" name="amount" readonly>
+                        </div>
+                      </div>
+                    </ion-col>
+                  </ion-row>
+                  <ion-row
+                    class="ion-align-items-center ion-justify-content-start margin-X padding-V-row ion-margin-top">
+                    <ion-col class="ion-no-padding left-margin-form" size-md="3.25" size-sm="10" size-xs="10">
+                      <div class="label-formInputAddnew">
+                        <ion-text class="font-size-Text">Date
+                        </ion-text>
+                      </div>
+                      <div class="ion-justify-content-between ">
+                        <div class="input-section-form ">
+                          <np-datepicker title="Select Date" class="form-control"
+                            [dateFormatter]="this.publicService.formatter" mask="0000/00/00" language='ne'
+                            [ngClass]="{ 'is-invalid': submitted && (date === '' || date === null || date === undefined )}"
+                            [(ngModel)]="date" [ngModelOptions]="{standalone: true}" maxlength="50"
+                            placeholder="Date of entry" name="date">
+                          </np-datepicker>
+                          <!-- <input type="text" id="nepali-datepicker" class="form-control"
+                            [ngClass]="{ 'is-invalid': submitted && a.get('date').errors?.required }"
+                            formControlName="date" maxlength="50" placeholder="Date of entry" name="date"> -->
+                        </div>
+                      </div>
+                    </ion-col>
+                  </ion-row>
+
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+        </form>
+      </ion-grid>
+    </div>
+  </ion-grid>
+</ion-content>

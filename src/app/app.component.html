@@ -1,0 +1,70 @@
+<ion-app>
+
+
+  <ion-split-pane contentId="main" when="sm" [when]="publicService.isLoggedIn && publicService.showSideMenu">
+    <!--  the side menu  -->
+    <ion-menu contentId="main" [hidden]="!publicService.isLoggedIn" [swipeEnabled]="!publicService.isLoggedIn"
+      class="ion-menu-custom">
+      <ion-header>
+        <ion-header id='menuHeader'>
+          <ion-toolbar color="primary" style="padding-top: 0 !important;">
+            <!-- <ion-buttons id="label-MenusideButtons" slot="start" class="light-shade-buttons" style="margin-left: 4px;">
+              <ion-button (click)="menuToggler()">
+                <ion-icon id="sideMenuIcon" slot="icon-only" name="menu"></ion-icon>
+              </ion-button>
+            </ion-buttons> -->
+            <ion-title id="sideMenu-title" style="padding-left: 35px; background-color: #2596BE;">Inventory Menu
+            </ion-title>
+          </ion-toolbar>
+        </ion-header>
+      </ion-header>
+      <!-- <ion-menu-toggle auto-hide="false">
+          <ion-list lines="none">
+            <ion-menu-toggle auto-hide="false"> -->
+      <ion-content>
+
+        <ion-list lines="none">
+          <ion-menu-toggle [autoHide]="false">
+            <div *ngFor="let item of menuItems">
+              <ion-item [routerLink]="'/' + item.route" routerLinkActive="active-link">
+                <ion-icon color="primary" [name]="item.iconName" size="small" slot="start"></ion-icon>
+                {{item.menuName}}
+              </ion-item>
+            </div>
+          </ion-menu-toggle>
+        </ion-list>
+      </ion-content>
+      <!-- </ion-menu-toggle>
+          </ion-list>
+        </ion-menu-toggle> -->
+    </ion-menu>
+    <div class="ion-page" id="main">
+      <!-- <ion-header no-border > -->
+      <ion-toolbar style="padding-top: 0;" *ngIf="publicService.isLoggedIn">
+        <ion-buttons slot="start">
+          <ion-menu-toggle>
+            <ion-button>
+              <ion-icon color="primary" slot="icon-only" name="menu"></ion-icon>
+            </ion-button>
+          </ion-menu-toggle>
+        </ion-buttons>
+        <app-main-header></app-main-header>
+      </ion-toolbar>
+
+      <!-- </ion-header> -->
+      <ion-content class="ion-padding">
+        <ion-router-outlet></ion-router-outlet>
+      </ion-content>
+    </div>
+  </ion-split-pane>
+
+  <ion-loading *ngIf="publicService.loadingIndicator === true" class="sc-ion-loading-md-h sc-ion-loading-md-s"
+    style="z-index: 40002;width: 100%;">
+    <div class="custom-loading-spinner loading-wrapper sc-ion-loading-md" role="dialog" style="opacity: 1; ">
+      <div class="loading-spinner sc-ion-loading-md">
+        <ion-spinner class="sc-ion-loading-md spinner-crescent"></ion-spinner>
+      </div>
+      <div class="loading-content sc-ion-loading-md">Loading....</div>
+    </div>
+  </ion-loading>
+</ion-app>
