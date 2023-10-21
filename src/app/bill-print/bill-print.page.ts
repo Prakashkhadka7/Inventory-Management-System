@@ -7,6 +7,7 @@ import { PublicService } from '../services/public.service';
   templateUrl: './bill-print.page.html',
   styleUrls: ['./bill-print.page.scss'],
 })
+
 export class BillPrintPage implements OnInit {
   date: any;
   submitted: boolean = false;
