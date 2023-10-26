@@ -89,21 +89,24 @@
                 <thead>
                   <tr>
                     <th scope="col">S.N</th>
-                    <th scope="col">Name</th>
+                    <th scope="col">Product Name</th>
                     <th scope="col">Quantity</th>
-                    <th scope="col">Date</th>
-                    <th scope="col">Bill</th>
+                    <th scope="col">Rate</th>
                     <th scope="col">Amount</th>
+                    <th scope="col">Date</th>
+                    <th scope="col">Customer</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr *ngFor="let item of summaryList;let i=index">
+
                     <td>{{i+1}}</td>
-                    <td>{{item.name}}</td>
+                    <td>{{item.product_name}}</td>
                     <td>{{item.quantity}}</td>
+                    <td>{{item.rate}}</td>
+                    <td>{{item.total_amount}}</td>
                     <td>{{item.date}}</td>
-                    <td>Bill No: {{item.bill_id}}</td>
-                    <td>{{item.amount}}</td>
+                    <td>{{item.customer}}</td>
                   </tr>
                 </tbody>
               </table>

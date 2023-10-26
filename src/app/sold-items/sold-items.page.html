@@ -41,9 +41,9 @@
       [externalPaging]="false" (activate)="onActivate($event)" (select)="onSelect($event)" (sort)="onSort($event)"
       (page)='setPage($event, (this.publicService.searchText && this.publicService.searchText !== "") ? this.publicService.searchText : "")'
       *ngIf="showPage">
-      <ngx-datatable-column [width]="30" [sortable]="false" [canAutoResize]="false" [draggable]="false"
+      <!-- <ngx-datatable-column [width]="30" [sortable]="false" [canAutoResize]="false" [draggable]="false"
         [resizeable]="false" [headerCheckboxable]="true" [checkboxable]="true" *ngIf="showPage">
-      </ngx-datatable-column>
+      </ngx-datatable-column> -->
       <ngx-datatable-column name="Quantity" prop="quantity" [canAutoResize]="true" [resizeable]="false"
         *ngIf="showPage">
       </ngx-datatable-column>

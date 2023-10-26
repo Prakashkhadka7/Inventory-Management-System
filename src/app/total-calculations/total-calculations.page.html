@@ -51,7 +51,6 @@
                 <div class="input-section-form ">
                   <ng-select [selectOnTab]="true" class="custom" placeholder="Select customer" [items]="customerList"
                     bindLabel="fullname" bindValue="id" [(ngModel)]="selectedCustomerId"
-                    (change)="onCustomerSelect($event)"
                     [ngClass]="{ 'is-invalid': submitted && (this.selectedCustomerId === '' || this.selectedCustomerId === null || this.selectedCustomerId === undefined  )}">
                   </ng-select>
                 </div>
@@ -60,32 +59,31 @@
 
             <ion-col class="ion-no-padding" offset-md="0.25" size-md="3.25" size-sm="10" size-xs="10">
               <div class="label-formInputAddnew">
-                <ion-text class="font-size-Text">Date
+                <ion-text class="font-size-Text">Date from
                 </ion-text>
               </div>
               <div class="ion-justify-content-between">
                 <div class="input-section-form ">
                   <np-datepicker title="Select Date" class="form-control" [dateFormatter]="this.publicService.formatter"
                     mask="0000/00/00" language='ne'
-                    [ngClass]="{ 'is-invalid': submitted && (this.date === '' || this.date === null || this.date === undefined  )}"
-                    [(ngModel)]="date" maxlength="50" placeholder="Select Date" name="date">
+                    [ngClass]="{ 'is-invalid': submitted && (this.dateFrom === '' || this.dateFrom === null || this.dateFrom === undefined  )}"
+                    [(ngModel)]="dateFrom" maxlength="50" placeholder="Select Date" name="date">
                   </np-datepicker>
                 </div>
               </div>
             </ion-col>
             <ion-col class="ion-no-padding left-margin-form" offset="0.25" size-md="3" size-sm="10" size-xs="10">
               <div class="label-formInputAddnew">
-                <ion-text class="font-size-Text">Select Bill No
+                <ion-text class="font-size-Text">Date to
                 </ion-text>
               </div>
               <div class="ion-justify-content-between">
                 <div class="input-section-form ">
-                  <ng-select [selectOnTab]="true"
-                    [disabled]="!customerSelected || (date === null || date === undefined || date === '') "
-                    class="custom" placeholder="Select customer" [items]="billList" bindLabel="id" bindValue="id"
-                    [(ngModel)]="selectedBillId" (change)="onBillSelect($event)"
-                    [ngClass]="{ 'is-invalid': submitted && (this.selectedCustomerId === '' || this.selectedCustomerId === null || this.selectedCustomerId === undefined  )}">
-                  </ng-select>
+                  <np-datepicker title="Select Date" class="form-control" [dateFormatter]="this.publicService.formatter"
+                    mask="0000/00/00" language='ne'
+                    [ngClass]="{ 'is-invalid': submitted && (this.dateTo === '' || this.dateTo === null || this.dateTo === undefined  )}"
+                    [(ngModel)]="dateTo" maxlength="50" placeholder="Select Date" name="date">
+                  </np-datepicker>
                 </div>
               </div>
             </ion-col>
@@ -116,8 +114,8 @@
                 <div class="input-section-form ">
                   <np-datepicker title="Select Date" class="form-control" [dateFormatter]="this.publicService.formatter"
                     mask="0000/00/00" language='ne'
-                    [ngClass]="{ 'is-invalid': submitted && (this.date === '' || this.date === null || this.date === undefined  )}"
-                    [(ngModel)]="date" maxlength="50" placeholder="Select Date" name="date">
+                    [ngClass]="{ 'is-invalid': submitted && (this.dateFrom === '' || this.dateFrom === null || this.dateFrom === undefined  )}"
+                    [(ngModel)]="dateFrom" maxlength="50" placeholder="Select Date" name="date">
                   </np-datepicker>
                 </div>
               </div>
@@ -169,26 +167,61 @@
 
               </div>
               <div class="ion-justify-content-between">
-                <ion-button fill="outline" color="primary" margin-vertical class="bg-blue buttonsWithBorder"
+                <!-- <ion-button fill="outline" color="primary" margin-vertical class="bg-blue buttonsWithBorder"
                   (click)="printSummary('open')">
                   View <span>&nbsp;&nbsp;<ion-icon color="primary" size="small" name="eye-outline"></ion-icon>
                   </span>
-                </ion-button>
+                </ion-button> -->
               </div>
             </ion-col>
-            <ion-col class="ion-no-padding" offset-md="9" size-md="1.5" size-sm="5" size-xs="10">
+            <ion-col class="ion-no-padding" offset-md="8" size-md="1.5" size-sm="5" size-xs="10">
               <div class="label-formInputAddnew">
 
               </div>
               <div class="ion-justify-content-between">
                 <ion-button fill="outline" color="primary" margin-vertical class="bg-blue buttonsWithBorder"
-                  (click)="printSummary('print')">
-                  Print <span>&nbsp;&nbsp;<ion-icon color="primary" size="small" name="print-outline"></ion-icon>
+                  (click)="getSummaryList()">
+                  View Summary <span>&nbsp;&nbsp;<ion-icon color="primary" size="small" name="print-outline"></ion-icon>
                   </span>
                 </ion-button>
               </div>
             </ion-col>
 
+          </ion-row>
+
+
+          <ion-row style="margin-top: 20px;" *ngIf="this.summaryList.length !== 0">
+            <table class="table table-hover">
+              <thead>
+                <tr>
+                  <th scope="col">Customer name</th>
+                  <th scope="col">Date</th>
+                  <th scope="col">Product name</th>
+                  <th scope="col">Quantity</th>
+                  <th scope="col">Rate</th>
+                  <th scope="col">Total amount</th>
+                </tr>
+              </thead>
+              <tbody>
+
+
+                <!-- <tr *ngFor="let item of item">
+                  <td>{{item?.first_name}} {{item?.middle_name}}{{item?.last_name}}</td>
+                  <td>{{item.data.due}}</td>
+                  <td>{{item.totalpay}}</td>
+                </tr> -->
+                <tr *ngFor="let item of summaryList">
+                  <td>{{item.customer}}
+                  </td>
+                  <td>{{item.date}}</td>
+                  <td> {{item.product_name}}</td>
+                  <td> {{item.quantity}}</td>
+                  <td> {{item.rate}}</td>
+                  <td> {{item.total_amount}}</td>
+                  <!-- <td>{{item.totalpay}}</td> -->
+                </tr>
+              </tbody>
+            </table>
           </ion-row>
         </div>
 

@@ -41,12 +41,26 @@
             <ion-col class="ion-no-padding left-margin-form" offset-md="6.25" size-md="3.5" size-sm="10" size-xs="10">
               <div class="label-formInputAddnew">
               </div>
-              <div class="ion-justify-content-between">
-                <ion-button fill="outline" color="primary" margin-vertical class="bg-blue buttonsWithBorder"
+              <div class="ion-justify-content-between" style="display:flex;">
+                <!-- <ion-button fill="outline" color="primary" margin-vertical class="bg-blue buttonsWithBorder"
                   (click)="checkPreviousDue()">
                   Check previous due<span>&nbsp;&nbsp;<ion-icon color="primary" size="small" name="wallet"></ion-icon>
                   </span>
-                </ion-button>
+                </ion-button> -->
+
+                <ion-button fill="outline" color="primary" margin-vertical class="bg-blue buttonsWithBorder"
+                (click)="addDue()">
+                Add Due<span>&nbsp;&nbsp;<ion-icon color="primary" size="small" name="wallet"></ion-icon>
+                </span>
+              </ion-button>
+              <ion-button fill="outline" color="primary" margin-vertical class="bg-blue buttonsWithBorder"
+              >
+              Get Due<span>&nbsp;&nbsp;<ion-icon color="primary" size="small" name="wallet"></ion-icon></span>
+            </ion-button>
+            <ion-button fill="outline" color="primary" margin-vertical class="bg-blue buttonsWithBorder"
+            (click)="payDue()" style="margin-left:2%;">
+            Pay Due<span>&nbsp;&nbsp;<ion-icon color="primary" size="small" name="wallet"></ion-icon></span>
+          </ion-button>
               </div>
             </ion-col>
 
@@ -54,10 +68,7 @@
               <div class="label-formInputAddnew">
               </div>
               <div class="ion-justify-content-between">
-                <ion-button fill="outline" color="primary" margin-vertical class="bg-blue buttonsWithBorder"
-                  (click)="payDue()">
-                  Pay Due<span>&nbsp;&nbsp;<ion-icon color="primary" size="small" name="wallet"></ion-icon></span>
-                </ion-button>
+
               </div>
             </ion-col>
           </ion-row>
@@ -78,33 +89,35 @@
                 </div>
               </div>
             </ion-col>
-            <ion-col class="ion-no-padding left-margin-form" offset="0.25" size-md="3" size-sm="10" size-xs="10">
+            <!-- <ion-col class="ion-no-padding left-margin-form" offset="0.25" size-md="3" size-sm="10" size-xs="10">
               <div class="label-formInputAddnew">
                 <ion-text class="font-size-Text">Bill No
                 </ion-text>
               </div>
               <div class="ion-justify-content-between">
-                <div class="input-section-form ">
+                <div class="input-section-form "> -->
+
                   <!-- <ng-select [selectOnTab]="true" [disabled]="!customerSelected" class="custom"
                     placeholder="Select customer" [items]="billList" bindLabel="id" bindValue="id"
                     [(ngModel)]="selectedBillId" (change)="onBillSelect($event)"
                     [ngClass]="{ 'is-invalid': submitted && (this.selectedCustomerId === '' || this.selectedCustomerId === null || this.selectedCustomerId === undefined  )}">
                   </ng-select> -->
-                  <input type="number" class="form-control" [(ngModel)]="selectedBillId" (change)="onBillSelect($event)"
+                  <!-- <input type="number" class="form-control" [(ngModel)]="selectedBillId" (change)="onBillSelect($event)"
                     maxlength="10" placeholder="Select customer" name="customer"
                     [ngClass]="{ 'is-invalid': submitted && (this.selectedBillId === '' || this.selectedBillId === null || this.selectedBillId === undefined  )}">
                 </div>
               </div>
-            </ion-col>
+            </ion-col> -->
             <ion-col class="ion-no-padding left-margin-form" offset="0.25" size-md="3" size-sm="10" size-xs="10">
               <div class="label-formInputAddnew">
-                <ion-text class="font-size-Text">Total Due Amount
+                <ion-text class="font-size-Text">Due amount
                 </ion-text>
               </div>
               <div class="ion-justify-content-between">
                 <div class="input-section-form ">
-                  <input type="text" readonly class="form-control" [(ngModel)]="dueAmount" maxlength="50"
-                    placeholder="dueAmount" name="dueAmount">
+                  <input type="text"  class="form-control" [(ngModel)]="amount" maxlength="50"
+                    placeholder="amount" name="amount"
+                    >
                 </div>
               </div>
             </ion-col>
@@ -116,8 +129,8 @@
               </div>
               <div class="ion-justify-content-between">
                 <div class="input-section-form ">
-                  <input type="number" class="form-control" [(ngModel)]="paidAmount" maxlength="50"
-                    placeholder="Pay amount" name="paidAmount">
+                  <input type="number" class="form-control" [(ngModel)]="paidAmount" min="0" maxlength="50"
+                    placeholder="Pay amount" name="paidAmount" >
                 </div>
               </div>
             </ion-col>
@@ -134,10 +147,17 @@
                 </tr>
               </thead>
               <tbody>
-                <tr *ngFor="let item of dueDetails">
-                  <td>{{item?.firstname}} {{item?.middlename}}{{item?.lastname}}</td>
-                  <td>{{item.totaldue}}</td>
+
+
+                <!-- <tr *ngFor="let item of dueDetails">
+                  <td>{{item?.first_name}} {{item?.middle_name}}{{item?.last_name}}</td>
+                  <td>{{item.data.due}}</td>
                   <td>{{item.totalpay}}</td>
+                </tr> -->
+                <tr>
+                  <td>{{dueDetails.data.customer.first_name}}  {{dueDetails.data.customer.middle_name}}  {{dueDetails.data.customer.last_name}}</td>
+                  <td> {{dueDetails.data.due}}</td>
+                  <!-- <td>{{item.totalpay}}</td> -->
                 </tr>
               </tbody>
             </table>

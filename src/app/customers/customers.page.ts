@@ -109,7 +109,7 @@ export class CustomersPage implements OnInit {
   onActivate(event) {
     if (event.type == 'click' && event.cellIndex != 0 && event.cellIndex < 5) {
       if (this.preventClick) {
-        this.router.navigate(['/customer/' + event.row.id]);
+        this.router.navigate(['/customers/' + event.row.id]);
       }
     }
     if (event.type == 'checkbox') {
@@ -167,7 +167,7 @@ export class CustomersPage implements OnInit {
         ''
       )
       .then(async (res) => {
-        this.rows = res.body;
+        this.rows = res.body.customers.data;
         this.page.totalElements = res.headers.get('total-count');
         // this.table.messages.emptyMessage = 'label-ItemUnavailable';
         this.table.selected = [];

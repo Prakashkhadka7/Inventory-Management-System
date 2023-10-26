@@ -1,4 +1,4 @@
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
@@ -26,7 +26,7 @@ export class MainService {
   getPDF(customerId, date): Observable<any> {
     this.publicService.loadingPresent();
     return this.http
-      .get(`${environment.apiUrl}/print?date=${date}&customer=${customerId}`, {
+      .get(`${environment.apiUrl}/print?date=${date}&customer_id=${customerId}`, {
         responseType: 'text',
       })
       .pipe(
@@ -79,7 +79,7 @@ export class MainService {
 
   deleteItem(ids) {
     return this.http
-      .delete(`${environment.apiUrl}/product/delete` + ids)
+      .delete(`${environment.apiUrl}/product/delete/` + ids)
       .toPromise();
   }
 
@@ -104,7 +104,7 @@ export class MainService {
     };
     return this.http
       .get(
-        `${environment.apiUrl}/itemsells/search?` +
+        `${environment.apiUrl}/orders?` +
           'searchtext=' +
           searchText +
           '&orderdirs=' +
@@ -130,13 +130,13 @@ export class MainService {
       }),
     };
     return this.http
-      .post(`${environment.apiUrl}/itemsell`, data, httpOptions)
+      .post(`${environment.apiUrl}/order/create`, data, httpOptions)
       .toPromise();
   }
 
   deleteSoldItem(ids) {
     return this.http
-      .delete(`${environment.apiUrl}/itemsell/` + ids)
+      .delete(`${environment.apiUrl}/order/delete/` + ids)
       .toPromise();
   }
 
@@ -151,7 +151,7 @@ export class MainService {
   ): Promise<any> {
     return this.http
       .get(
-        `${environment.apiUrl}/customers/search?` +
+        `${environment.apiUrl}/customers?` +
           'searchtext=' +
           searchText +
           '&orderdirs=' +
@@ -169,15 +169,29 @@ export class MainService {
       .toPromise();
   }
 
+
   getCustomerDetails(customerId): Promise<any> {
     return this.http
       .get(`${environment.apiUrl}/customer/` + customerId)
       .toPromise();
   }
 
+  getSummaryByCustomer(customerId: string, dateFrom: string, dateTo: string): Promise<any> {
+    // Create an HttpParams object to send the data as query parameters
+    const params = new HttpParams()
+      .set('customer_id', customerId)
+      .set('from', dateFrom)
+      .set('to', dateTo);
+
+    // Make the GET request with the parameters
+    return this.http
+      .get(`${environment.apiUrl}/summary`, { params })
+      .toPromise();
+  }
+
   deleteCustomer(ids) {
     return this.http
-      .delete(`${environment.apiUrl}/customer/` + ids)
+      .delete(`${environment.apiUrl}/customer/delete/` + ids)
       .toPromise();
   }
   // getCustomersList(): Promise<any> {
@@ -211,15 +225,20 @@ export class MainService {
     return this.http.get(`${environment.apiUrl}/duebook` + billId).toPromise();
   }
 
-  payDue(data, billId) {
+  payDue(data, customer) {
     return this.http
-      .post(`${environment.apiUrl}/duebook/${billId}`, data)
+      .post(`${environment.apiUrl}/due/pay`, data)
+      .toPromise();
+  }
+  addDue(data, customer) {
+    return this.http
+      .post(`${environment.apiUrl}/due/add`, data)
       .toPromise();
   }
 
-  getDuelistByCustomer(id): Promise<any> {
+  getDuelistByCustomer(customerId): Promise<any> {
     return this.http
-      .get(`${environment.apiUrl}/customerwiseduelist/` + id)
+      .get(`${environment.apiUrl}/due/customer/${customerId}`)
       .toPromise();
   }
 
@@ -245,7 +264,7 @@ export class MainService {
   getSummaryDetailsFromTo(dateFrom, dateTo): Promise<any> {
     return this.http
       .get(
-        `${environment.apiUrl}/summary/search?` +
+        `${environment.apiUrl}/summary?` +
           'from=' +
           dateFrom +
           '&to=' +
@@ -270,7 +289,7 @@ export class MainService {
   getProfitLossDetailsFromTo(dateFrom, dateTo): Promise<any> {
     return this.http
       .get(
-        `${environment.apiUrl}/profitloss/search?` +
+        `${environment.apiUrl}/accounting?` +
           'from=' +
           dateFrom +
           '&to=' +

@@ -12,7 +12,8 @@ import { PublicService } from '../services/public.service';
 })
 export class TotalCalculationsPage implements OnInit {
   selectedCode: any;
-  date: any;
+  dateFrom: any;
+  dateTo: any;
   submitted: boolean = false;
   itemList: any;
   codeList: any;
@@ -25,6 +26,7 @@ export class TotalCalculationsPage implements OnInit {
   selectedCustomerId: any;
   selectedBillId: any;
   showPage: boolean;
+  summaryList: any[] = [];
   constructor(
     public publicService: PublicService,
     private mainService: MainService
@@ -63,7 +65,7 @@ export class TotalCalculationsPage implements OnInit {
   }
 
   ionViewDidLeave() {
-    this.date = '';
+    this.dateFrom = '';
     this.selectedCode = '';
     this.customerSelected = null;
     this.selectedBillId = '';
@@ -72,9 +74,9 @@ export class TotalCalculationsPage implements OnInit {
   async calculateTotal() {
     this.submitted = true;
     if (
-      this.date == '' ||
-      this.date == null ||
-      this.date == undefined ||
+      this.dateFrom == '' ||
+      this.dateFrom == null ||
+      this.dateFrom == undefined ||
       this.selectedCode == '' ||
       this.selectedCode == null ||
       this.selectedCode == undefined
@@ -83,7 +85,7 @@ export class TotalCalculationsPage implements OnInit {
       return;
     }
     // let tempDate;
-    // var formattedDate = new Date(`${this.date}`);
+    // var formattedDate = new Date(`${this.dateFrom}`);
     // tempDate =
     //   formattedDate.getFullYear() +
     //   '/' +
@@ -100,7 +102,7 @@ export class TotalCalculationsPage implements OnInit {
       try {
         let res = await this.mainService.getTotalofeachOrder(
           this.selectedCode,
-          this.publicService.dateConverter(this.date)
+          this.publicService.dateConverter(this.dateFrom)
         );
         // if (res) {
         this.totalPrice = res;
@@ -121,13 +123,27 @@ export class TotalCalculationsPage implements OnInit {
       let res = await this.mainService.getCustomersList(
         '',
         'asc',
-        'firstname',
+        'first_name',
         0,
         1,
         ''
       );
       if (res) {
-        this.customerList = res.body;
+        this.customerList = res?.body?.customers?.data;
+      }
+      this.publicService.dismiss();
+    } catch (error) {
+      this.publicService.dismiss();
+    }
+  }
+
+  async getSummaryList(){
+    this.publicService.loadingPresent();
+    try {
+      let customer_id = this.selectedCustomerId;
+      let res = await this.mainService.getSummaryByCustomer(customer_id,this.publicService.dateConverter(this.dateFrom),this.publicService.dateConverter(this.dateTo));
+      if (res) {
+        this.summaryList = res?.summary[0]?.items;
       }
       this.publicService.dismiss();
     } catch (error) {
@@ -281,7 +297,7 @@ export class TotalCalculationsPage implements OnInit {
     try {
       let res = await this.mainService.getSummaryByBillAndDate(
         this.selectedBillId,
-        this.date
+        this.dateFrom
       );
       if (res) {
         this.summaryData = JSON.parse(JSON.stringify(res));

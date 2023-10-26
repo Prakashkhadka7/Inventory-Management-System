@@ -77,15 +77,13 @@
                     <th scope="col">Buy amount </th>
                     <th scope="col">Sell Amount</th>
                     <th scope="col">Profit/Loss</th>
-                    <th scope="col">Remaining Qt. in stock</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td>{{this.summaryList?.buyamount}}</td>
-                    <td>{{this.summaryList?.sellamount}}</td>
+                    <td>{{this.summaryList?.buy_amount}}</td>
+                    <td>{{this.summaryList?.sold_amount}}</td>
                     <td>{{this.summaryList?.loss?this.summaryList.loss : this.summaryList.profit}}</td>
-                    <td>{{this.summaryList.remainingItemInStock}}</td>
                   </tr>
                 </tbody>
               </table>

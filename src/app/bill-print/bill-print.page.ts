@@ -42,13 +42,13 @@ export class BillPrintPage implements OnInit {
       let res = await this.mainService.getCustomersList(
         '',
         'asc',
-        'firstname',
+        'id',
         0,
         1,
         ''
       );
       if (res) {
-        this.customerList = res.body;
+        this.customerList = res.body.customers.data;
       }
       this.publicService.dismiss();
     } catch (error) {

@@ -48,7 +48,7 @@ export class ProfitLossPage implements OnInit {
         tempdateTo
       );
       if (res) {
-        this.summaryList = res.body;
+        this.summaryList = res.body.accounting;
         console.log(this);
         if (res.body.length === 0) {
           this.isresponseEmpty = true;

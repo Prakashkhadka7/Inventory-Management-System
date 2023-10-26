@@ -89,7 +89,7 @@ export class SoldItemPage implements OnInit {
       );
       if (res) {
         // this.codeList = JSON.parse(JSON.stringify(res.body));
-        this.codeList = res.body;
+        this.codeList = res.body.products.data;
       }
       this.publicService.dismiss();
     } catch (error) {
@@ -103,14 +103,14 @@ export class SoldItemPage implements OnInit {
       let res = await this.mainService.getCustomersList(
         '',
         'asc',
-        'firstname',
+        'id',
         0,
         1,
         ''
       );
 
       if (res) {
-        this.customerList = res.body;
+        this.customerList = res.body.customers.data;
       }
       this.publicService.dismiss();
     } catch (error) {
@@ -217,7 +217,7 @@ export class SoldItemPage implements OnInit {
     //   return;
     // }
     // this.addItemsForm.value.data.total = 'j';
-    this.tempData = this.addItemsForm.value;
+    this.tempData = this.addItemsForm.value.data;
     this.tempData['total'] = total;
     try {
       await this.mainService.addSoldItem(JSON.stringify(this.tempData));

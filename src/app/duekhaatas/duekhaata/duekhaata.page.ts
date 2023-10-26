@@ -12,16 +12,18 @@ import { PublicService } from '../../services/public.service';
 export class DuekhaataPage implements OnInit {
   itemsSelected: any;
   customerList: any;
+  enable:boolean=false;
   submitted: boolean = false;
   selectedCustomerId: any;
   showPage: boolean = false;
   customerSelected: boolean = false;
   billList: any;
   paidAmount: any;
+  amount:any;
   selectedBillById: any;
   dueAmount: any;
   selectedBillId: any;
-  dueDetails: any[] = [];
+  dueDetails: any;
   constructor(
     public publicService: PublicService,
     private mainService: MainService,
@@ -72,10 +74,14 @@ export class DuekhaataPage implements OnInit {
   async getDuelistByCustomer(id) {
     this.publicService.loadingPresent();
     try {
-      let res = await this.mainService.getDuelistByCustomer(id);
+
+        let customer_id=this.selectedCustomerId;
+
+      let res = await this.mainService.getDuelistByCustomer(customer_id);
       if (res) {
         // this.billList = JSON.parse(JSON.stringify(res));
         this.dueDetails = res;
+        console.log(res.data.due);
         // this.dueAmount = this.dueDetails[this.dueDetails.length - 1].due;
       }
       this.publicService.dismiss();
@@ -95,13 +101,13 @@ export class DuekhaataPage implements OnInit {
       let res = await this.mainService.getCustomersList(
         '',
         'asc',
-        'firstname',
+        'id',
         0,
         1,
         ''
       );
       if (res) {
-        this.customerList = res.body;
+        this.customerList =  res.body.customers.data;
       }
       this.publicService.dismiss();
     } catch (error) {
@@ -116,7 +122,7 @@ export class DuekhaataPage implements OnInit {
     let testDate = date1.format('YYYY/MM/DD'); // 'Monday, 24 Aswin 2051'
     let data = {
       customer_id: this.selectedCustomerId,
-      pay: this.paidAmount,
+      amount: this.paidAmount,
       date: testDate,
     };
     this.publicService.loadingPresent();
@@ -128,6 +134,25 @@ export class DuekhaataPage implements OnInit {
       this.publicService.dismiss();
     }
   }
+
+  async addDue() {
+    // let date1 = new NepaliDate();
+    // let testDate = date1.format('YYYY/MM/DD'); // 'Monday, 24 Aswin 2051'
+    let data = {
+      customer_id: this.selectedCustomerId,
+      amount: this.amount,
+    };
+    this.publicService.loadingPresent();
+
+    try {
+      let res = await this.mainService.addDue(data, this.selectedCustomerId);
+      this.publicService.presentToast(res['Message']);
+      this.publicService.dismiss();
+    } catch (error) {
+      this.publicService.dismiss();
+    }
+  }
+
 
   returnBack() {
     this.router.navigate(['/duekhaatas'], { replaceUrl: true });
