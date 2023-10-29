@@ -54,7 +54,7 @@
                 </span>
               </ion-button>
               <ion-button fill="outline" color="primary" margin-vertical class="bg-blue buttonsWithBorder"
-              >
+              (click)="getDuelistByCustomer()">
               Get Due<span>&nbsp;&nbsp;<ion-icon color="primary" size="small" name="wallet"></ion-icon></span>
             </ion-button>
             <ion-button fill="outline" color="primary" margin-vertical class="bg-blue buttonsWithBorder"
@@ -130,14 +130,14 @@
               <div class="ion-justify-content-between">
                 <div class="input-section-form ">
                   <input type="number" class="form-control" [(ngModel)]="paidAmount" min="0" maxlength="50"
-                    placeholder="Pay amount" name="paidAmount" >
+                    placeholder="Pay amount" name="paidAmount">
                 </div>
               </div>
             </ion-col>
 
           </ion-row>
 
-          <ion-row style="margin-top: 20px;" *ngIf="this.dueDetails.length !== 0">
+          <ion-row style="margin-top: 20px;" *ngIf="this.dueDetails">
             <table class="table table-hover">
               <thead>
                 <tr>

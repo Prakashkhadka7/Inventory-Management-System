@@ -39,7 +39,7 @@ export class DuekhaataPage implements OnInit {
   addCustomer() {}
 
   onCustomerSelect(event) {
-    this.getDuelistByCustomer(event.id);
+    this.getDuelistByCustomer();
     this.customerSelected = true;
   }
 
@@ -71,11 +71,11 @@ export class DuekhaataPage implements OnInit {
     }
   }
 
-  async getDuelistByCustomer(id) {
+  async getDuelistByCustomer() {
     this.publicService.loadingPresent();
     try {
 
-        let customer_id=this.selectedCustomerId;
+        let customer_id = this.selectedCustomerId;
 
       let res = await this.mainService.getDuelistByCustomer(customer_id);
       if (res) {
