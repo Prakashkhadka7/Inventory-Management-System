@@ -49,7 +49,7 @@ export class SummaryPage implements OnInit {
         tempdateTo
       );
       if (res) {
-        this.summaryList = res.body.summary[0].items;
+        this.summaryList = res.body.summary;
         if (res.summaryList.length === 0) {
           this.isresponseEmpty = true;
         }
