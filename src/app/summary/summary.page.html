@@ -98,16 +98,18 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr *ngFor="let item of summaryList;let i=index">
-
-                    <td>{{i+1}}</td>
-                    <td>{{item.product_name}}</td>
-                    <td>{{item.quantity}}</td>
-                    <td>{{item.rate}}</td>
-                    <td>{{item.total_amount}}</td>
-                    <td>{{item.date}}</td>
-                    <td>{{item.customer}}</td>
+                  <tr *ngFor="let summary of summaryList; let i = index">
+                    <td>{{i + 1}}</td>
+                    <ng-container *ngFor="let item of summary.items">
+                      <td>{{item.product_name}}</td>
+                      <td>{{item.quantity}}</td>
+                      <td>{{item.rate}}</td>
+                      <td>{{item.total_amount}}</td>
+                      <td>{{item.date}}</td>
+                      <td>{{item.customer}}</td>
+                    </ng-container> <!-- Remove this extra </td> tag -->
                   </tr>
+                  
                 </tbody>
               </table>
             </ion-row>
