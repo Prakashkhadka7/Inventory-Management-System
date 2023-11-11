@@ -115,7 +115,7 @@
                             formControlName="code" maxlength="50" (change)="onCodeSelect($event,i)" placeholder="code"
                             name="code">
                             <ng-template ng-option-tmp let-item="item" let-search="searchTerm">
-                              <div><span>{{item.name}}</span></div>
+                              <div><span>{{item.code}}</span></div>
                             </ng-template>
                           </ng-select>
                           <!-- <input type="text" class="form-control" [ngClass]="{ 'is-invalid': submitted && a.get('code').errors?.required }" formControlName="code" maxlength="50" placeholder="code" name="code"> -->
