@@ -116,6 +116,16 @@ export class TotalCalculationsPage implements OnInit {
       }
     }
   }
+  totalPay: number = 0;
+
+  // Function to calculate totalPay
+  calculateTotalPay() {
+    this.totalPay = 0;
+
+    for (let item of this.summaryList) {
+      this.totalPay += item.total_amount;
+    }
+  }
 
   async getCustomerList() {
     this.publicService.loadingPresent();

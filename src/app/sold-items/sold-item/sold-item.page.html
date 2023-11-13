@@ -137,23 +137,28 @@
                       </div>
                     </ion-col>
 
-                    <ion-col class="ion-no-padding left-margin-form" size-md="3.25" offset="0.25" size-sm="10"
-                      size-xs="10">
-
+                    <ion-col  class="ion-no-padding left-margin-form" size-md="3.25" offset="0.25" size-sm="10"
+                    size-xs="10">
                       <div class="label-formInputAddnew">
-                        <ion-text class="font-size-Text">Quantity
+                        <ion-text class="font-size-Text">Date
                         </ion-text>
-
                       </div>
                       <div class="ion-justify-content-between ">
                         <div class="input-section-form ">
-                          <input type="number" autocomplete="off" class="form-control"
-                            [ngClass]="{ 'is-invalid': submitted && a.get('quantity').errors?.required }"
-                            formControlName="quantity" (blur)="updateTotal(i)" maxlength="50" placeholder="quantity"
-                            name="quantity">
+                          <np-datepicker title="Select Date" class="form-control"
+                            [dateFormatter]="this.publicService.formatter" mask="0000/00/00" language='ne'
+                            [ngClass]="{ 'is-invalid': submitted && (date === '' || date === null || date === undefined )}"
+                            [(ngModel)]="date" [ngModelOptions]="{standalone: true}" maxlength="50"
+                            placeholder="Date of entry" name="date">
+                          </np-datepicker>
+                          <!-- <input type="text" id="nepali-datepicker" class="form-control"
+                            [ngClass]="{ 'is-invalid': submitted && a.get('date').errors?.required }"
+                            formControlName="date" maxlength="50" placeholder="Date of entry" name="date"> -->
                         </div>
                       </div>
                     </ion-col>
+
+                   
                   </ion-row>
                   <ion-row
                     class="ion-align-items-center ion-justify-content-start margin-X padding-V-row ion-margin-top">
@@ -189,52 +194,56 @@
                         </div>
                       </div>
                     </ion-col>
-
                     <ion-col class="ion-no-padding left-margin-form" size-md="3.25" offset="0.25" size-sm="10"
-                      size-xs="10">
-                      <div class="label-formInputAddnew">
-                        <ion-text class="font-size-Text">Total amount
-                        </ion-text>
-                      </div>
+                    size-xs="10">
 
-                      <div class="ion-justify-content-between ">
-                        <div class="input-section-form ">
-                          <input type="number" class="form-control" formControlName="amount" maxlength="50"
-                            placeholder="Total amount" name="amount" readonly>
-                        </div>
+                    <div class="label-formInputAddnew">
+                      <ion-text class="font-size-Text">Quantity
+                      </ion-text>
+
+                    </div>
+                    <div class="ion-justify-content-between ">
+                      <div class="input-section-form ">
+                        <input type="number" autocomplete="off" class="form-control"
+                          [ngClass]="{ 'is-invalid': submitted && a.get('quantity').errors?.required }"
+                          formControlName="quantity" (blur)="updateTotal(i)" maxlength="50" placeholder="quantity"
+                          name="quantity">
                       </div>
-                    </ion-col>
+                    </div>
+                  </ion-col>
+                   
                   </ion-row>
                   <ion-row
                     class="ion-align-items-center ion-justify-content-start margin-X padding-V-row ion-margin-top">
-                    <ion-col class="ion-no-padding left-margin-form" size-md="3.25" size-sm="10" size-xs="10">
-                      <div class="label-formInputAddnew">
-                        <ion-text class="font-size-Text">Date
-                        </ion-text>
+                    <ion-col class="ion-no-padding left-margin-form" size-md="3.25" offset="0.25" size-sm="10"
+                    size-xs="10">
+                    <div class="label-formInputAddnew">
+                      <ion-text class="font-size-Text">Total amount
+                      </ion-text>
+                    </div>
+
+                    <div class="ion-justify-content-between ">
+                      <div class="input-section-form ">
+                        <input type="number" class="form-control" formControlName="amount" maxlength="50"
+                          placeholder="Total amount" name="amount" readonly>
                       </div>
-                      <div class="ion-justify-content-between ">
-                        <div class="input-section-form ">
-                          <np-datepicker title="Select Date" class="form-control"
-                            [dateFormatter]="this.publicService.formatter" mask="0000/00/00" language='ne'
-                            [ngClass]="{ 'is-invalid': submitted && (date === '' || date === null || date === undefined )}"
-                            [(ngModel)]="date" [ngModelOptions]="{standalone: true}" maxlength="50"
-                            placeholder="Date of entry" name="date">
-                          </np-datepicker>
-                          <!-- <input type="text" id="nepali-datepicker" class="form-control"
-                            [ngClass]="{ 'is-invalid': submitted && a.get('date').errors?.required }"
-                            formControlName="date" maxlength="50" placeholder="Date of entry" name="date"> -->
-                        </div>
-                      </div>
-                    </ion-col>
+                    </div>
+                  </ion-col>
                   </ion-row>
 
                 </div>
               </div>
+              <ion-button fill="outline" color="primary" margin-vertical class="bg-blue buttonsWithBorder"
+              (click)="onSubmit()">
+              Save<span>&nbsp;&nbsp;<ion-icon color="primary" size="small" name="save"></ion-icon></span>
+            </ion-button>
             </div>
           </fieldset>
 
         </form>
+        
       </ion-grid>
+      
     </div>
   </ion-grid>
 </ion-content>
