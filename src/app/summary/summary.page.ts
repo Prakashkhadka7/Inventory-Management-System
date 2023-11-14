@@ -64,6 +64,18 @@ export class SummaryPage implements OnInit {
     // console.log(event);
   }
 
+  calculateTotal(): number {
+    let totalSum = 0;
+  
+    for (const keyValue of Object.values(this.summaryList)) {
+      if (keyValue.total) {
+        totalSum += parseFloat(keyValue.total.toString());
+      }
+    }
+  
+    return totalSum;
+  }
+  
   async orderSummary() {
     let tempdateFrom = this.publicService.dateConverter(this.dateFrom);
     let tempdateTo = this.publicService.dateConverter(this.dateTo);

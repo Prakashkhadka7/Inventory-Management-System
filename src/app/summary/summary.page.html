@@ -70,7 +70,7 @@
                 </ion-button>
               </div>
             </ion-col>
-            <ion-col class="ion-no-padding" size-md="3">
+            <!-- <ion-col class="ion-no-padding" size-md="3">
               <div class="ion-justify-content-center calculate-summary">
                 <ion-button fill="outline" color="primary" margin-vertical class="bg-blue buttonsWithBorder"
                   (click)="orderSummary()">
@@ -79,7 +79,7 @@
                   </span>
                 </ion-button>
               </div>
-            </ion-col>
+            </ion-col> -->
           </ion-row>
           <ion-grid style="max-height:400px;overflow:scroll" *ngIf="this.summaryList.length !== 0">
             <ion-row style="margin-top: 20px;">
@@ -91,27 +91,21 @@
                     <th scope="col">S.N</th>
                     <th scope="col">Product Name</th>
                     <th scope="col">Quantity</th>
-                    <th scope="col">Rate</th>
                     <th scope="col">Amount</th>
-                    <th scope="col">Date</th>
-                    <th scope="col">Customer</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr *ngFor="let summary of summaryList; let i = index">
+                  <tr *ngFor="let summary of summaryList | keyvalue; let i = index">
                     <td>{{i + 1}}</td>
-                    <ng-container *ngFor="let item of summary.items">
-                      <td>{{item.product_name}}</td>
-                      <td>{{item.quantity}}</td>
-                      <td>{{item.rate}}</td>
-                      <td>{{item.total_amount}}</td>
-                      <td>{{item.date}}</td>
-                      <td>{{item.customer}}</td>
-                    </ng-container> <!-- Remove this extra </td> tag -->
+                    <td>{{summary.value.product_name}}</td>
+                    <td>{{summary.value.quantity}}</td>
+                    <td>{{summary.value.total}}</td>
+                    <!-- Add other properties as needed -->
                   </tr>
                   
                 </tbody>
               </table>
+              <h3>Total:{{ calculateTotal() }}</h3>
             </ion-row>
           </ion-grid>
           <ion-grid style="max-height:400px;overflow:scroll" *ngIf="this.orderSummaryList.length !== 0">
