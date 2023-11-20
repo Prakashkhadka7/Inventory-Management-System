@@ -119,14 +119,14 @@ export class TotalCalculationsPage implements OnInit {
   totalPay: number = 0;
 
   // Function to calculate totalPay
-  calculateTotalPay() {
-    this.totalPay = 0;
-
-    for (let item of this.summaryList) {
-      this.totalPay += item.total_amount;
-    }
+  calculateTotalPay(): number {
+    // Implement your logic to calculate total pay here
+    // For example, if each item has a 'total_amount' property, you can sum them up
+    return this.summaryList.reduce((total, summary) =>
+      total + summary.items.reduce((sum, item) => sum + item.total_amount, 0), 0);
   }
 
+  
   async getCustomerList() {
     this.publicService.loadingPresent();
     try {
@@ -153,7 +153,7 @@ export class TotalCalculationsPage implements OnInit {
       let customer_id = this.selectedCustomerId;
       let res = await this.mainService.getSummaryByCustomer(customer_id,this.publicService.dateConverter(this.dateFrom),this.publicService.dateConverter(this.dateTo));
       if (res) {
-        this.summaryList = res?.summary[0]?.items;
+        this.summaryList = res.summary;
       }
       this.publicService.dismiss();
     } catch (error) {

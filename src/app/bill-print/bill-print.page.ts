@@ -86,20 +86,23 @@ export class BillPrintPage implements OnInit {
     //     ? formattedDate.getDate()
     //     : '0' + formattedDate.getDate());
     this.mainService
-      .getPDF(
-        this.selectedCustomerId,
-        this.publicService.dateConverter(this.date)
-      )
-      .subscribe((data) => {
-        if (data) {
-          const linkSource = 'data:application/octet-stream;base64,' + data;
-          const downloadLink = document.createElement('a');
-          const fileName = this.selectedCustomerName + 'bill.pdf';
-
-          downloadLink.href = linkSource;
-          downloadLink.download = fileName;
-          downloadLink.click();
+    .getPDF(
+      this.selectedCustomerId,
+      this.publicService.dateConverter(this.date)
+    )
+    .subscribe((data) => {
+      if (data) {
+        const pdfContent = 'data:application/pdf;base64,' + data;
+  
+        // Open a new window or tab with the PDF content
+        const newWindow = window.open();
+        if (newWindow) {
+          newWindow.document.write('<iframe width="100%" height="100%" src="' + pdfContent + '"></iframe>');
+        } else {
+          console.error('Failed to open a new window or tab.');
         }
-      });
+      }
+    });
+  
   }
 }
