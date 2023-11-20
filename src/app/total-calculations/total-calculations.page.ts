@@ -126,6 +126,7 @@ export class TotalCalculationsPage implements OnInit {
       total + summary.items.reduce((sum, item) => sum + item.total_amount, 0), 0);
   }
 
+  
   async getCustomerList() {
     this.publicService.loadingPresent();
     try {
