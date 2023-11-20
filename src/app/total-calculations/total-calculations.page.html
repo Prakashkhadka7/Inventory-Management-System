@@ -188,9 +188,7 @@
             </ion-col>
 
           </ion-row>
-
-
-          <ion-row style="margin-top: 20px;" *ngIf="this.summaryList.length !== 0">
+          <ion-row style="margin-top: 20px;">
             <table class="table table-hover">
               <thead>
                 <tr>
@@ -201,25 +199,22 @@
                 </tr>
               </thead>
               <tbody>
-
-
-                <!-- <tr *ngFor="let item of item">
-                  <td>{{item?.first_name}} {{item?.middle_name}}{{item?.last_name}}</td>
-                  <td>{{item.data.due}}</td>
-                  <td>{{item.totalpay}}</td>
-                </tr> -->
-                <tr *ngFor="let item of summaryList">
-                  <td> {{item.product_name}}</td>
-                  <td> {{item.quantity}}</td>
-                  <td> {{item.rate}}</td>
-                  <td> {{item.total_amount}}</td>
-                  <!-- <td>{{item.totalpay}}</td> -->
-                </tr>
+                <ng-container *ngFor="let summary of summaryList">
+                  <!-- Use another ngFor to iterate over the 'items' array within each 'summary' -->
+                  <tr *ngFor="let item of summary.items">
+                    <td>{{ item.product_name }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>{{ item.rate }}</td>
+                    <td>{{ item.total_amount }}</td>
+                  </tr>
+                </ng-container>
               </tbody>
             </table>
-            {{calculateTotalPay()}}
-            <div><h3>Total: {{totalPay}}</h3></div>
+            <div>
+              <h3>Total: {{ calculateTotalPay() }}</h3>
+            </div>
           </ion-row>
+          
         </div>
 
       </fieldset>
