@@ -73,7 +73,7 @@ export class MainService {
 
   getStockitemDetails(stockId): Promise<any> {
     return this.http
-      .get(`${environment.apiUrl}/product/show` + stockId)
+      .get(`${environment.apiUrl}/product/show/` + stockId)
       .toPromise();
   }
 
@@ -85,6 +85,10 @@ export class MainService {
 
   addNewItem(data) {
     return this.http.post(`${environment.apiUrl}/product`, data).toPromise();
+  }
+  editItem(id,data){
+    console.log('ok');
+    return this.http.post(`${environment.apiUrl}/product/edit/${id}`, data).toPromise();
   }
 
   // sold items

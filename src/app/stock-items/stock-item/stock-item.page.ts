@@ -177,7 +177,13 @@ export class StockItemPage implements OnInit {
     }
     try {
       this.publicService.loadingPresent();
+      if(this.itemId=="0"){
       this.mainService.addNewItem(this.addItemsForm.value.itemsArray);
+      }
+      else{
+        this.mainService.editItem('1', this.addItemsForm.value.itemsArray[0]);
+
+      }
       this.publicService.presentToast('Items added successfully.');
       this.publicService.dismiss();
       this.returnBack();
@@ -206,24 +212,39 @@ export class StockItemPage implements OnInit {
     this.publicService.loadingPresent();
     try {
       let res = await this.mainService.getStockitemDetails(id);
-      if (res) {
-        this.stockDetails = res;
+      if (res && res.status && res.product) {
+        const productDetails = res.product;
+  
+        // Assuming there is only one item in the itemsArray
+        const itemFormGroup = this.createItem(); // Create a new form group
+        itemFormGroup.patchValue({
+          code: productDetails.code,
+          name: productDetails.name,
+          quantity: productDetails.quantity,
+          pricePer: productDetails.rate,
+          totalAmount: productDetails.total_amount,
+          remarks: productDetails.remarks,
+          // dateOfEntry: this.publicService.reversedDateConverter(productDetails.date),
+        });
+  
+        // Replace the existing item in the itemsArray with the patched item
+        const itemsArray = this.addItemsForm.get('itemsArray') as FormArray;
+        itemsArray.setControl(0, itemFormGroup); // Use setControl to replace the item
+  
+        this.publicService.dismiss();
+      } else {
+        // Handle error or show a message that the product details couldn't be fetched
+        this.publicService.presentToast('Error fetching product details');
+        this.publicService.dismiss();
       }
-      this.addItemsForm.get('itemsArray')['controls'][0].patchValue({
-        code: this.stockDetails.code,
-        name: this.stockDetails.name,
-        quantity: this.stockDetails.quantity,
-        pricePer: this.stockDetails.pricePer,
-        totalAmount: this.stockDetails.totalAmount,
-        remarks: this.stockDetails.remarks,
-        // dateOfEntry: this.stockDetails.dateOfEntry,
-      });
-      this.dateOfEntry = this.publicService.reversedDateConverter(
-        this.stockDetails.dateOfEntry
-      );
-      this.publicService.dismiss();
     } catch (error) {
+      // Handle error
+      this.publicService.presentToast('Error fetching product details');
       this.publicService.dismiss();
     }
   }
+  
+  
+  
+  
 }
