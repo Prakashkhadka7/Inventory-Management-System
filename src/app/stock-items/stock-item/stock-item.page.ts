@@ -181,7 +181,7 @@ export class StockItemPage implements OnInit {
       this.mainService.addNewItem(this.addItemsForm.value.itemsArray);
       }
       else{
-        this.mainService.editItem('1', this.addItemsForm.value.itemsArray[0]);
+        this.mainService.editItem(this.itemId, this.addItemsForm.value.itemsArray[0]);
 
       }
       this.publicService.presentToast('Items added successfully.');
