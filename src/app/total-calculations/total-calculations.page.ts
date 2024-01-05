@@ -118,13 +118,21 @@ export class TotalCalculationsPage implements OnInit {
   }
   totalPay: number = 0;
 
-  // Function to calculate totalPay
   calculateTotalPay(): number {
-    // Implement your logic to calculate total pay here
-    // For example, if each item has a 'total_amount' property, you can sum them up
-    return this.summaryList.reduce((total, summary) =>
-      total + summary.items.reduce((sum, item) => sum + item.total_amount, 0), 0);
+    if (!this.summaryList || !Array.isArray(this.summaryList)) {
+      console.error('Invalid summaryList');
+      return 0;
+    }
+  
+    const totalPay: number = this.summaryList.reduce((total, summary) =>
+      total + (summary.items ? summary.items.reduce((sum, item) =>
+        sum + (item.total_amount ? parseFloat(item.total_amount) : 0), 0) : 0), 0);
+  
+    return parseFloat(totalPay.toFixed(2)); // Adjust the number of decimal places as needed
   }
+  
+  
+  
 
   
   async getCustomerList() {
