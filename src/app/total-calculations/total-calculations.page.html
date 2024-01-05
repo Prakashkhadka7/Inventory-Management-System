@@ -200,7 +200,6 @@
               </thead>
               <tbody>
                 <ng-container *ngFor="let summary of summaryList">
-                  <!-- Use another ngFor to iterate over the 'items' array within each 'summary' -->
                   <tr *ngFor="let item of summary.items">
                     <td>{{ item.product_name }}</td>
                     <td>{{ item.quantity }}</td>
