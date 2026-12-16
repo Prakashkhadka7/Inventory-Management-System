@@ -40,10 +40,8 @@ export class LoginPage implements OnInit {
 
   onSubmit() {
     this.submitted = true;
-    if (
-      this.loginForm.get('email').value == '' ||
-      this.loginForm.get('email').value == ''
-    ) {
+    // Both fields are required in the form definition, so trust its validity.
+    if (this.loginForm.invalid) {
       return;
     }
     this.publicService.loadingPresent();

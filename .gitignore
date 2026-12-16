@@ -30,3 +30,7 @@ npm-debug.log*
 /plugins
 /www
 /build
+
+# Test reports
+/playwright-report
+/test-results
