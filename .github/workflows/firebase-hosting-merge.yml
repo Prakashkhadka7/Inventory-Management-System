@@ -1,23 +1,28 @@
 name: Deploy to Firebase Hosting on merge
+
 on:
   push:
-    branches:
-      - main
+    branches: [main]
+
+env:
+  # Angular 12's webpack needs this on Node 17 and later.
+  NODE_OPTIONS: --openssl-legacy-provider
+
 jobs:
   build_and_deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
-      - name: Setup Node.js
-        uses: actions/setup-node@v2
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: 20.10.0
-      # Add any build steps here. For example:
-      - run: npm i --legacy-peer-deps && npm install -g ionic
-      - run: ionic build --prod
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      # Builds into build/, the folder firebase.json serves.
+      - run: npx ng build --configuration production
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
-          repoToken: "${{ secrets.GITHUB_TOKEN }}"
-          firebaseServiceAccount: "${{ secrets.FIREBASE_SERVICE_ACCOUNT_INVENTORY_MANAGEMENT_743B2 }}"
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_INVENTORY_MANAGEMENT_743B2 }}
           channelId: live
           projectId: inventory-management-743b2
